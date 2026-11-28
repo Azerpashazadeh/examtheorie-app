@@ -1,8 +1,7 @@
 /*!
  * ExamTheorie — Saved Difficult Questions ("Zorlandığım Sorular") Exam Bookmark Add-on
+ * Instant 0ms Optimistic UI + Zero-thrash state rendering.
  * Works on BOTH paid test-{lang}.html AND free deneme-{lang}.html!
- * - Signed-in users: saves lightweight pointers directly to public.user_saved_questions
- * - Guests on free demo exams: saves to localStorage and auto-syncs to Supabase upon sign-in
  */
 (function () {
   'use strict';
@@ -89,10 +88,12 @@
 
     var sbClient = null;
     var currentUserId = null;
+    var authChecked = false;
     var savedKeys = new Set();
-    var busyKeys = new Set();
+    var opSeqByKey = new Map();
     var toolbarBtn = null;
     var activePointer = null;
+    var lastRenderedSig = '';
 
     function readGuestList() {
       try {
@@ -114,31 +115,31 @@
       var st = document.createElement('style');
       st.id = 'et-saveq-styles';
       st.textContent = [
-        /* Hide "Time Left" / "Kalan süre" caption next to countdown timer — replaced by star button */
         '.exam-toolbar .countdown-caption{display:none!important}',
         '.exam-toolbar .timer-slot{display:flex;align-items:center;gap:9px}',
         '.exam-shell.et-on-question:not(.has-timer) .timer-slot{display:flex!important}',
         '@media(max-width:720px),(pointer:coarse) and (max-width:1100px){' +
           '.exam-shell.et-on-question:not(.has-timer) .progress-group{grid-column:2!important}' +
         '}',
-        /* Smooth vertical touch-scrolling directly over all question images */
         '.question-image,.image-wrapper img,.drag-drop-container img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y pinch-zoom!important}',
         '.drag-drop-container img{pointer-events:none}',
         '.questionS3>.drag-drop-container{touch-action:pan-y pinch-zoom!important}',
         '.drag-drop-container .box{touch-action:none!important}',
-        '.et-toolbar-savebtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-family:Outfit,Inter,"Segoe UI",sans-serif;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;transition:all .16s ease;pointer-events:auto!important;user-select:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 6px rgba(15,23,42,.05)}',
+        '.et-toolbar-savebtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-family:Outfit,Inter,"Segoe UI",sans-serif;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;transition:background .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease;pointer-events:auto!important;user-select:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 6px rgba(15,23,42,.05);touch-action:manipulation}',
+        /* Guarantee clicks ALWAYS land directly on <button>, never on inner SVG/span */
+        '.et-toolbar-savebtn *{pointer-events:none!important}',
         '.et-toolbar-savebtn[hidden]{display:none!important}',
-        '.et-toolbar-savebtn:hover{border-color:#f59e0b;background:#fffbeb;color:#b45309;transform:translateY(-1px)}',
+        '.et-toolbar-savebtn:hover{border-color:#f59e0b;background:#fffbeb;color:#b45309}',
+        '.et-toolbar-savebtn:active{transform:scale(.96)}',
         '.et-toolbar-savebtn svg{width:15.5px;height:15.5px;flex-shrink:0;color:#f59e0b}',
         '.et-toolbar-savebtn.is-saved{border-color:#f59e0b!important;background:linear-gradient(135deg,#fffbeb,#fef3c7)!important;color:#92400e!important;box-shadow:0 3px 10px rgba(245,158,11,.22)}',
         '.et-toolbar-savebtn.is-saved svg{color:#d97706}',
-        '.et-toolbar-savebtn.is-busy{opacity:.6;pointer-events:none!important}',
         '@media(max-width:960px){' +
           '.et-toolbar-savebtn{width:32px;height:32px;padding:0;gap:0}' +
           '.et-toolbar-savebtn .et-saveq-lbl{display:none}' +
           '.exam-toolbar .timer-slot{gap:7px}' +
         '}',
-        '.et-saveq-toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:0 12px 30px rgba(15,23,42,.28);z-index:10000;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}',
+        '.et-saveq-toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:0 12px 30px rgba(15,23,42,.28);z-index:10000;pointer-events:none;opacity:0;transition:opacity .18s;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}',
         '.et-saveq-toast.is-visible{opacity:1}'
       ].join('\n');
       document.head.appendChild(st);
@@ -159,7 +160,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
         if (toastEl) toastEl.classList.remove('is-visible');
-      }, 2500);
+      }, 2300);
     }
 
     function getAllQuestionsRef() {
@@ -206,7 +207,7 @@
     }
 
     async function ensureSupabase() {
-      if (sbClient && currentUserId) return true;
+      if (sbClient && authChecked) return Boolean(currentUserId);
       if (typeof window.supabase === 'undefined') {
         await new Promise(function (resolve, reject) {
           var existing = document.querySelector('script[src*="@supabase/supabase-js"]');
@@ -233,11 +234,11 @@
       currentUserId = res && res.data && res.data.session && res.data.session.user
         ? res.data.session.user.id
         : null;
+      authChecked = true;
       return Boolean(currentUserId);
     }
 
     async function loadSavedSet() {
-      // Populate guest bookmarks immediately
       var guestItems = readGuestList();
       guestItems.forEach(function (g) {
         if (g && g.contentTest && g.fileType && g.numara) {
@@ -250,7 +251,6 @@
         var ok = await ensureSupabase();
         if (!ok) return;
 
-        // Migrate any guest bookmarks into user's Supabase account seamlessly
         if (guestItems.length > 0) {
           var toUpsert = guestItems
             .filter(function (g) { return g && g.contentTest && g.fileType && g.numara; })
@@ -292,58 +292,52 @@
       }
     }
 
+    function persistGuestState(ptr, wantSaved) {
+      var list = readGuestList().filter(function (g) {
+        return (g.contentTest + ':' + g.fileType + ':' + g.numara) !== ptr.key;
+      });
+      if (wantSaved) {
+        list.push({
+          contentTest: ptr.contentTest,
+          fileType: ptr.fileType,
+          numara: ptr.numara,
+          sourceTest: ptr.sourceTest
+        });
+      }
+      writeGuestList(list);
+    }
+
     async function toggleSaveActive() {
       var ptr = activePointer;
-      if (!ptr || busyKeys.has(ptr.key)) return;
-      busyKeys.add(ptr.key);
+      if (!ptr) return;
+
+      // 0ms Optimistic UI: flip state, update star icon & show toast IMMEDIATELY!
+      var wantSaved = !savedKeys.has(ptr.key);
+      if (wantSaved) {
+        savedKeys.add(ptr.key);
+        showToast((authChecked && !currentUserId) ? T.toastGuestAdd : T.toastAdd);
+      } else {
+        savedKeys.delete(ptr.key);
+        showToast(T.toastRem);
+      }
       syncToolbarButton();
+      notifyParentWindow();
+
+      var mySeq = (opSeqByKey.get(ptr.key) || 0) + 1;
+      opSeqByKey.set(ptr.key, mySeq);
+
       try {
         var ok = false;
         try { ok = await ensureSupabase(); } catch (_) { ok = false; }
-
-        var currentlySaved = savedKeys.has(ptr.key);
+        if (opSeqByKey.get(ptr.key) !== mySeq) return; // superseded by newer click
 
         if (!ok) {
-          // Guest fallback on free demo exam (deneme-*)
-          var list = readGuestList();
-          if (currentlySaved) {
-            list = list.filter(function (g) {
-              return (g.contentTest + ':' + g.fileType + ':' + g.numara) !== ptr.key;
-            });
-            writeGuestList(list);
-            savedKeys.delete(ptr.key);
-            showToast(T.toastRem);
-            notifyParentWindow();
-          } else {
-            list.push({
-              contentTest: ptr.contentTest,
-              fileType: ptr.fileType,
-              numara: ptr.numara,
-              sourceTest: ptr.sourceTest
-            });
-            writeGuestList(list);
-            savedKeys.add(ptr.key);
-            showToast(T.toastGuestAdd);
-            notifyParentWindow();
-          }
+          persistGuestState(ptr, wantSaved);
+          notifyParentWindow();
           return;
         }
 
-        if (currentlySaved) {
-          var del = await sbClient
-            .from('user_saved_questions')
-            .delete()
-            .eq('user_id', currentUserId)
-            .eq('language', lang)
-            .eq('content_test', ptr.contentTest)
-            .eq('file_type', ptr.fileType)
-            .eq('question_numara', ptr.numara);
-          if (!del.error) {
-            savedKeys.delete(ptr.key);
-            showToast(T.toastRem);
-            notifyParentWindow();
-          }
-        } else {
+        if (wantSaved) {
           var ins = await sbClient
             .from('user_saved_questions')
             .upsert({
@@ -354,17 +348,27 @@
               question_numara: ptr.numara,
               source_test: ptr.sourceTest
             }, { onConflict: 'user_id,language,content_test,file_type,question_numara' });
-          if (!ins.error) {
+          if (ins.error && opSeqByKey.get(ptr.key) === mySeq) {
+            savedKeys.delete(ptr.key);
+            syncToolbarButton();
+          }
+        } else {
+          var del = await sbClient
+            .from('user_saved_questions')
+            .delete()
+            .eq('user_id', currentUserId)
+            .eq('language', lang)
+            .eq('content_test', ptr.contentTest)
+            .eq('file_type', ptr.fileType)
+            .eq('question_numara', ptr.numara);
+          if (del.error && opSeqByKey.get(ptr.key) === mySeq) {
             savedKeys.add(ptr.key);
-            showToast(T.toastAdd);
-            notifyParentWindow();
+            syncToolbarButton();
           }
         }
+        notifyParentWindow();
       } catch (e) {
-        console.warn('Saved question toggle failed:', e);
-      } finally {
-        busyKeys.delete(ptr.key);
-        syncToolbarButton();
+        console.warn('Saved question sync error:', e);
       }
     }
 
@@ -377,12 +381,14 @@
       toolbarBtn.id = 'etToolbarSaveBtn';
       toolbarBtn.className = 'et-toolbar-savebtn';
       toolbarBtn.hidden = true;
+      toolbarBtn.innerHTML = '<span class="et-saveq-ic">' + STAR_OUTLINE + '</span><span class="et-saveq-lbl">' + T.shortAdd + '</span>';
       toolbarBtn.addEventListener('click', function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
         toggleSaveActive();
       });
       slot.insertBefore(toolbarBtn, slot.firstChild);
+      lastRenderedSig = '';
       return toolbarBtn;
     }
 
@@ -408,24 +414,30 @@
       activePointer = ptr;
 
       var onQuestion = Boolean(ptr);
+      var isSaved = onQuestion ? savedKeys.has(ptr.key) : false;
+      var nextSig = onQuestion ? (ptr.key + ':' + (isSaved ? '1' : '0')) : 'hidden';
+
+      // Zero DOM writes when state is unchanged — eliminates 60fps MutationObserver loop!
+      if (nextSig === lastRenderedSig) return;
+      lastRenderedSig = nextSig;
+
       shell.classList.toggle('et-on-question', onQuestion);
       btn.hidden = !onQuestion;
       if (!onQuestion) return;
 
-      var isSaved = savedKeys.has(ptr.key);
-      var isBusy = busyKeys.has(ptr.key);
       btn.classList.toggle('is-saved', isSaved);
-      btn.classList.toggle('is-busy', isBusy);
       btn.setAttribute('aria-pressed', String(isSaved));
       var fullTitle = isSaved ? T.titleSaved : T.titleAdd;
       btn.title = fullTitle;
       btn.setAttribute('aria-label', fullTitle);
-      btn.innerHTML = (isSaved ? STAR_FILLED : STAR_OUTLINE) + '<span class="et-saveq-lbl">' + (isSaved ? T.shortSaved : T.shortAdd) + '</span>';
+      var ic = btn.querySelector('.et-saveq-ic');
+      var lbl = btn.querySelector('.et-saveq-lbl');
+      if (ic) ic.innerHTML = isSaved ? STAR_FILLED : STAR_OUTLINE;
+      if (lbl) lbl.textContent = isSaved ? T.shortSaved : T.shortAdd;
     }
 
     function init() {
       injectStyles();
-      // Prevent native HTML5 image drag from hijacking vertical scroll gestures
       document.addEventListener('dragstart', function (ev) {
         if (ev.target && ev.target.tagName === 'IMG') {
           ev.preventDefault();
@@ -436,8 +448,9 @@
       loadSavedSet();
       syncToolbarButton();
 
-      var shell = document.getElementById('exam-shell');
-      if (shell && typeof MutationObserver !== 'undefined') {
+      // Observe only question container & screen transitions (not the timer text!)
+      var container = document.querySelector('.quiz-container-s3');
+      if (container && typeof MutationObserver !== 'undefined') {
         var scheduled = false;
         new MutationObserver(function () {
           if (scheduled) return;
@@ -446,8 +459,12 @@
             scheduled = false;
             syncToolbarButton();
           });
-        }).observe(shell, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+        }).observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
       }
+
+      document.addEventListener('click', function () {
+        requestAnimationFrame(syncToolbarButton);
+      });
     }
 
     if (document.readyState === 'loading') {
