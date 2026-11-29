@@ -26,7 +26,7 @@ const vm = require('vm');
 const ROOT = process.cwd();
 const BASE_URL = 'https://examtheorie.nl';
 const OG_IMAGE = `${BASE_URL}/og-image.jpg`;
-const TODAY = '2026-11-27';
+const TODAY = '2026-11-29';
 const ALL_LANGS = ['en', 'nl', 'tr', 'ar', 'ru', 'fa', 'es'];
 
 function escapeHtml(str) {

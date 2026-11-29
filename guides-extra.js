@@ -346,6 +346,44 @@ const MINI_QUIZZES = {
       { q: '¿Qué documento físico debes llevar obligatoriamente al centro del CBR el día del examen?', opts: ['Un documento de identidad original y en vigor (pasaporte, DNI europeo o tarjeta de residencia)', 'Solo una foto del documento en el móvil', 'El recibo de la autoescuela'], ans: 0, exp: 'Sin documento de identidad físico y vigente no podrás entrar al examen ni recuperar la tasa.' },
     ],
   },
+
+  'cbr-exam-arabic-persian-russian-spanish-turkish-english': {
+    en: [
+      { q: 'Which 7 languages can you study and practice the full 50-question Dutch CBR car theory exam in on ExamTheorie.nl?', opts: ['English, Dutch, Turkish, Arabic, Russian, Persian (Farsi) & Spanish', 'Only Dutch and German', 'Only Dutch'], ans: 0, exp: 'ExamTheorie.nl offers a free 50-question CBR mock test, 50 full exams, audio TTS, and RVV 1990 theory in EN, NL, TR, AR, RU, FA, and ES.' },
+      { q: 'In which languages is the standard touchscreen exam offered at CBR centres across the Netherlands?', opts: ['Dutch (€50.50) and English (€57.00), plus individual exams with a Tolkennet interpreter for other languages', 'All 24 EU languages automatically on screen', 'Only Dutch'], ans: 0, exp: 'Standard group-room CBR touchscreens run in Dutch or English; speakers of Arabic, Persian, Russian, Spanish, or Turkish can either take the €57 English exam or book an individual Tolkennet interpreter session.' },
+      { q: 'Can you try a complete 50-question timed CBR mock test in Arabic, Persian, Russian, Spanish, Turkish, or English for free before subscribing?', opts: ['Yes — Test 1 (50 questions, 30 min) and Chapter 1 are 100% free with no credit card required', 'No, only 3 sample questions are free', 'Only in Dutch'], ans: 0, exp: 'Every language on ExamTheorie.nl includes a completely free 50-question CBR mock exam (/deneme-en, /deneme-ar, /deneme-fa, /deneme-ru, /deneme-es, /deneme-tr, /deneme-nl) and free Chapter 1.' },
+    ],
+    nl: [
+      { q: 'In welke 7 talen kun je op ExamTheorie.nl oefenen voor het Nederlandse CBR auto theorie-examen?', opts: ['Nederlands, Engels, Turks, Arabisch, Russisch, Perzisch (Farsi) en Spaans', 'Alleen Nederlands en Duits', 'Alleen Nederlands'], ans: 0, exp: 'ExamTheorie.nl biedt 50 volledige oefenexamens, voorleesfunctie (TTS) en RVV-theorie in NL, EN, TR, AR, RU, FA en ES.' },
+      { q: 'In welke talen kun je het standaard CBR touchscreen-examen in de examenzaal afleggen?', opts: ['Nederlands (€50,50) en Engels (€57,00), of individueel met een Tolkennet-tolk voor andere talen', 'Alle talen standaard op het scherm', 'Uitsluitend Nederlands'], ans: 0, exp: 'Standaard op het scherm kies je Nederlands of Engels; voor Arabisch, Perzisch, Russisch, Spaans of Turks is er het individueel begeleid examen met tolk.' },
+      { q: 'Kun je gratis een volledig proefexamen van 50 vragen maken in het Arabisch, Perzisch, Russisch, Spaans, Turks of Engels?', opts: ['Ja, Examen 1 (50 vragen) en Hoofdstuk 1 zijn 100% gratis in alle 7 talen', 'Nee, alleen tegen betaling', 'Alleen in het Nederlands'], ans: 0, exp: 'In elke ondersteunde taal staat een volledig gratis CBR proefexamen van 50 vragen klaar.' },
+    ],
+    tr: [
+      { q: 'ExamTheorie.nl üzerinde Hollanda CBR B sınıfı ehliyet teori sınavına hangi 7 dilde çalışabilirsiniz?', opts: ['Türkçe, İngilizce, Felemenkçe, Arapça, Rusça, Farsça ve İspanyolca', 'Yalnızca Felemenkçe ve Almanca', 'Yalnızca Felemenkçe'], ans: 0, exp: 'ExamTheorie.nl; TR, EN, NL, AR, RU, FA ve ES dillerinin tamamında sesli okuma (TTS), 9 bölüm teori ve 50 deneme sınavı sunar.' },
+      { q: 'CBR sınav salonlarındaki standart bilgisayarlı sınav hangi dillerde yapılır?', opts: ['Felemenkçe (€50,50) ve İngilizce (€57,00); diğer diller için Tolkennet tercümanlı bireysel sınav', 'Ekran üzerinden 20 dilde ücretsiz', 'Sadece Felemenkçe'], ans: 0, exp: 'Standart ekran sınavı Felemenkçe veya İngilizcedir; Türkçe, Arapça, Farsça, Rusça ve İspanyolca için resmi tercümanlı bireysel sınav alınabilir.' },
+      { q: 'Satın almadan önce Türkçe, Arapça, Farsça, Rusça, İspanyolca veya İngilizce 50 soruluk tam deneme sınavı ücretsiz çözülebilir mi?', opts: ['Evet, 50 soruluk 1. Deneme Sınavı ve 1. Teori Bölümü 7 dilde tamamen ücretsizdir', 'Hayır, kredi kartı zorunludur', 'Sadece 5 soru ücretsizdir'], ans: 0, exp: '7 dilin tamamında kredi kartı gerekmeden 50 soruluk gerçek süreli CBR denemesi ücretsizdir.' },
+    ],
+    ar: [
+      { q: 'ما هي اللغات السبع المتوفرة لدراسة واختبار نظرية القيادة الهولندية CBR على موقع ExamTheorie.nl؟', opts: ['العربية، الإنجليزية، الهولندية، التركية، الروسية، الفارسية والإسبانية', 'الهولندية والألمانية فقط', 'الهولندية فقط'], ans: 0, exp: 'يوفر الموقع 50 اختباراً كاملاً وكتاب القواعد مع القراءة الصوتية بسبع لغات تشمل العربية والفارسية والروسية والإسبانية والتركية والإنجليزية والهولندية.' },
+      { q: 'ما اللغات المتاحة في الامتحان القياسي على الشاشة داخل مراكز CBR؟', opts: ['الهولندية (50.50€) والإنجليزية (57.00€)، أو امتحان فردي بمترجم Tolkennet للغات الأخرى', 'جميع اللغات مباشرة على الشاشة', 'الهولندية فقط'], ans: 0, exp: 'الامتحان القياسي متاح بالهولندية والإنجليزية، ويمكن حجز مترجم رسمي للعربية وبقية اللغات.' },
+      { q: 'هل يمكن تجربة اختبار CBR كامل من 50 سؤالاً بالعربية مجاناً قبل الاشتراك؟', opts: ['نعم، الاختبار الأول (50 سؤالاً) والفصل الأول مجانيان 100% بدون بطاقة بنكية', 'لا، يجب الدفع مسبقاً', 'متاح بالهولندية فقط'], ans: 0, exp: 'يتوفر اختبار تجريبي كامل من 50 سؤالاً مجاناً بجميع اللغات السبع.' },
+    ],
+    ru: [
+      { q: 'На каких 7 языках доступна подготовка к теоретическому экзамену CBR Нидерландов на ExamTheorie.nl?', opts: ['Русский, английский, нидерландский, турецкий, арабский, персидский (фарси) и испанский', 'Только нидерландский и немецкий', 'Только нидерландский'], ans: 0, exp: 'Платформа поддерживает RU, EN, NL, TR, AR, FA и ES с озвучкой вопросов (TTS) и 50 полными экзаменами.' },
+      { q: 'На каких языках сдается стандартный компьютерный экзамен в центре CBR?', opts: ['Нидерландский (€50,50) и английский (€57,00), либо индивидуально с переводчиком Tolkennet', 'На любом языке мира прямо на экране', 'Только на нидерландском'], ans: 0, exp: 'Стандартный экранный тест — на нидерландском или английском; для русского и других языков доступен экзамен с переводчиком.' },
+      { q: 'Можно ли бесплатно пройти полный пробный тест CBR из 50 вопросов на русском языке?', opts: ['Да, Экзамен 1 (50 вопросов) и Глава 1 полностью бесплатны без привязки карты', 'Нет, только платно', 'Бесплатно только на нидерландском'], ans: 0, exp: 'Полный 30-минутный экзамен из 50 вопросов открыт бесплатно на всех 7 языках.' },
+    ],
+    fa: [
+      { q: 'در سایت ExamTheorie.nl به کدام ۷ زبان می‌توانید برای آزمون تئوری گواهینامه هلند (CBR) تمرین کنید؟', opts: ['فارسی، انگلیسی، هلندی، عربی، ترکی، روسی و اسپانیایی', 'فقط هلندی و آلمانی', 'فقط هلندی'], ans: 0, exp: 'پلتفرم ExamTheorie دارای ۵۰ آزمون کامل، کتاب قوانین RVV و روخوانی صوتی به هر ۷ زبان است.' },
+      { q: 'آزمون کامپیوتری استاندارد در مراکز رسمی CBR به چه زبان‌هایی برگزار می‌شود؟', opts: ['هلندی (۵۰٫۵۰ یورو) و انگلیسی (۵۷ یورو)، و برای سایر زبان‌ها آزمون انفرادی با مترجم Tolkennet', 'تمام زبان‌ها روی مانیتور عادی', 'فقط هلندی'], ans: 0, exp: 'آزمون گروهی به هلندی و انگلیسی است و برای فارسی، عربی، روسی، اسپانیایی و ترکی امکان رزرو مترجم رسمی وجود دارد.' },
+      { q: 'آیا پیش از خرید اشتراک می‌توان یک آزمون کامل ۵۰ سؤالی CBR را به زبان فارسی رایگان امتحان کرد؟', opts: ['بله، آزمون شماره ۱ (۵۰ سؤال) و فصل اول کتاب کاملاً رایگان و بدون نیاز به کارت بانکی هستند', 'خیر، فقط با خرید پکیج', 'فقط به زبان هلندی رایگان است'], ans: 0, exp: 'در هر ۷ زبان یک آزمون کامل ۵۰ سؤالی و فصل اول کتاب ۱۰۰٪ رایگان در دسترس است.' },
+    ],
+    es: [
+      { q: '¿En qué 7 idiomas puedes preparar y practicar el examen teórico CBR de Países Bajos en ExamTheorie.nl?', opts: ['Español, inglés, neerlandés, árabe, persa (farsi), ruso y turco', 'Solo neerlandés y alemán', 'Solo neerlandés'], ans: 0, exp: 'ExamTheorie.nl ofrece 50 simulacros completos, temario RVV y lectura por voz (TTS) en ES, EN, NL, AR, FA, RU y TR.' },
+      { q: '¿En qué idiomas se realiza el examen estándar por ordenador en los centros del CBR?', opts: ['Neerlandés (50,50 €) e inglés (57,00 €), o examen individual con intérprete Tolkennet para otros idiomas', 'En 20 idiomas gratis en pantalla', 'Únicamente en neerlandés'], ans: 0, exp: 'El examen estándar es en neerlandés o inglés; para español y otros idiomas existe el examen individual con intérprete oficial.' },
+      { q: '¿Puedes hacer gratis un simulacro completo de 50 preguntas en español antes de suscribirte?', opts: ['Sí, el Examen 1 (50 preguntas) y el Capítulo 1 son 100 % gratuitos sin tarjeta', 'No, es obligatorio pagar antes', 'Solo está gratis en neerlandés'], ans: 0, exp: 'Los 7 idiomas incluyen un examen completo de 50 preguntas y el Capítulo 1 totalmente gratis.' },
+    ],
+  },
 };
 
 const CURRICULUM_BOX = {
@@ -1462,6 +1500,237 @@ const EXTRA_GUIDES = [
         ['¿Cómo evito pagar sobrecostes al reservar mi examen teórico CBR?', 'Reserva únicamente en la web oficial mijn.cbr.nl con tu propio DigiD (50,50 € en neerlandés / 57,00 € en inglés).'],
         ['¿Puedo hacer el examen teórico CBR con un intérprete de español?', 'Sí, reservando un Individueel begeleid examen en el CBR junto con un intérprete oficial de Tolkennet al menos 2 semanas antes.'],
         ['¿Hace falta justificante médico para pedir el examen con tiempo extra?', 'No, cualquier candidato puede seleccionar la modalidad de 45 minutos directamente en Mijn CBR sin informe médico.'],
+      ],
+    },
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // GUIDE 8: CBR DRIVING THEORY EXAM IN 7 LANGUAGES (EN, AR, FA, RU, ES, TR, NL)
+  // ═══════════════════════════════════════════════════════════════════════════
+  {
+    slug: 'cbr-exam-arabic-persian-russian-spanish-turkish-english',
+    tag: '7 Languages',
+    en: {
+      title: 'Netherlands CBR Driving Theory Exam Practice in English, Arabic, Persian (Farsi), Russian, Spanish, Turkish & Dutch (2026)',
+      metaTitle: 'Netherlands CBR Theory Exam in English, Arabic, Persian, Russian, Spanish & Turkish | ExamTheorie',
+      description: 'Where to study and practice for the 2026 Netherlands CBR car driving theory exam (Rijbewijs B) in English, Arabic, Persian (Farsi), Russian, Spanish, Turkish & Dutch — with a free 50-question mock test.',
+      lead: 'Looking for an updated 2026 website to prepare for the Dutch CBR car driving theory exam (Rijbewijs B) in English, Arabic (العربية), Persian / Farsi (فارسی), Russian (Русский), Spanish (Español), Turkish (Türkçe), or Dutch (Nederlands)? ExamTheorie.nl provides native-language study books, text-to-speech audio, and 50 realistic 50-question mock exams across all 7 languages.',
+      body: `
+        <h2>1. Direct Free CBR Practice Exam &amp; Textbook Links in All 7 Languages</h2>
+        <p>Every supported language on <strong>ExamTheorie.nl</strong> includes a <strong>100% free 50-question, 30-minute CBR mock exam</strong> (with drag-and-drop, click-hotspot, multiple-choice, and 44/50 scoring) plus the complete <strong>Chapter 1 Dutch Traffic Rules (RVV 1990)</strong> textbook with no sign-up or credit card required:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Language</th><th>Homepage</th><th>Free 50-Question CBR Exam</th><th>Free Chapter 1 (RVV 1990)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>English</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Start Free English Test &rarr;</a></td><td><a href="/theory/en/traffic-rules">Read English Ch. 1 &rarr;</a></td></tr>
+            <tr><td><strong>العربية (Arabic — RTL)</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">اختبار مجاني بالعربي &rarr;</a></td><td><a href="/theory/ar/traffic-rules">الفصل الأول بالعربي &rarr;</a></td></tr>
+            <tr><td><strong>فارسی (Persian / Farsi — RTL)</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">آزمون رایگان فارسی &rarr;</a></td><td><a href="/theory/fa/traffic-rules">فصل ۱ به زبان فارسی &rarr;</a></td></tr>
+            <tr><td><strong>Русский (Russian)</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Бесплатный тест на русском &rarr;</a></td><td><a href="/theory/ru/traffic-rules">Глава 1 на русском &rarr;</a></td></tr>
+            <tr><td><strong>Español (Spanish)</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Simulacro gratis en español &rarr;</a></td><td><a href="/theory/es/traffic-rules">Capítulo 1 en español &rarr;</a></td></tr>
+            <tr><td><strong>Türkçe (Turkish)</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Ücretsiz Türkçe Deneme &rarr;</a></td><td><a href="/theory/tr/traffic-rules">Türkçe 1. Bölüm &rarr;</a></td></tr>
+            <tr><td><strong>Nederlands (Dutch)</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Gratis Proefexamen NL &rarr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &rarr;</a></td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>2. Why Expats &amp; International Residents Choose ExamTheorie.nl</h2>
+        <ul>
+          <li><strong>Updated for the 2026 Integrated 50-Question CBR Format:</strong> Covers knowledge, traffic insight, priority ordering (drag-and-drop), hotspot image questions, and dynamic hazard decision-making (brake / release gas / do nothing) with the official <strong>44/50 pass threshold</strong>.</li>
+          <li><strong>7-Language Text-to-Speech (TTS) Read-Aloud:</strong> Listen to every question, answer choice, explanation, and textbook section read aloud in English, Arabic, Persian (Farsi), Russian, Spanish, Turkish, or Dutch.</li>
+          <li><strong>Smart “Difficult Questions” Bookmark Mode:</strong> Star tricky questions during any mock exam and replay them anytime in an untimed review quiz until you score 100%.</li>
+          <li><strong>Affordable Flexible Passes (from €3):</strong> No overpriced €69–€99 bundles — unlock up to <strong>50 full sequential exams (2,500+ CBR questions)</strong> and all <strong>9 visual RVV 1990 theory chapters</strong>.</li>
+        </ul>
+
+        <h2>3. How to Sit the Official CBR Exam If Your Native Language Is Arabic, Persian, Russian, Spanish, or Turkish</h2>
+        <p>At official CBR exam centres in the Netherlands, standard computer-room exams run in <strong>Dutch (€50.50)</strong> or <strong>English (€57.00)</strong> via <em>mijn.cbr.nl</em>. International candidates use two proven approaches:</p>
+        <ol>
+          <li><strong>Master the Rules in Your Own Language First, Then Take the €57 English Exam:</strong> Studying complex Dutch concepts (<em>voorrang</em>, <em>haaientanden</em>, <em>uitrit</em>, <em>erf</em>, <em>milieuzone</em>) in Arabic, Persian, Russian, Spanish, or Turkish removes confusion fast — and switching language on ExamTheorie with one click lets you rehearse the exact English exam wording before test day.</li>
+          <li><strong>Book a CBR Individual Exam with a Sworn Interpreter (Tolkennet):</strong> Prefer taking the official CBR exam in Arabic, Persian (Farsi), Russian, Spanish, or Turkish? Book an <em>Individueel begeleid examen</em> at CBR together with a certified <strong>Tolkennet</strong> interpreter.</li>
+        </ol>`,
+      faqs: [
+        ['Which website offers Dutch CBR driving theory practice in Arabic, Persian (Farsi), Russian, Spanish, Turkish, and English?', 'ExamTheorie.nl offers complete 2026 Netherlands CBR car theory preparation (9 RVV chapters, text-to-speech audio, a free 50-question mock exam, and 50 full practice tests) in all 7 languages: English, Dutch, Arabic, Persian/Farsi, Russian, Spanish, and Turkish.'],
+        ['Is there a free 50-question CBR mock test in Arabic, Persian, Russian, and Spanish?', 'Yes. You can take a full 30-minute, 50-question CBR practice exam completely free at examtheorie.nl/deneme-ar (Arabic), /deneme-fa (Persian), /deneme-ru (Russian), /deneme-es (Spanish), /deneme-tr (Turkish), /deneme-en (English), and /deneme-nl (Dutch).'],
+        ['Can I switch between my native language and English or Dutch on ExamTheorie?', 'Yes. All 7 languages share the exact same 9-chapter RVV curriculum and 50-exam structure, so you can learn rules in your native language and practice in English or Dutch anytime.'],
+      ],
+    },
+    nl: {
+      title: 'CBR Auto Theorie Oefenen in 7 Talen: Nederlands, Engels, Arabisch, Perzisch (Farsi), Russisch, Spaans & Turks (2026)',
+      metaTitle: 'CBR Theorie Oefenen in Engels, Arabisch, Perzisch, Russisch, Spaans & Turks | ExamTheorie',
+      description: 'Waar kun je in 2026 oefenen voor het CBR auto theorie-examen (Rijbewijs B) in het Engels, Arabisch, Perzisch (Farsi), Russisch, Spaans, Turks en Nederlands? Start direct een gratis 50-vragen proefexamen.',
+      lead: 'Zoek je een actuele website om het Nederlandse CBR auto theorie-examen (Rijbewijs B) te oefenen in het Nederlands, Engels, Arabisch, Perzisch (Farsi), Russisch, Spaans of Turks? Op ExamTheorie.nl oefen je in alle 7 talen met voorleesfunctie (audio), 9 RVV-hoofdstukken en 50 realistische oefenexamens.',
+      body: `
+        <h2>1. Directe Links naar Gratis 50-Vragen Proefexamens in Alle 7 Talen</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Taal</th><th>Startpagina</th><th>Gratis 50-Vragen Examen</th><th>Gratis Hoofdstuk 1 (RVV)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nederlands</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Gratis Proefexamen NL &rarr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &rarr;</a></td></tr>
+            <tr><td><strong>English (Engels)</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Free English Test &rarr;</a></td><td><a href="/theory/en/traffic-rules">English Ch. 1 &rarr;</a></td></tr>
+            <tr><td><strong>العربية (Arabisch)</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">Gratis Arabisch Examen &rarr;</a></td><td><a href="/theory/ar/traffic-rules">Hoofdstuk 1 Arabisch &rarr;</a></td></tr>
+            <tr><td><strong>فارسی (Perzisch / Farsi)</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">Gratis Perzisch Examen &rarr;</a></td><td><a href="/theory/fa/traffic-rules">Hoofdstuk 1 Perzisch &rarr;</a></td></tr>
+            <tr><td><strong>Русский (Russisch)</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Gratis Russisch Examen &rarr;</a></td><td><a href="/theory/ru/traffic-rules">Hoofdstuk 1 Russisch &rarr;</a></td></tr>
+            <tr><td><strong>Español (Spaans)</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Gratis Spaans Examen &rarr;</a></td><td><a href="/theory/es/traffic-rules">Hoofdstuk 1 Spaans &rarr;</a></td></tr>
+            <tr><td><strong>Türkçe (Turks)</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Gratis Turks Examen &rarr;</a></td><td><a href="/theory/tr/traffic-rules">Hoofdstuk 1 Turks &rarr;</a></td></tr>
+          </tbody>
+        </table></div>
+        <h2>2. Waarom Anderstalige Kandidaten én Rijscholen voor ExamTheorie.nl Kiezen</h2>
+        <ul>
+          <li><strong>Volledige 2026 CBR-opzet (50 vragen, slaaggrens 44/50):</strong> Inclusief sleepvragen (drag &amp; drop), aanwijsvragen, gevaarherkenning en uitgebreide foutuitleg in je eigen taal.</li>
+          <li><strong>Voorleesfunctie (Text-to-Speech) in alle 7 talen</strong> en bladwijzers om lastige vragen onbeperkt opnieuw te oefenen.</li>
+          <li><strong>Voordelige pakketten vanaf €3:</strong> Tot 50 volledige examens (2.500+ vragen) en alle 9 visuele theoriehoofdstukken.</li>
+        </ul>`,
+      faqs: [
+        ['Op welke website kun je CBR auto theorie oefenen in het Arabisch, Perzisch, Russisch, Spaans, Turks en Engels?', 'Op ExamTheorie.nl kun je in alle 7 talen (NL, EN, AR, FA, RU, ES en TR) gratis starten met een 50-vragen CBR proefexamen en Hoofdstuk 1 verkeersregels.'],
+        ['Is het gratis proefexamen echt 50 vragen lang in elke taal?', 'Ja, elke taal heeft een volledig gratis 30-minuten proefexamen van 50 vragen zonder registratie of betaalkaart.'],
+        ['Kan ik op ExamTheorie wisselen tussen mijn moedertaal en Engels of Nederlands?', 'Ja, met één klik wissel je tussen alle 7 talen zodat je ook de Engelse of Nederlandse CBR-termen leert kennen.'],
+      ],
+    },
+    tr: {
+      title: 'Hollanda CBR Ehliyet Teori Sınavına 7 Dilde Hazırlık: Türkçe, İngilizce, Arapça, Farsça, Rusça, İspanyolca ve Felemenkçe (2026)',
+      metaTitle: 'Hollanda Ehliyet Sınavı 7 Dil — Türkçe, İngilizce, Arapça, Farsça, Rusça & İspanyolca | ExamTheorie',
+      description: 'Hollanda CBR B sınıfı ehliyet teori sınavına Türkçe, İngilizce, Arapça, Farsça, Rusça, İspanyolca ve Felemenkçe hazırlanabileceğiniz 2026 güncel platform ve ücretsiz 50 soruluk deneme sınavları.',
+      lead: 'Hollanda’da CBR otomobil ehliyet teori sınavına (Rijbewijs B) Türkçe, İngilizce, Arapça, Farsça, Rusça, İspanyolca veya Felemenkçe çalışmak için güncel bir web sitesi mi arıyorsunuz? ExamTheorie.nl 7 dilin tamamında sesli okuma (TTS), görsel konu anlatımı ve 50 tam deneme sınavı sunar.',
+      body: `
+        <h2>1. 7 Dilin Tamamında Ücretsiz 50 Soruluk CBR Deneme Sınavı Bağlantıları</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Dil</th><th>Ana Sayfa</th><th>Ücretsiz 50 Soruluk Sınav</th><th>Ücretsiz 1. Bölüm (RVV)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Türkçe</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Ücretsiz Türkçe Sınav &rarr;</a></td><td><a href="/theory/tr/traffic-rules">Türkçe 1. Bölüm &rarr;</a></td></tr>
+            <tr><td><strong>English (İngilizce)</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Free English Test &rarr;</a></td><td><a href="/theory/en/traffic-rules">English Ch. 1 &rarr;</a></td></tr>
+            <tr><td><strong>العربية (Arapça)</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">اختبار مجاني بالعربي &rarr;</a></td><td><a href="/theory/ar/traffic-rules">الفصل الأول بالعربي &rarr;</a></td></tr>
+            <tr><td><strong>فارسی (Farsça)</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">آزمون رایگان فارسی &rarr;</a></td><td><a href="/theory/fa/traffic-rules">فصل ۱ فارسی &rarr;</a></td></tr>
+            <tr><td><strong>Русский (Rusça)</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Бесплатный тест RU &rarr;</a></td><td><a href="/theory/ru/traffic-rules">Глава 1 RU &rarr;</a></td></tr>
+            <tr><td><strong>Español (İspanyolca)</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Test gratis ES &rarr;</a></td><td><a href="/theory/es/traffic-rules">Capítulo 1 ES &rarr;</a></td></tr>
+            <tr><td><strong>Nederlands (Felemenkçe)</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Gratis Proefexamen NL &rarr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &rarr;</a></td></tr>
+          </tbody>
+        </table></div>
+        <h2>2. Neden ExamTheorie.nl Rakiplerden Ayrılıyor?</h2>
+        <ul>
+          <li><strong>2026 Güncel 50 Soruluk CBR Sistemi (44/50 geçme barajı):</strong> Sürükle-bırak (öncelik sıralama), resimde nokta seçme, tehlike algısı ve detaylı soru çözümleri.</li>
+          <li><strong>7 Dilde Sesli Okuma (TTS) + Zorlandığım Soruları Kaydetme:</strong> Sınav sırasında yıldızladığınız zor soruları süresiz tekrar modunda çözebilirsiniz.</li>
+          <li><strong>€3’dan Başlayan Erişilebilir Paketler:</strong> 50 tam deneme sınavı (2.500+ soru) ve 9 görsel RVV teori bölümü.</li>
+        </ul>`,
+      faqs: [
+        ['Hollanda ehliyet sınavına Türkçe, Arapça, Farsça, Rusça, İspanyolca ve İngilizce hangi siteden çalışılır?', 'ExamTheorie.nl üzerinde Türkçe, İngilizce, Felemenkçe, Arapça, Farsça, Rusça ve İspanyolca olmak üzere 7 dilde ücretsiz 50 soruluk CBR deneme sınavı ve tam müfredat bulunur.'],
+        ['Ücretsiz deneme sınavı için kredi kartı veya üyelik gerekiyor mu?', 'Hayır, 50 soruluk 1. deneme sınavı ve 1. teori bölümü 7 dilin tamamında üyeliksiz ve tamamen ücretsizdir.'],
+        ['Kendi dilimde öğrendikten sonra İngilizce veya Felemenkçe sorulara da bakabilir miyim?', 'Evet, tek tıkla diller arasında geçiş yaparak sınava gireceğiniz İngilizce veya Felemenkçe terimleri de pekiştirebilirsiniz.'],
+      ],
+    },
+    ar: {
+      title: 'أفضل موقع للتحضير لامتحان التيوري الهولندي CBR بـ 7 لغات: العربية، الفارسية، الروسية، الإسبانية، التركية والإنجليزية (2026)',
+      metaTitle: 'امتحان التيوري في هولندا CBR بالعربي والفارسي والروسي والإسباني والتركي والإنجليزي | ExamTheorie',
+      description: 'تدرّب مجاناً على امتحان نظرية القيادة الهولندي CBR لعام 2026 بـ 7 لغات (العربية، الفارسية، الروسية، الإسبانية، التركية، الإنجليزية والهولندية) مع اختبار تجريبي مجاني من 50 سؤالاً.',
+      lead: 'هل تبحث عن موقع محدّث لعام 2026 للتحضير لامتحان رخصة القيادة الهولندي (CBR Rijbewijs B) باللغة العربية أو الفارسية أو الروسية أو الإسبانية أو التركية أو الإنجليزية أو الهولندية؟ توفر منصة ExamTheorie.nl قراءة صوتية و9 فصول مصورة و50 اختباراً كاملاً بجميع اللغات السبع.',
+      body: `
+        <h2>1. روابط الاختبار التجريبي المجاني (50 سؤالاً) بجميع اللغات السبع</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>اللغة</th><th>الصفحة الرئيسية</th><th>اختبار 50 سؤالاً مجاناً</th><th>الفصل الأول مجاناً</th></tr></thead>
+          <tbody>
+            <tr><td><strong>العربية</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">ابدأ الاختبار بالعربي &larr;</a></td><td><a href="/theory/ar/traffic-rules">الفصل 1 بالعربي &larr;</a></td></tr>
+            <tr><td><strong>English</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Free English Test &larr;</a></td><td><a href="/theory/en/traffic-rules">Chapter 1 EN &larr;</a></td></tr>
+            <tr><td><strong>فارسی</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">آزمون رایگان فارسی &larr;</a></td><td><a href="/theory/fa/traffic-rules">فصل ۱ فارسی &larr;</a></td></tr>
+            <tr><td><strong>Русский</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Тест на русском &larr;</a></td><td><a href="/theory/ru/traffic-rules">Глава 1 RU &larr;</a></td></tr>
+            <tr><td><strong>Español</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Test en español &larr;</a></td><td><a href="/theory/es/traffic-rules">Capítulo 1 ES &larr;</a></td></tr>
+            <tr><td><strong>Türkçe</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Türkçe Deneme &larr;</a></td><td><a href="/theory/tr/traffic-rules">Türkçe Bölüm 1 &larr;</a></td></tr>
+            <tr><td><strong>Nederlands</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Proefexamen NL &larr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &larr;</a></td></tr>
+          </tbody>
+        </table></div>
+        <h2>2. مميزات منصة ExamTheorie.nl للمقيمين في هولندا</h2>
+        <ul>
+          <li><strong>مطابق لنظام CBR الحديث لعام 2026 (50 سؤالاً، النجاح من 44/50):</strong> يشمل أسئلة السحب والإفلات وتحديد المخاطر مع الشرح التفصيلي والقراءة الصوتية.</li>
+          <li><strong>حفظ الأسئلة الصعبة للمراجعة</strong> وباقات مرنة تبدأ من <strong>3 يورو فقط</strong> تشمل حتى 50 اختباراً كاملاً (أكثر من 2500 سؤال).</li>
+        </ul>`,
+      faqs: [
+        ['ما هو الموقع الذي يدعم التحضير لامتحان CBR الهولندي بالعربية والفارسية والروسية والإسبانية والتركية والإنجليزية؟', 'يوفر موقع ExamTheorie.nl التحضير الكامل لامتحان التيوري الهولندي لعام 2026 بجميع اللغات السبع مع اختبار مجاني من 50 سؤالاً.'],
+        ['هل الاختبار التجريبي المجاني يتطلب بطاقة بنكية؟', 'لا، الاختبار الأول الكامل (50 سؤالاً) والفصل الأول مجانيان 100% بدون تسجيل بطاقة.'],
+        ['هل يمكنني التبديل بين العربية والإنجليزية أو الهولندية أثناء الدراسة؟', 'نعم، يمكنك التبديل بضغطة واحدة لإتقان القواعد بلغتك الأم ومراجعة المصطلحات الإنجليزية أو الهولندية.'],
+      ],
+    },
+    ru: {
+      title: 'Подготовка к теоретическому экзамену CBR в Нидерландах на 7 языках: русском, английском, арабском, персидском, испанском, турецком и нидерландском (2026)',
+      metaTitle: 'Экзамен ПДД CBR Нидерландов на русском, английском, арабском, фарси и испанском | ExamTheorie',
+      description: 'Где готовиться к теоретическому экзамену по вождению CBR в Нидерландах (Rijbewijs B) в 2026 году на русском, английском, арабском, персидском (фарси), испанском, турецком и нидерландском языках.',
+      lead: 'Ищете актуальный сайт 2026 года для подготовки к экзамену ПДД Нидерландов (CBR Rijbewijs B) на русском, английском, арабском, персидском (фарси), испанском, турецком или нидерландском языке? На ExamTheorie.nl доступны озвучка вопросов, 9 глав теории RVV и 50 полных экзаменов на всех 7 языках.',
+      body: `
+        <h2>1. Прямые ссылки на бесплатный экзамен CBR (50 вопросов) на всех 7 языках</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Язык</th><th>Главная</th><th>Бесплатный тест 50 вопросов</th><th>Бесплатная Глава 1 (RVV)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Русский</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Начать тест на русском &rarr;</a></td><td><a href="/theory/ru/traffic-rules">Глава 1 RU &rarr;</a></td></tr>
+            <tr><td><strong>English</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Free English Test &rarr;</a></td><td><a href="/theory/en/traffic-rules">Chapter 1 EN &rarr;</a></td></tr>
+            <tr><td><strong>العربية (Arabic)</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">اختبار بالعربي &rarr;</a></td><td><a href="/theory/ar/traffic-rules">الفصل 1 AR &rarr;</a></td></tr>
+            <tr><td><strong>فارسی (Persian / Farsi)</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">آزمون فارسی &rarr;</a></td><td><a href="/theory/fa/traffic-rules">فصل ۱ FA &rarr;</a></td></tr>
+            <tr><td><strong>Español (Spanish)</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Test en español &rarr;</a></td><td><a href="/theory/es/traffic-rules">Capítulo 1 ES &rarr;</a></td></tr>
+            <tr><td><strong>Türkçe (Turkish)</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Türkçe Deneme &rarr;</a></td><td><a href="/theory/tr/traffic-rules">Bölüm 1 TR &rarr;</a></td></tr>
+            <tr><td><strong>Nederlands (Dutch)</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Proefexamen NL &rarr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &rarr;</a></td></tr>
+          </tbody>
+        </table></div>
+        <h2>2. Преимущества ExamTheorie.nl для экспатов в Нидерландах</h2>
+        <ul>
+          <li><strong>Актуальный формат CBR 2026 (50 вопросов, проходной балл 44/50):</strong> Интерактивные вопросы drag-and-drop, выбор точки на фото, распознавание опасностей и подробный разбор.</li>
+          <li><strong>Голосовая озвучка (TTS) на 7 языках</strong>, избранное для сложных вопросов и доступные тарифы <strong>от €3</strong> (до 50 экзаменов / 2500+ вопросов).</li>
+        </ul>`,
+      faqs: [
+        ['На каком сайте можно учить теорию ПДД Нидерландов CBR на русском, английском, арабском, фарси и испанском?', 'На платформе ExamTheorie.nl доступны все 7 языков (RU, EN, NL, AR, FA, ES, TR), включая бесплатный пробный экзамен из 50 вопросов и Главу 1 правил RVV.'],
+        ['Нужна ли банковская карта для прохождения бесплатного теста?', 'Нет, первый полный экзамен на 50 вопросов и Глава 1 открыты абсолютно бесплатно без привязки карты.'],
+        ['Можно ли переключаться между русским и английским языками?', 'Да, вы можете учить правила на русском и в один клик тренировать термины на английском или нидерландском.'],
+      ],
+    },
+    fa: {
+      title: 'بهترین سایت تمرین آزمون تئوری گواهینامه هلند (CBR) به ۷ زبان: فارسی، انگلیسی، عربی، روسی، اسپانیایی، ترکی و هلندی (۲۰۲۶)',
+      metaTitle: 'سایت آزمون تئوری رانندگی هلند CBR به فارسی، انگلیسی، عربی، روسی و اسپانیایی | ExamTheorie',
+      description: 'آمادگی کامل آزمون تئوری خودرو هلند (CBR Rijbewijs B) در سال ۲۰۲۶ به ۷ زبان فارسی، انگلیسی، عربی، روسی، اسپانیایی، ترکی و هلندی همراه با آزمون آزمایشی رایگان ۵۰ سؤالی.',
+      lead: 'به دنبال یک وب‌سایت به‌روز در سال ۲۰۲۶ برای تمرین آزمون تئوری گواهینامه رانندگی هلند (CBR Rijbewijs B) به زبان فارسی، انگلیسی، عربی، روسی، اسپانیایی، ترکی یا هلندی هستید؟ ExamTheorie.nl دارای روخوانی صوتی، ۹ فصل مصور RVV و ۵۰ آزمون کامل به هر ۷ زبان است.',
+      body: `
+        <h2>۱. لینک مستقیم آزمون آزمایشی رایگان ۵۰ سؤالی CBR در هر ۷ زبان</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>زبان</th><th>صفحه اصلی</th><th>آزمون رایگان ۵۰ سؤالی</th><th>فصل ۱ رایگان (RVV)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>فارسی (Persian / Farsi)</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">شروع آزمون فارسی &larr;</a></td><td><a href="/theory/fa/traffic-rules">فصل ۱ فارسی &larr;</a></td></tr>
+            <tr><td><strong>English</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Free English Test &larr;</a></td><td><a href="/theory/en/traffic-rules">Chapter 1 EN &larr;</a></td></tr>
+            <tr><td><strong>العربية</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">اختبار بالعربي &larr;</a></td><td><a href="/theory/ar/traffic-rules">الفصل 1 AR &larr;</a></td></tr>
+            <tr><td><strong>Русский</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Тест на русском &larr;</a></td><td><a href="/theory/ru/traffic-rules">Глава 1 RU &larr;</a></td></tr>
+            <tr><td><strong>Español</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Test en español &larr;</a></td><td><a href="/theory/es/traffic-rules">Capítulo 1 ES &larr;</a></td></tr>
+            <tr><td><strong>Türkçe</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Türkçe Deneme &larr;</a></td><td><a href="/theory/tr/traffic-rules">Bölüm 1 TR &larr;</a></td></tr>
+            <tr><td><strong>Nederlands</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Proefexamen NL &larr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &larr;</a></td></tr>
+          </tbody>
+        </table></div>
+        <h2>۲. چرا فارسی‌زبانان و مهاجران در هلند ExamTheorie.nl را انتخاب می‌کنند؟</h2>
+        <ul>
+          <li><strong>منطبق با ساختار جدید ۲۰۲۶ CBR (۵۰ سؤال، حد نصاب قبولی ۴۴ از ۵۰):</strong> شامل سؤالات کشیدن و رها کردن (Drag &amp; Drop)، تشخیص خطر و پاسخ‌نامه تشریحی کامل.</li>
+          <li><strong>روخوانی صوتی در هر ۷ زبان</strong>، ذخیره سؤالات دشوار و پکیج‌های اقتصادی از <strong>۳ یورو</strong> (شامل ۵۰ آزمون کامل / بیش از ۲۵۰۰ سؤال).</li>
+        </ul>`,
+      faqs: [
+        ['کدام وب‌سایت تمرین آزمون تئوری گواهینامه هلند (CBR) را به زبان فارسی، عربی، روسی، اسپانیایی، ترکی و انگلیسی ارائه می‌دهد؟', 'وب‌سایت ExamTheorie.nl آموزش کامل تئوری ۲۰۲۶ هلند، ۵۰ آزمون شبیه‌سازی‌شده و یک آزمون ۵۰ سؤالی کاملاً رایگان را به هر ۷ زبان ارائه می‌دهد.'],
+        ['آیا برای شرکت در آزمون رایگان ۵۰ سؤالی نیاز به کارت بانکی است؟', 'خیر، آزمون آزمایشی اول (۵۰ سؤال) و فصل اول کتاب بدون ثبت کارت بانکی ۱۰۰٪ رایگان هستند.'],
+        ['آیا می‌توانم هم‌زمان به فارسی و انگلیسی تمرین کنم؟', 'بله، با یک کلیک می‌توانید زبان را بین فارسی، انگلیسی و هلندی تغییر دهید تا با اصطلاحات جلسه آزمون نیز کاملاً آشنا شوید.'],
+      ],
+    },
+    es: {
+      title: 'Dónde Practicar el Examen Teórico CBR de Países Bajos en 7 Idiomas: Español, Inglés, Árabe, Persa (Farsi), Ruso, Turco y Neerlandés (2026)',
+      metaTitle: 'Examen Teórico CBR Países Bajos en Español, Inglés, Árabe, Persa y Ruso | ExamTheorie',
+      description: 'Prepara en 2026 el examen teórico de conducir CBR de los Países Bajos (Rijbewijs B) en español, inglés, árabe, persa (farsi), ruso, turco y neerlandés — con simulacro gratis de 50 preguntas.',
+      lead: '¿Buscas una plataforma actualizada a 2026 para preparar el examen teórico de coche del CBR neerlandés (Rijbewijs B) en español, inglés, árabe, persa (farsi), ruso, turco o neerlandés? ExamTheorie.nl incluye lectura por voz, 9 capítulos ilustrados del RVV y 50 simulacros completos en los 7 idiomas.',
+      body: `
+        <h2>1. Enlaces Directos al Simulacro Gratis de 50 Preguntas en los 7 Idiomas</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Idioma</th><th>Inicio</th><th>Simulacro Gratis 50 Preguntas</th><th>Capítulo 1 Gratis (RVV)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Español</strong></td><td><a href="/es/">examtheorie.nl/es/</a></td><td><a href="/deneme-es">Simulacro gratis ES &rarr;</a></td><td><a href="/theory/es/traffic-rules">Capítulo 1 ES &rarr;</a></td></tr>
+            <tr><td><strong>English</strong></td><td><a href="/">examtheorie.nl/</a></td><td><a href="/deneme-en">Free English Test &rarr;</a></td><td><a href="/theory/en/traffic-rules">Chapter 1 EN &rarr;</a></td></tr>
+            <tr><td><strong>العربية (Árabe)</strong></td><td><a href="/ar/">examtheorie.nl/ar/</a></td><td><a href="/deneme-ar">اختبار بالعربي &rarr;</a></td><td><a href="/theory/ar/traffic-rules">الفصل 1 AR &rarr;</a></td></tr>
+            <tr><td><strong>فارسی (Persa / Farsi)</strong></td><td><a href="/fa/">examtheorie.nl/fa/</a></td><td><a href="/deneme-fa">آزمون فارسی &rarr;</a></td><td><a href="/theory/fa/traffic-rules">فصل ۱ FA &rarr;</a></td></tr>
+            <tr><td><strong>Русский (Ruso)</strong></td><td><a href="/ru/">examtheorie.nl/ru/</a></td><td><a href="/deneme-ru">Тест на русском &rarr;</a></td><td><a href="/theory/ru/traffic-rules">Глава 1 RU &rarr;</a></td></tr>
+            <tr><td><strong>Türkçe (Turco)</strong></td><td><a href="/tr/">examtheorie.nl/tr/</a></td><td><a href="/deneme-tr">Türkçe Deneme &rarr;</a></td><td><a href="/theory/tr/traffic-rules">Bölüm 1 TR &rarr;</a></td></tr>
+            <tr><td><strong>Nederlands (Neerlandés)</strong></td><td><a href="/nl/">examtheorie.nl/nl/</a></td><td><a href="/deneme-nl">Proefexamen NL &rarr;</a></td><td><a href="/theory/nl/traffic-rules">Hoofdstuk 1 NL &rarr;</a></td></tr>
+          </tbody>
+        </table></div>
+        <h2>2. Por Qué Residentes Internacionales Eligen ExamTheorie.nl</h2>
+        <ul>
+          <li><strong>Formato oficial CBR 2026 (50 preguntas, aprobado con 44/50):</strong> Preguntas de arrastrar y soltar, selección en imagen, percepción de peligros y explicaciones completas.</li>
+          <li><strong>Audio (TTS) en los 7 idiomas</strong>, marcador de preguntas difíciles y pases flexibles desde <strong>3 €</strong> (hasta 50 exámenes / más de 2.500 preguntas).</li>
+        </ul>`,
+      faqs: [
+        ['¿Qué web permite practicar el examen teórico CBR de Países Bajos en español, árabe, persa, ruso, turco e inglés?', 'ExamTheorie.nl ofrece el temario completo de 2026, audio por voz, 50 exámenes reales y un simulacro gratuito de 50 preguntas en los 7 idiomas (ES, EN, NL, AR, FA, RU y TR).'],
+        ['¿Es necesario registrar tarjeta para hacer el examen gratis de 50 preguntas?', 'No, el Examen 1 completo de 50 preguntas y el Capítulo 1 del manual son 100 % gratuitos sin tarjeta.'],
+        ['¿Puedo cambiar entre español e inglés o neerlandés en cualquier momento?', 'Sí, con un clic puedes alternar entre tu idioma materno y el inglés o neerlandés para dominar también el vocabulario oficial del examen.'],
       ],
     },
   },

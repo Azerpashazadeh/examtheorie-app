@@ -16,7 +16,7 @@ const {
 const ROOT = process.cwd();
 const BASE_URL = 'https://examtheorie.nl';
 const OG_IMAGE = `${BASE_URL}/og-image.jpg`;
-const TODAY = '2026-11-27';
+const TODAY = '2026-11-29';
 
 function esc(s) {
   return String(s)
