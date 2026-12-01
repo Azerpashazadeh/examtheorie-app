@@ -2440,6 +2440,8 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
                   resultButton.setAttribute("aria-disabled", "false");
                   clearInterval(timerInterval_S3);
                   resultUnlockTimeoutS3 = null;
+                  if (typeof setCompleted === "function") { try { setCompleted(); } catch (_) {} }
+                  notifyNewSystem(); // auto-sync on 8m unlock
               }, remainingMs);
           }
 
@@ -2480,6 +2482,9 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
             document.getElementById("failOrPass").textContent = "للأسف فشلتم";
             document.getElementById("failOrPassIcon").src =
               "https://static.wixstatic.com/media/4b688f_149ee4392b034dac89b73aef8268aef9~mv2.png";
+          }
+          if (resultAccessAllowedS3 && !timesUp) {
+            notifyNewSystem(); // auto-sync on section3 finish
           }
         }
       }
@@ -4245,14 +4250,73 @@ if (viewBtn) {
     </script>
 <script src="auth-guard.js?v=20261125"></script>
 <script>
+const ET_SUPABASE_URL = "https://rvbcsakzfadhtlfeigus.supabase.co";
+const ET_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ2YmNzYWt6ZmFkaHRsZmVpZ3VzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzNjE0NTAsImV4cCI6MjA4NjkzNzQ1MH0.jU0Yt5pMurD9vhZeDTQCasQLkz-saZlhWekXDgUegRs";
+const ET_EXAM_ALERT_SESSION = new URLSearchParams(window.location.search).get("alertSession") || (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "");
+let __etCachedAuth = null;
+let __etCompletionSent = false;
+
+(function warmExamAuthSession() {
+    function readLocalToken() {
+        try {
+            const raw = localStorage.getItem("sb-rvbcsakzfadhtlfeigus-auth-token");
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            const session = parsed?.currentSession || parsed?.session || parsed;
+            if (session?.access_token && session?.user?.id) {
+                return { accessToken: session.access_token, userId: session.user.id };
+            }
+        } catch (_) {}
+        return null;
+    }
+    __etCachedAuth = readLocalToken();
+    let tries = 0;
+    const iv = setInterval(async () => {
+        tries++;
+        if (typeof window.supabase !== "undefined" && window.supabase.createClient) {
+            clearInterval(iv);
+            try {
+                const client = window.supabase.createClient(ET_SUPABASE_URL, ET_SUPABASE_KEY);
+                const { data } = await client.auth.getSession();
+                if (data?.session?.access_token && data?.session?.user?.id) {
+                    __etCachedAuth = { accessToken: data.session.access_token, userId: data.session.user.id };
+                }
+                client.auth.onAuthStateChange((_ev, session) => {
+                    if (session?.access_token && session?.user?.id) {
+                        __etCachedAuth = { accessToken: session.access_token, userId: session.user.id };
+                    }
+                });
+            } catch (_) {}
+        } else if (tries > 60) {
+            clearInterval(iv);
+        }
+    }, 250);
+})();
+
+function getExamAuthSnapshot() {
+    if (__etCachedAuth?.accessToken && __etCachedAuth?.userId) return __etCachedAuth;
+    try {
+        const raw = localStorage.getItem("sb-rvbcsakzfadhtlfeigus-auth-token");
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            const session = parsed?.currentSession || parsed?.session || parsed;
+            if (session?.access_token && session?.user?.id) {
+                __etCachedAuth = { accessToken: session.access_token, userId: session.user.id };
+                return __etCachedAuth;
+            }
+        }
+    } catch (_) {}
+    return null;
+}
+
 function resolveExamParentOrigin() {
-    let targetOrigin = 'https://examtheorie.nl';
+    let targetOrigin = "https://examtheorie.nl";
     if (document.referrer) {
         try { targetOrigin = new URL(document.referrer).origin; } catch (_) {}
-    } else if (window.location.origin && window.location.origin !== 'null' && !window.location.hostname.includes('github.io')) {
+    } else if (window.location.origin && window.location.origin !== "null" && !window.location.hostname.includes("github.io")) {
         targetOrigin = window.location.origin;
-    } else if (window.location.protocol === 'file:') {
-        targetOrigin = '*';
+    } else if (window.location.protocol === "file:") {
+        targetOrigin = "*";
     }
     return targetOrigin;
 }
@@ -4266,20 +4330,108 @@ function hasNonEmptyUserAnswerS3(ua) {
     if (Array.isArray(ua)) {
         return ua.some(item => {
             if (item === null || item === undefined) return false;
-            if (typeof item === 'object') return Boolean(item.id && item.target);
+            if (typeof item === "object") return Boolean(item.id && item.target);
             return String(item).trim().length > 0;
         });
     }
-    if (typeof ua === 'object') return Boolean(ua.id && ua.target);
+    if (typeof ua === "object") return Boolean(ua.id && ua.target);
     return String(ua).trim().length > 0;
 }
+function persistExamCompletionDirect(payload) {
+    const { testNumber, lang, answeredCount, correctCount, totalQuestions, durationSeconds, elapsedSeconds, alertSession } = payload;
+    try {
+        const lsKey = "et_completed_" + lang;
+        const stored = JSON.parse(localStorage.getItem(lsKey) || "[]");
+        const arr = Array.isArray(stored) ? stored : [];
+        if (!arr.includes(testNumber)) {
+            arr.push(testNumber);
+            localStorage.setItem(lsKey, JSON.stringify(arr));
+        }
+    } catch (_) {}
+
+    const auth = getExamAuthSnapshot();
+    if (!auth) return;
+
+    try {
+        localStorage.setItem("et_pending_sync_" + lang, JSON.stringify({
+            userId: auth.userId,
+            testNumber,
+            ts: Date.now()
+        }));
+    } catch (_) {}
+
+    const baseHeaders = {
+        "apikey": ET_SUPABASE_KEY,
+        "Authorization": "Bearer " + auth.accessToken,
+        "Content-Type": "application/json"
+    };
+    const progressRow = {
+        user_id: auth.userId,
+        test_number: testNumber,
+        language: lang,
+        answered_count: answeredCount,
+        correct_count: correctCount,
+        total_questions: totalQuestions,
+        duration_seconds: durationSeconds
+    };
+
+    fetch(ET_SUPABASE_URL + "/rest/v1/user_progress?on_conflict=user_id,test_number,language", {
+        method: "POST",
+        headers: { ...baseHeaders, "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(progressRow),
+        keepalive: true
+    }).then(res => {
+        if (!res.ok) {
+            return fetch(ET_SUPABASE_URL + "/rest/v1/user_progress?on_conflict=user_id,test_number,language", {
+                method: "POST",
+                headers: { ...baseHeaders, "Prefer": "resolution=merge-duplicates,return=minimal" },
+                body: JSON.stringify({ user_id: auth.userId, test_number: testNumber, language: lang }),
+                keepalive: true
+            });
+        }
+    }).catch(() => {});
+
+    fetch(ET_SUPABASE_URL + "/rest/v1/user_exam_attempts", {
+        method: "POST",
+        headers: { ...baseHeaders, "Prefer": "return=minimal" },
+        body: JSON.stringify({
+            user_id: auth.userId,
+            test_number: testNumber,
+            language: lang,
+            answered_count: answeredCount,
+            correct_count: correctCount,
+            total_questions: totalQuestions,
+            duration_seconds: durationSeconds
+        }),
+        keepalive: true
+    }).catch(() => {});
+
+    if (alertSession && Number.isInteger(elapsedSeconds) && elapsedSeconds >= 480 && elapsedSeconds <= 1080) {
+        fetch(ET_SUPABASE_URL + "/functions/v1/telegram-fast-test-alert", {
+            method: "POST",
+            headers: baseHeaders,
+            body: JSON.stringify({
+                testNumber,
+                language: lang,
+                elapsedSeconds,
+                alertSession,
+                answeredCount,
+                correctCount,
+                totalQuestions
+            }),
+            keepalive: true
+        }).catch(() => {});
+    }
+}
 function notifyNewSystem() {
-    if (!resultAccessAllowedS3) return;
-    const testNumber = window.DYNAMIC_TEST_NUMBER;
-    const lang = 'ar';
-    const alertSession = new URLSearchParams(window.location.search).get('alertSession');
-    const elapsedSeconds = TIME_LIMIT_S3 - timeLeft_S3;
-    if (typeof checkAnswersAndUpdateBlocks === 'function') {
+    if (!resultAccessAllowedS3 || __etCompletionSent) return;
+    __etCompletionSent = true;
+    const testNumber = Number(window.DYNAMIC_TEST_NUMBER) || 1;
+    const lang = "ar";
+    const alertSession = ET_EXAM_ALERT_SESSION;
+    const rawElapsed = Math.round(TIME_LIMIT_S3 - timeLeft_S3);
+    const elapsedSeconds = Number.isFinite(rawElapsed) ? rawElapsed : null;
+    if (typeof checkAnswersAndUpdateBlocks === "function") {
         try { checkAnswersAndUpdateBlocks(); } catch (_) {}
     }
     const totalQuestions = Array.isArray(allQuestionsS3) && allQuestionsS3.length > 0 ? allQuestionsS3.length : 50;
@@ -4290,28 +4442,41 @@ function notifyNewSystem() {
         ? correctAnswerS3.questions.filter(x => x && x.isCorrect === true).length
         : (Number.isInteger(correctAnswerS3?.correct) ? correctAnswerS3.correct : 0);
     const durationSeconds = Number.isFinite(elapsedSeconds)
-        ? Math.max(0, Math.min(TIME_LIMIT_S3, Math.round(elapsedSeconds)))
+        ? Math.max(0, Math.min(TIME_LIMIT_S3, elapsedSeconds))
         : null;
+
+    persistExamCompletionDirect({
+        testNumber,
+        lang,
+        answeredCount,
+        correctCount,
+        totalQuestions,
+        durationSeconds,
+        elapsedSeconds,
+        alertSession
+    });
+
     const parentWin = getExamParentWindow();
-    if (!parentWin) return;
-    try {
-        const targetOrigin = resolveExamParentOrigin();
-        parentWin.postMessage({
-            action: 'testCompleted',
-            testNumber,
-            lang,
-            answeredCount,
-            correctCount,
-            totalQuestions,
-            durationSeconds
-        }, targetOrigin);
-        if (alertSession && Number.isInteger(elapsedSeconds) && elapsedSeconds >= 480 && elapsedSeconds <= 1080) {
-            parentWin.postMessage({ action: 'fastTestResultClick', testNumber, lang, elapsedSeconds, alertSession, answeredCount, correctCount, totalQuestions }, targetOrigin);
+    if (parentWin) {
+        try {
+            const targetOrigin = resolveExamParentOrigin();
+            parentWin.postMessage({
+                action: "testCompleted",
+                testNumber,
+                lang,
+                answeredCount,
+                correctCount,
+                totalQuestions,
+                durationSeconds
+            }, targetOrigin);
+            if (alertSession && Number.isInteger(elapsedSeconds) && elapsedSeconds >= 480 && elapsedSeconds <= 1080) {
+                parentWin.postMessage({ action: "fastTestResultClick", testNumber, lang, elapsedSeconds, alertSession, answeredCount, correctCount, totalQuestions }, targetOrigin);
+            }
+        } catch (e) {
+            console.error("Completion postMessage failed:", e);
         }
-        console.log('Test ' + testNumber + ' (' + lang + ') completion reported (' + answeredCount + '/' + totalQuestions + ' answered, ' + correctCount + ' correct)');
-    } catch (e) {
-        console.error('Completion notification failed:', e);
     }
+    console.log("Test " + testNumber + " (" + lang + ") completion synced (" + answeredCount + "/" + totalQuestions + " answered, " + correctCount + " correct)");
 }
 (function setupMobileExamOverlaySupport() {
     const isOverlay = Boolean(window.parent && window.parent !== window);

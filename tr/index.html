@@ -6265,6 +6265,21 @@
                         if (completedTests.includes(item.testNumber)) unconfirmedCompletions.delete(key);
                         else completedTests.push(item.testNumber);
                     }
+                    try {
+                        const pendingRaw = localStorage.getItem('et_pending_sync_' + lang);
+                        if (pendingRaw) {
+                            const pending = JSON.parse(pendingRaw);
+                            if (pending && pending.userId === userId && Number.isInteger(pending.testNumber)) {
+                                if (completedTests.includes(pending.testNumber)) {
+                                    localStorage.removeItem('et_pending_sync_' + lang);
+                                } else if (Date.now() - Number(pending.ts || 0) < 45000) {
+                                    completedTests.push(pending.testNumber);
+                                } else {
+                                    localStorage.removeItem('et_pending_sync_' + lang);
+                                }
+                            }
+                        }
+                    } catch (_) {}
                     localStorage.setItem(lsKey(lang), JSON.stringify(completedTests));
                     progressRevision++;
                 }
@@ -6520,6 +6535,14 @@
         window.addEventListener('focus', refreshProgressOnReturn);
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') void refreshProgressOnReturn();
+        });
+        window.addEventListener('pageshow', () => {
+            void refreshProgressOnReturn();
+        });
+        window.addEventListener('storage', (ev) => {
+            if (ev.key && ev.key.startsWith('et_completed_')) {
+                void buildTestButtons(false);
+            }
         });
 
         /* ─── PERİYODİK SESSION CHECK ─── */
