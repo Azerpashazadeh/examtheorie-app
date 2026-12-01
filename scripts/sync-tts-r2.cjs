@@ -50,7 +50,7 @@ function parseArgs(argv) {
     scope: 'all', // all | exams | quizzes | theory
     langs: ALL_LANGS.slice(),
     voices: ALL_VOICES.slice(),
-    maxTest: 5,
+    maxTest: 25,
     limit: Infinity,
     concurrency: 2,
     delayMs: 700,
@@ -158,11 +158,15 @@ async function collectCorpus(opts) {
     }
   }
 
-  // Priority 1: Exams — loop testNum OUTER, lang INNER so Test 1 (deneme-*) finishes across ALL 7 languages first!
+  // Priority 1: Exams — loop testNum OUTER (1..maxTest) so Test 6, Test 7, Test 8... finish in exact order!
   if (opts.scope === 'all' || opts.scope === 'exams') {
+    const langOrder = ['tr', 'nl', 'en', 'ar', 'ru', 'fa', 'es'].filter((l) => opts.langs.includes(l));
+    for (const extra of opts.langs) {
+      if (!langOrder.includes(extra)) langOrder.push(extra);
+    }
     for (let tNum = 1; tNum <= opts.maxTest; tNum++) {
-      const tier = tNum === 1 ? 0 : 1;
-      for (const lang of opts.langs) {
+      const tier = tNum;
+      for (const lang of langOrder) {
         for (const fType of EXAM_FILE_TYPES) {
           const data = await loadExamJson(lang, tNum, fType);
           if (!data || !Array.isArray(data.sorular)) continue;
@@ -230,15 +234,15 @@ async function collectCorpus(opts) {
 
   const catOrder = { exams: 1, theory: 2, quizzes: 3 };
   const ordered = Array.from(itemsByKey.values()).sort((a, b) => {
-    const ta = a.tier ?? 2;
-    const tb = b.tier ?? 2;
-    if (ta !== tb) return ta - tb;
     const va = a.keyInfo.voice === 'capella' ? 0 : 1;
     const vb = b.keyInfo.voice === 'capella' ? 0 : 1;
     if (va !== vb) return va - vb;
     const ca = catOrder[a.category] || 9;
     const cb = catOrder[b.category] || 9;
-    return ca - cb;
+    if (ca !== cb) return ca - cb;
+    const ta = a.tier ?? 999;
+    const tb = b.tier ?? 999;
+    return ta - tb;
   });
 
   return { items: ordered, stats };
@@ -347,6 +351,7 @@ async function main() {
     let generated = 0;
     let cursor = 0;
     let aborted = false;
+    let consecutiveTransientErrors = 0;
 
     async function worker() {
       while (!aborted) {
@@ -366,6 +371,7 @@ async function main() {
           const tmp = `${outPath}.${process.pid}.${idx}.tmp`;
           fs.writeFileSync(tmp, res.audioBuffer);
           fs.renameSync(tmp, outPath);
+          consecutiveTransientErrors = 0;
           generated++;
           if (generated % 25 === 0 || generated === toGenerate.length) {
             console.log(`  [${generated}/${toGenerate.length}] OK (${category} · ${keyInfo.shortLang}/${keyInfo.voice} · ${res.sizeBytes}B)`);
@@ -374,9 +380,11 @@ async function main() {
           await sleep(waitMs);
         } catch (err) {
           const msg = String((err && err.message) || err);
-          if (/fetch failed|ENOTFOUND|ECONNRESET|ETIMEDOUT|bağlanılamadı/i.test(msg)) {
-            console.warn(`\n[TTS Sync] Network/sleep hiccup (${keyInfo.objectKey}), waiting 12s and retrying...`);
-            await sleep(12000);
+          if (/fetch failed|ENOTFOUND|ECONNRESET|ETIMEDOUT|bağlanılamadı|Headers Overflow|batchexecute|429|500|502|503|504|timeout|socket|empty/i.test(msg) && consecutiveTransientErrors < 8) {
+            consecutiveTransientErrors++;
+            const backoffSec = Math.min(90, 12 * consecutiveTransientErrors);
+            console.warn(`\n[TTS Sync] Transient hiccup #${consecutiveTransientErrors} (${keyInfo.objectKey}: ${msg.slice(0, 120)}), waiting ${backoffSec}s and retrying...`);
+            await sleep(backoffSec * 1000);
             cursor = Math.max(0, idx);
             continue;
           }
@@ -492,11 +500,14 @@ async function main() {
     do {
       try {
         const newlyUploaded = await runUploadPass();
-        const totalInR2 = Object.keys(manifest).length;
-        if (newlyUploaded > 0 || !opts.watchUpload) {
-          console.log(`[TTS Sync] R2 sync pass (+${newlyUploaded} uploaded, ${totalInR2}/${items.length} total in R2).`);
+        let itemsInR2 = 0;
+        for (const it of items) {
+          if (manifest[it.keyInfo.objectKey]) itemsInR2++;
         }
-        if (!opts.watchUpload || totalInR2 >= items.length) break;
+        if (newlyUploaded > 0 || !opts.watchUpload) {
+          console.log(`[TTS Sync] R2 sync pass (+${newlyUploaded} uploaded, ${itemsInR2}/${items.length} scope items in R2).`);
+        }
+        if (!opts.watchUpload || itemsInR2 >= items.length) break;
       } catch (err) {
         if (!opts.watchUpload) throw err;
         console.warn(`[TTS Sync] Watch-upload network hiccup (${err.message || err}), retrying in 15s...`);
