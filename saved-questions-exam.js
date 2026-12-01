@@ -179,7 +179,8 @@
       if (!Number.isInteger(numara) || numara < 1) return null;
 
       var testNum = Number(window.DYNAMIC_TEST_NUMBER) || 1;
-      var contentTest = ((testNum - 1) % 5) + 1;
+      var cycleLen = (lang === 'ru' || lang === 'fa' || lang === 'es') ? 5 : 25;
+      var contentTest = Number(window.CONTENT_TEST_NUMBER) || (((testNum - 1) % cycleLen) + 1);
       var fileType = 'radio';
       if (q.type === 'dragdrop') fileType = 'dragdrop';
       else if (q.type === 'image') fileType = 'resimsech';
