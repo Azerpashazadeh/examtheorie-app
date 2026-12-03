@@ -1048,6 +1048,9 @@
 
     function notifyOpener() {
       try {
+        localStorage.setItem('et_savedq_ping_' + lang, String(Date.now()));
+      } catch (_) {}
+      try {
         if (window.opener && !window.opener.closed) {
           window.opener.postMessage({ action: 'savedQuestionsUpdated', lang: lang }, '*');
         }
@@ -1302,8 +1305,11 @@
               file_type: item.fileType,
               question_numara: item.numara,
               source_test: item.sourceTest
-            }, { onConflict: 'user_id,language,content_test,file_type,question_numara' });
+            }, { onConflict: 'user_id,language,content_test,file_type,question_numara' })
+            .select('id')
+            .maybeSingle();
           if (!ins.error) {
+            if (ins.data && ins.data.id) item.dbId = ins.data.id;
             item.removedFromDb = false;
             btn.classList.remove('is-removed');
             btn.textContent = T.masterBtn;
@@ -1481,6 +1487,8 @@
           if (q.video) {
             var vid = document.createElement('video');
             vid.controls = true;
+            vid.playsInline = true;
+            vid.preload = 'metadata';
             vid.className = 'question-video';
             var src = document.createElement('source');
             src.src = q.video;

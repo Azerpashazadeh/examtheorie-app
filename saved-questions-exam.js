@@ -1,7 +1,7 @@
 /*!
  * ExamTheorie — Saved Difficult Questions ("Zorlandığım Sorular") Exam Bookmark Add-on
- * Instant 0ms Optimistic UI + Zero-thrash state rendering.
- * Works on BOTH paid test-{lang}.html AND free deneme-{lang}.html!
+ * Instant 0ms Optimistic UI + Zero-thrash state rendering + Race-free Supabase sync.
+ * Works on BOTH paid test-{lang}.html (Tests 1–50) AND free deneme-{lang}.html!
  */
 (function () {
   'use strict';
@@ -89,8 +89,10 @@
     var sbClient = null;
     var currentUserId = null;
     var authChecked = false;
+    var authSubBound = false;
     var savedKeys = new Set();
     var opSeqByKey = new Map();
+    var pendingDesiredByKey = new Map();
     var toolbarBtn = null;
     var activePointer = null;
     var lastRenderedSig = '';
@@ -125,15 +127,16 @@
         '.drag-drop-container img{pointer-events:none}',
         '.questionS3>.drag-drop-container{touch-action:pan-y pinch-zoom!important}',
         '.drag-drop-container .box{touch-action:none!important}',
-        '.et-toolbar-savebtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-family:Outfit,Inter,"Segoe UI",sans-serif;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;transition:background .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease;pointer-events:auto!important;user-select:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 6px rgba(15,23,42,.05);touch-action:manipulation}',
+        '.et-toolbar-savebtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-family:Outfit,Inter,"Segoe UI",sans-serif;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;transition:background .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease,transform .1s ease;pointer-events:auto!important;user-select:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 6px rgba(15,23,42,.05);touch-action:manipulation;position:relative;z-index:5}',
         /* Guarantee clicks ALWAYS land directly on <button>, never on inner SVG/span */
         '.et-toolbar-savebtn *{pointer-events:none!important}',
         '.et-toolbar-savebtn[hidden]{display:none!important}',
         '.et-toolbar-savebtn:hover{border-color:#f59e0b;background:#fffbeb;color:#b45309}',
-        '.et-toolbar-savebtn:active{transform:scale(.96)}',
+        '.et-toolbar-savebtn:active{transform:scale(.95)}',
         '.et-toolbar-savebtn svg{width:15.5px;height:15.5px;flex-shrink:0;color:#f59e0b}',
-        '.et-toolbar-savebtn.is-saved{border-color:#f59e0b!important;background:linear-gradient(135deg,#fffbeb,#fef3c7)!important;color:#92400e!important;box-shadow:0 3px 10px rgba(245,158,11,.22)}',
-        '.et-toolbar-savebtn.is-saved svg{color:#d97706}',
+        '.et-toolbar-savebtn.is-saved{border-color:#d97706!important;background:linear-gradient(135deg,#fde68a,#fbbf24)!important;color:#78350f!important;box-shadow:0 3px 12px rgba(245,158,11,.34)!important}',
+        '.et-toolbar-savebtn.is-saved:hover{border-color:#b45309!important;background:linear-gradient(135deg,#fcd34d,#f59e0b)!important;color:#451a03!important}',
+        '.et-toolbar-savebtn.is-saved svg{color:#b45309!important}',
         '@media(max-width:960px){' +
           '.et-toolbar-savebtn{width:32px;height:32px;padding:0;gap:0}' +
           '.et-toolbar-savebtn .et-saveq-lbl{display:none}' +
@@ -197,6 +200,9 @@
 
     function notifyParentWindow() {
       try {
+        localStorage.setItem('et_savedq_ping_' + lang, String(Date.now()));
+      } catch (_) {}
+      try {
         var pw = (window.opener && !window.opener.closed)
           ? window.opener
           : (window.parent && window.parent !== window ? window.parent : null);
@@ -206,8 +212,8 @@
       } catch (_) {}
     }
 
-    async function ensureSupabase() {
-      if (sbClient && authChecked) return Boolean(currentUserId);
+    async function ensureSupabase(forceRefresh) {
+      if (sbClient && authChecked && !forceRefresh) return Boolean(currentUserId);
       if (typeof window.supabase === 'undefined') {
         await new Promise(function (resolve, reject) {
           var existing = document.querySelector('script[src*="@supabase/supabase-js"]');
@@ -230,12 +236,31 @@
       if (!sbClient) {
         sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       }
-      var res = await sbClient.auth.getSession();
+      if (!authSubBound && sbClient.auth && typeof sbClient.auth.onAuthStateChange === 'function') {
+        authSubBound = true;
+        sbClient.auth.onAuthStateChange(function (_ev, session) {
+          currentUserId = session && session.user ? session.user.id : null;
+          authChecked = true;
+        });
+      }
+      var res = forceRefresh
+        ? await sbClient.auth.refreshSession()
+        : await sbClient.auth.getSession();
+      if ((!res || !res.data || !res.data.session) && !forceRefresh) {
+        try { res = await sbClient.auth.refreshSession(); } catch (_) {}
+      }
       currentUserId = res && res.data && res.data.session && res.data.session.user
         ? res.data.session.user.id
         : null;
       authChecked = true;
       return Boolean(currentUserId);
+    }
+
+    function applyPendingOverlay() {
+      pendingDesiredByKey.forEach(function (want, key) {
+        if (want) savedKeys.add(key);
+        else savedKeys.delete(key);
+      });
     }
 
     async function loadSavedSet() {
@@ -245,12 +270,14 @@
           savedKeys.add(g.contentTest + ':' + g.fileType + ':' + g.numara);
         }
       });
+      applyPendingOverlay();
       syncToolbarButton();
 
       try {
-        var ok = await ensureSupabase();
+        var ok = await ensureSupabase(false);
         if (!ok) return;
 
+        guestItems = readGuestList();
         if (guestItems.length > 0) {
           var toUpsert = guestItems
             .filter(function (g) { return g && g.contentTest && g.fileType && g.numara; })
@@ -285,6 +312,8 @@
           res.data.forEach(function (r) {
             savedKeys.add(r.content_test + ':' + r.file_type + ':' + r.question_numara);
           });
+          // Preserve any in-flight optimistic clicks made while SELECT was loading!
+          applyPendingOverlay();
           syncToolbarButton();
         }
       } catch (e) {
@@ -307,11 +336,36 @@
       writeGuestList(list);
     }
 
-    async function toggleSaveActive() {
-      var ptr = activePointer;
-      if (!ptr) return;
+    async function writePointerToSupabase(ptr, wantSaved) {
+      if (wantSaved) {
+        return await sbClient
+          .from('user_saved_questions')
+          .upsert({
+            user_id: currentUserId,
+            language: lang,
+            content_test: ptr.contentTest,
+            file_type: ptr.fileType,
+            question_numara: ptr.numara,
+            source_test: ptr.sourceTest
+          }, { onConflict: 'user_id,language,content_test,file_type,question_numara' });
+      }
+      return await sbClient
+        .from('user_saved_questions')
+        .delete()
+        .eq('user_id', currentUserId)
+        .eq('language', lang)
+        .eq('content_test', ptr.contentTest)
+        .eq('file_type', ptr.fileType)
+        .eq('question_numara', ptr.numara);
+    }
 
-      // 0ms Optimistic UI: flip state, update star icon & show toast IMMEDIATELY!
+    async function toggleSaveActive() {
+      var liveIdx = findVisibleQuestionIndex();
+      var ptr = (liveIdx >= 0 ? extractPointer(liveIdx) : null) || activePointer;
+      if (!ptr) return;
+      activePointer = ptr;
+
+      // 0ms Optimistic UI: flip state, turn golden yellow & show toast IMMEDIATELY!
       var wantSaved = !savedKeys.has(ptr.key);
       if (wantSaved) {
         savedKeys.add(ptr.key);
@@ -320,6 +374,8 @@
         savedKeys.delete(ptr.key);
         showToast(T.toastRem);
       }
+      pendingDesiredByKey.set(ptr.key, wantSaved);
+      lastRenderedSig = ''; // Force immediate visual update
       syncToolbarButton();
       notifyParentWindow();
 
@@ -328,46 +384,42 @@
 
       try {
         var ok = false;
-        try { ok = await ensureSupabase(); } catch (_) { ok = false; }
-        if (opSeqByKey.get(ptr.key) !== mySeq) return; // superseded by newer click
+        try { ok = await ensureSupabase(false); } catch (_) { ok = false; }
+        if (opSeqByKey.get(ptr.key) !== mySeq) return;
 
         if (!ok) {
           persistGuestState(ptr, wantSaved);
+          pendingDesiredByKey.delete(ptr.key);
           notifyParentWindow();
           return;
         }
 
-        if (wantSaved) {
-          var ins = await sbClient
-            .from('user_saved_questions')
-            .upsert({
-              user_id: currentUserId,
-              language: lang,
-              content_test: ptr.contentTest,
-              file_type: ptr.fileType,
-              question_numara: ptr.numara,
-              source_test: ptr.sourceTest
-            }, { onConflict: 'user_id,language,content_test,file_type,question_numara' });
-          if (ins.error && opSeqByKey.get(ptr.key) === mySeq) {
-            savedKeys.delete(ptr.key);
-            syncToolbarButton();
+        var dbRes = await writePointerToSupabase(ptr, wantSaved);
+        if (dbRes && dbRes.error) {
+          // Refresh JWT once and retry in case session token rotated during a long exam
+          var refreshed = false;
+          try { refreshed = await ensureSupabase(true); } catch (_) { refreshed = false; }
+          if (refreshed && opSeqByKey.get(ptr.key) === mySeq) {
+            dbRes = await writePointerToSupabase(ptr, wantSaved);
           }
+        }
+
+        if (opSeqByKey.get(ptr.key) !== mySeq) return;
+        pendingDesiredByKey.delete(ptr.key);
+
+        if (dbRes && dbRes.error) {
+          console.warn('Saved question DB write error, keeping local fallback:', dbRes.error);
+          persistGuestState(ptr, wantSaved);
         } else {
-          var del = await sbClient
-            .from('user_saved_questions')
-            .delete()
-            .eq('user_id', currentUserId)
-            .eq('language', lang)
-            .eq('content_test', ptr.contentTest)
-            .eq('file_type', ptr.fileType)
-            .eq('question_numara', ptr.numara);
-          if (del.error && opSeqByKey.get(ptr.key) === mySeq) {
-            savedKeys.add(ptr.key);
-            syncToolbarButton();
-          }
+          // Ensure no stale duplicate remains in guest list once saved to DB
+          persistGuestState(ptr, false);
         }
         notifyParentWindow();
       } catch (e) {
+        if (opSeqByKey.get(ptr.key) === mySeq) {
+          pendingDesiredByKey.delete(ptr.key);
+          persistGuestState(ptr, wantSaved);
+        }
         console.warn('Saved question sync error:', e);
       }
     }
@@ -417,7 +469,6 @@
       var isSaved = onQuestion ? savedKeys.has(ptr.key) : false;
       var nextSig = onQuestion ? (ptr.key + ':' + (isSaved ? '1' : '0')) : 'hidden';
 
-      // Zero DOM writes when state is unchanged — eliminates 60fps MutationObserver loop!
       if (nextSig === lastRenderedSig) return;
       lastRenderedSig = nextSig;
 
@@ -448,7 +499,6 @@
       loadSavedSet();
       syncToolbarButton();
 
-      // Observe only question container & screen transitions (not the timer text!)
       var container = document.querySelector('.quiz-container-s3');
       if (container && typeof MutationObserver !== 'undefined') {
         var scheduled = false;

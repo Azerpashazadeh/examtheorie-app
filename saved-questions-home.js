@@ -272,6 +272,18 @@
         }
       });
 
+      window.addEventListener('pageshow', function () {
+        countCache.clear();
+        refreshCount();
+      });
+
+      window.addEventListener('storage', function (ev) {
+        if (ev && ev.key && (ev.key.indexOf('et_savedq_ping_') === 0 || ev.key.indexOf('et_guest_saved_q_') === 0)) {
+          countCache.clear();
+          refreshCount();
+        }
+      });
+
       var grid = document.getElementById('testBtnGrid');
       if (grid && typeof MutationObserver !== 'undefined') {
         var pending = false;

@@ -3041,7 +3041,7 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
             }
             if (question.video) {
               console.log("Adding video:", question.video); // Debug log
-              html += `<video controls class="question-video">
+              html += `<video controls playsinline preload="metadata" class="question-video">
                             <source src="${question.video}" type="video/mp4">
                             Tarayıcınız video etiketini desteklemiyor.
                          </video><br>`;
@@ -4936,6 +4936,6 @@ if (dynamicExamLabel) dynamicExamLabel.textContent = `AUTOTHEORIE · OEFENEXAMEN
 </script>
 <script src="/tts-core.js?v=20261128d" defer></script>
 <script src="/exam-tts.js?v=20261128d" defer></script>
-<script src="/saved-questions-exam.js?v=20261201b" defer></script>
+<script src="/saved-questions-exam.js?v=20261203a" defer></script>
 </body>
 </html>
