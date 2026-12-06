@@ -2956,7 +2956,7 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
         const contentTestNumber = ((testNumber - 1) % 25) + 1;
         window.CONTENT_TEST_NUMBER = contentTestNumber;
         const questionCounts = countsByTest[contentTestNumber];
-        const sourceBase = `/exam-data/es/test${contentTestNumber}/test${contentTestNumber}-`;
+        const sourceBase = `https://azerpashazadeh.github.io/sorularveresimler/test${contentTestNumber}/spanishjsons/test${contentTestNumber}-`;
         const fetchType = async (fileSuffix, index) => questionCounts[index]
           ? await fetchQuestionsS3(`${sourceBase}${fileSuffix}es.json`, questionCounts[index])
           : [];

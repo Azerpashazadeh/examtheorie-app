@@ -24,11 +24,11 @@ jobs:
           import re
 
           base_url = 'https://azerpashazadeh.github.io/sorularveresimler'
-          dil_map = {'en': 'englishjsons', 'tr': 'turkishjsons', 'nl': 'dutchjsons', 'ar': 'arabicjsons'}
+          dil_map = {'en': 'englishjsons', 'tr': 'turkishjsons', 'nl': 'dutchjsons', 'ar': 'arabicjsons', 'es': 'spanishjsons', 'fa': 'persianjsons', 'ru': 'russianjsons'}
           tipler = ['radio', 'fillblank', 'checkbox', 'resimsech', 'dragdrop']
 
           for filename in os.listdir('.'):
-              match = re.match(r'test-(\d+)-(en|tr|nl|ar)\.html', filename)
+              match = re.match(r'test-(\d+)-(en|tr|nl|ar|es|fa|ru)\.html', filename)
               if match:
                   test_no = int(match.group(1))
                   dil_kodu = match.group(2)
