@@ -12,6 +12,7 @@
   var DEFAULT_CONFIG = {
     enabled: true, // Master kill-switch: set false to disable TTS everywhere instantly
     cdnBaseUrl: 'https://audio.examtheorie.nl',
+    cdnAudioVersion: '20261208',
     localStudioUrl: 'http://127.0.0.1:3456',
     allowLocalStudioOnLocalhost: true,
     maxMemoryBlobs: 260
@@ -464,7 +465,8 @@
 
       // 2. Check Cloudflare R2 / CDN endpoint
       if (cdnBase) {
-        var cdnBlob = await tryFetchAudioBlob(cdnBase + '/' + keyInfo.objectKey);
+        var verQ = CFG.cdnAudioVersion ? ('?v=' + encodeURIComponent(CFG.cdnAudioVersion)) : '';
+        var cdnBlob = await tryFetchAudioBlob(cdnBase + '/' + keyInfo.objectKey + verQ);
         if (cdnBlob) {
           return storeBlobInCache(keyInfo.objectKey, cdnBlob);
         }
