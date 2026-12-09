@@ -39,7 +39,10 @@ const REMOTE_EXAM_FOLDERS = {
   en: 'englishjsons',
   nl: 'dutchjsons',
   tr: 'turkishjsons',
-  ar: 'arabicjsons'
+  ar: 'arabicjsons',
+  ru: 'russianjsons',
+  fa: 'persianjsons',
+  es: 'spanishjsons'
 };
 
 function parseArgs(argv) {
@@ -125,11 +128,18 @@ function stripBlockHtmlToSpeechText(blockHtml) {
 }
 
 async function loadExamJson(lang, testNum, fileType) {
+  const remoteFolder = REMOTE_EXAM_FOLDERS[lang];
+  if (process.env.LOCAL_SORULAR_DIR && remoteFolder) {
+    const mirrorFile = path.join(process.env.LOCAL_SORULAR_DIR, `test${testNum}`, remoteFolder, `test${testNum}-${fileType}${lang}.json`);
+    if (fs.existsSync(mirrorFile)) {
+      return JSON.parse(fs.readFileSync(mirrorFile, 'utf8'));
+    }
+    return null;
+  }
   const localFile = path.join(APP_ROOT, 'exam-data', lang, `test${testNum}`, `test${testNum}-${fileType}${lang}.json`);
   if (fs.existsSync(localFile)) {
     return JSON.parse(fs.readFileSync(localFile, 'utf8'));
   }
-  const remoteFolder = REMOTE_EXAM_FOLDERS[lang];
   if (!remoteFolder) return null;
   const url = `https://azerpashazadeh.github.io/sorularveresimler/test${testNum}/${remoteFolder}/test${testNum}-${fileType}${lang}.json`;
   try {
