@@ -403,7 +403,8 @@
       align-self: start;
       min-width: 0;
     }
-    .questionS3 > .image-container:has(> .image-wrapper:nth-child(3):last-child) {
+    .questionS3 > .image-container:has(> .image-wrapper:nth-child(3):last-child),
+    .questionS3 > .image-container:has(> .image-wrapper:nth-child(5):last-child) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-self: center;
       gap: 12px;
@@ -1097,7 +1098,7 @@
       var cs = getComputedStyle(examContent);
       var gs = getComputedStyle(grid);
       var gap = parseFloat(gs.columnGap) || 14;
-      if (grid.children.length === 3) {
+      if (grid.children.length === 3 || grid.children.length === 5) {
         grid.style.setProperty('--choice-width', '100%');
         return;
       }
