@@ -203,6 +203,7 @@ html .questionS3.has-drag-drop>.drag-drop-container .box,html .questionS3.has-dr
 .questionS3>.image-container{width:100%;max-width:var(--choice-width,554px);justify-self:center;align-self:start}
 .questionS3>.image-container .image-wrapper{aspect-ratio:auto;align-self:start}
 .questionS3>.image-container .image-wrapper img{height:auto;object-fit:contain}
+.questionS3>.image-container:has(>.image-wrapper:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));align-self:center;gap:12px;width:100%;max-width:100%}
 @media(max-width:720px),(pointer:coarse) and (max-width:1100px){
   .progress-group{grid-column:2}
   #soruNumarasiS3{line-height:1.2}
@@ -4590,6 +4591,7 @@ function notifyNewSystem() {
     const contentStyle = getComputedStyle(content);
     const gridStyle = getComputedStyle(grid);
     const gap = parseFloat(gridStyle.columnGap) || 0;
+    if (grid.children.length === 3) { if (grid.style.getPropertyValue('--choice-width') !== '100%') grid.style.setProperty('--choice-width', '100%'); return; }
     const rows = Math.ceil(grid.children.length / 2);
     let room;
     if (contentStyle.overflowY === 'auto') {

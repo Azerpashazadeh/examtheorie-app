@@ -403,6 +403,13 @@
       align-self: start;
       min-width: 0;
     }
+    .questionS3 > .image-container:has(> .image-wrapper:nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-self: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+    }
     .image-wrapper {
       position: relative;
       border-radius: 13px;
@@ -1090,6 +1097,10 @@
       var cs = getComputedStyle(examContent);
       var gs = getComputedStyle(grid);
       var gap = parseFloat(gs.columnGap) || 14;
+      if (grid.children.length === 3) {
+        grid.style.setProperty('--choice-width', '100%');
+        return;
+      }
       var rows = Math.ceil(grid.children.length / 2) || 2;
       var room = examContent.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       var h = Math.max(115, Math.min(180, (room - (rows - 1) * gap - 8) / rows));
