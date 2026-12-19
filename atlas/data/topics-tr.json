@@ -57,15 +57,58 @@
           "rule": "Otomobil sürücüsü mümkün olduğunca yolun sağ tarafını kullanır; çok şeritli yollarda gereksiz yere sol veya orta şeritte ilerleyemez.",
           "exception": "Döner kavşak öncesinde, yoğun trafikte (file) veya dönüş için yön seçerken uygun şeride önceden geçebilirsin.",
           "trap": "Bisiklet sembollü KESİKLİ bisiklet şeridine (fietsstrook) engel olmadan girebilirsin; ama KESİKSİZ çizgili bisiklet şeridine girmek ve durmak yasaktır!",
-          "deepIntro": "Hollanda’da en sık yapılan hatalardan biri \"orta şeritte rahat gitmek\"tir. Sol şeritler yalnızca sollama ve yoğunluk içindir.",
+          "deepIntro": "Hollanda RVV 1990’a göre her sürücünün temel görevi yolun mümkün olduğunca SAĞ tarafında ilerlemektir. Sol ve orta şeritler yalnızca sollama, şerit seçimi veya yoğun trafik için kullanılır.",
           "deepPoints": [
-            "<strong>Kesintisiz beyaz çizgi:</strong> Şerit değiştirmek ve üzerinden geçmek yasaktır.",
-            "<strong>Kesik + kesintisiz çizgi:</strong> Kesik çizgi senin tarafındaysa geçebilirsin; kesintisiz senin tarafındaysa yasak.",
-            "<strong>Bisiklet şeridi ayrımı:</strong> Kesik çizgili şeridi kullanabilirsin (park/duraklama yasak!), düz çizgiliye asla girme."
+            "<strong>Temel kural (Sağ şerit):</strong> Sağ şerit boşsa otoyolda da şehir içinde de mutlaka sağ şeride geç. \"Orta şeritte sabit gidiyorum\" demek cezai ihlaldir (onnodig links rijden).",
+            "<strong>Kesintisiz beyaz çizgi:</strong> Üzerinden geçmek, şerit değiştirmek ve sollamak kesinlikle yasaktır.",
+            "<strong>Kesik + kesintisiz çizgi:</strong> Kesik çizgi <em>senin tarafındaysa</em> geçebilirsin; kesintisiz senin tarafındaysa yasak.",
+            "<strong>Çift sürekli çizgi:</strong> İki şeridi kesin olarak ayırır; sollamak ve U dönüşü yasaktır.",
+            "<strong>Blok çizgi (blokmarkering):</strong> Kavşak/çıkış/katılım şeridini ayırır; sağındaki blok şeritte ilerleyen araç soldakini geçebilir.",
+            "<strong>Taralı alan (verdrijvingsvlak):</strong> Girmek, üzerinden geçmek ve durmak tamamen yasaktır."
           ],
           "fieldPhoto": "/theory/images/traffic-rules/keep-right-rule.jpg",
-          "fieldCaption": "Gereksiz yere sol veya orta şeritte kalma; sağ şerit boşsa sağa geç.",
-          "quizKey": "t1_konum"
+          "fieldCaption": "Boş sağ şerit varken orta veya sol şeritte kalınmaz.",
+          "quizKey": "t1_konum",
+          "memoryTip": "Sol şerit bir \"bekleme salonu\" değil, sadece bir \"geçiş koridoru\"dur — işin bitince sağa dön!",
+          "examples": [
+            {
+              "ok": true,
+              "text": "3 şeritli otoyolda sağ şerit boşken sol şeritteki kamyonu geçip tekrar sağ şeride dönüyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Gece bomboş 3 şeritli otoyolda \"rahat olduğu için\" sürekli orta şeritte 100 km/s ile ilerliyorsun."
+            },
+            {
+              "ok": true,
+              "text": "Yol ayrımında çizginin kesik kısmı senin tarafında olduğu için şerit değiştirip sollama yapıyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "title": "Kesik Beyaz Çizgi",
+              "text": "Güvenli ise şerit değiştirme ve sollama SERBEST."
+            },
+            {
+              "title": "Sürekli Beyaz Çizgi",
+              "text": "Şerit değiştirme ve sollamak YASAK."
+            },
+            {
+              "title": "Kesik + Sürekli",
+              "text": "Sadece çizginin kesik tarafındakine SERBEST."
+            },
+            {
+              "title": "Blok Çizgi",
+              "text": "Yan şerit ayrımı; sağdaki şerit soldakini geçebilir."
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-signs/marking-continuous-broken-combination.jpg",
+          "extraCaption": "Kesik ve sürekli çizgi yan yanayken yalnızca kesik taraftaki sürücü geçebilir.",
+          "quizKeys": [
+            "t1_konum",
+            "t1_konum_2",
+            "t1_konum_3"
+          ]
         },
         {
           "id": "K1-02",
@@ -84,15 +127,55 @@
           "rule": "Sollama kural olarak SOLDAN yapılır; sollama öncesinde ayna + kör nokta kontrolü ve sinyal zorunludur.",
           "exception": "Sağdan sollama yalnızca 4 durumda serbesttir: 1) Blok çizgili şerit sağında, 2) Yoğun trafik (file), 3) Sola dönecek aracı sağdan geçme, 4) Döner kavşak içinde.",
           "trap": "Yaya geçidi (zebra) önünde veya üzerinde, kesintisiz çizgide ve kör tepe/virajda sollama yapmak kesinlikle yasaktır. Tramvay ise sağda yer varsa sağdan da sollanabilir.",
-          "deepIntro": "Bir araç sola dönüş sinyali verip sola yanaştıysa sağdan geçmek serbesttir; ama sadece bu yüzden \"normal yolda sağdan sollama serbest\" sanma!",
+          "deepIntro": "Sollama, kazaların en ağır sonuçlandığı manevralardan biridir. Standart kural her zaman SOLDAN sollamaktır; ancak Hollanda kanunu yalnızca 4 özel durumda sağdan sollamaya izin verir.",
           "deepPoints": [
-            "<strong>F1 (Sollama yasağı):</strong> Yalnızca motorlu taşıtları sollamayı yasaklar; bisiklet/mopedi güvenli mesafeyle geçebilirsin.",
-            "<strong>Önündeki araç sağdan solluyorsa:</strong> Trafik polisi gibi hızlanıp engelleme; güvenliğini koru (WVW Madde 5).",
-            "<strong>Sollama sonrası:</strong> Sol şeritte oyalanma, güvenli boşluk oluşunca sağa dön."
+            "<strong>Doğru sollama sırası:</strong> İç ayna → Dış ayna → Sinyal → Omuz üstü kör nokta kontrolü → Soldan geçiş → Tekrar sağa dönüş.",
+            "<strong>Sağdan sollamanın serbest olduğu 4 durum:</strong> (1) Yoğun trafik (file), (2) Blok çizginin sağında, (3) Sola dönecek aracı sağdan geçme, (4) Döner kavşak içinde.",
+            "<strong>Tramvay özel kuralı:</strong> Normalde soldan sollanır; solda yer yoksa veya güvenlik gerektiriyorsa sağdan da geçilebilir.",
+            "<strong>Sollama kesinlikle yasak yerler:</strong> Yaya geçidi (zebra) önünde ve üzerinde, kesintisiz çizgide, F1 levhasında ve görüşün kapalı olduğu viraj/tepede.",
+            "<strong>F1 levhası inceliği:</strong> Yalnızca <em>motorlu taşıtları</em> sollamayı yasaklar — bisikletli veya mopedliyi güvenli mesafeyle geçebilirsin.",
+            "<strong>Önündeki araç sağdan hatalı solluyorsa:</strong> Hızlanıp engelleme! WVW Madde 5 gereği geçişine izin ver."
           ],
           "fieldPhoto": "/theory/images/traffic-rules/overtake-on-left.jpg",
-          "fieldCaption": "Standart sollama daima soldan yapılır; kör noktayı kontrol etmeyi unutma.",
-          "quizKey": "t1_sollama"
+          "fieldCaption": "Standart sollama soldan yapılır; kör nokta kontrolü unutulmaz.",
+          "quizKey": "t1_sollama",
+          "memoryTip": "Zebraya yaklaşırken öndeki araç yavaşladıysa sakın geçme — büyük ihtimalle senin görmediğin bir yaya geçiyordur!",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Önündeki araç sola dönüş sinyali verip ortaya yanaştığında sağında yeterli yer varsa sağdan geçiyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Yaya geçidinin hemen önünde durmuş bir kamyoneti görüşün kapalıyken sol şeritten hızla geçiyorsun."
+            },
+            {
+              "ok": true,
+              "text": "F1 (sollama yasak) levhasından sonra tek sıra giden bir bisikletliyi geniş mesafe bırakarak geçiyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "code": "F1",
+              "title": "Sollama Yasağı",
+              "text": "Motorlu araç sollamak ✕ · Bisiklet/moped ✓"
+            },
+            {
+              "title": "Sağdan Geçiş ✓",
+              "text": "File, blok çizgi, sola dönen araç, rotonde."
+            },
+            {
+              "title": "Asla Sollanmaz ✕",
+              "text": "Zebra üstü/önü, kör tepe/viraj, kesiksiz çizgi."
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-rules/no-overtake-pedestrian-crossing.jpg",
+          "extraCaption": "Yaya geçidi üzerinde ve hemen önünde araç sollamak kesinlikle yasaktır.",
+          "quizKeys": [
+            "t1_sollama",
+            "t1_sollama_2",
+            "t1_sollama_3"
+          ]
         },
         {
           "id": "K1-03",
@@ -115,15 +198,62 @@
           "rule": "Başka levha yoksa: Erf 15 · Şehir içi 50 · Şehir dışı normal yol 80 · Autoweg (G3) 100 · Otoyol (G1) gündüz 100 / gece 130 km/s.",
           "exception": "Şehir dışı yolda iki beyaz çizgi arasında YEŞİL çizgi varsa bu yolun aksine levha yoksa 100 km/s (autoweg) olduğunu gösterir.",
           "trap": "Römorklu araçta (≤ 3.500 kg toplam) otoyolda ve motorlu yolda en fazla 90 km/s hızla gidebilirsin — 100/130 levhası olsa bile!",
-          "deepIntro": "Hız sınırını hatırlamıyorsan yol çizgisine bak: yeşil orta çizgi = 100 km/s autoweg, çift beyaz çizgi = 80 km/s şehir dışı.",
+          "deepIntro": "Hız sınırı levhası görmediğin her yerde Hollanda’nın standart (varsayılan) hız limitleri devreye girer. Yol tipini anlamak için levhalara ve yol çizgilerine birlikte bak.",
           "deepPoints": [
-            "<strong>06:00–19:00 otoyol:</strong> Hollanda’da genel gündüz sınırı 100 km/s’dir.",
-            "<strong>19:00–06:00 otoyol:</strong> Aksini gösteren levha yoksa 130 km/s.",
-            "<strong>Römork kuralı:</strong> Römork/karavan çekiyorsan G1 ve G3’te azami 90 km/s."
+            "<strong>Erf / Woonerf (G7):</strong> Yürüme hızı — en fazla <strong>15 km/s</strong>.",
+            "<strong>Yerleşim yeri içi (H1 sonrası):</strong> Levha yoksa <strong>50 km/s</strong> (birçok mahallede 30 Zone).",
+            "<strong>Yerleşim yeri dışı normal yol (H2 sonrası):</strong> Levha yoksa <strong>80 km/s</strong>.",
+            "<strong>Motorlu yol / Autoweg (G3):</strong> Levha yoksa <strong>100 km/s</strong>. İki beyaz çizgi arasındaki <em>yeşil orta şerit</em> bunu doğrular!",
+            "<strong>Otoyol / Autosnelweg (G1):</strong> Gündüz (<strong>06:00–19:00</strong>) genel üst sınır <strong>100 km/s</strong>; gece (<strong>19:00–06:00</strong>) aksi levha yoksa <strong>130 km/s</strong>.",
+            "<strong>Zone vs normal A1 levhası:</strong> Normal hız levhası bir sonraki kavşakta biter; <em>ZONE</em> levhası ise Einde Zone görene kadar kavşaklarda da bozulmaz!"
           ],
           "fieldPhoto": "/theory/images/traffic-signs/speed-limit-road-marking.jpg",
-          "fieldCaption": "Yol çizgileri ve levhalar birlikte hız sınırını netleştirir.",
-          "quizKey": "t1_hiz_genel"
+          "fieldCaption": "Yol yüzeyindeki işaretler ve kenar levhaları azami hızı gösterir.",
+          "quizKey": "t1_hiz_genel",
+          "memoryTip": "Merdiven: 15 (Erf) → 30 (Zone) → 50 (Şehir) → 80 (Şehir dışı) → 100 (Autoweg / Gündüz Otoyol) → 130 (Gece Otoyol).",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Saat 21:00’de 100 km/s tabelası olmayan bir otoyolda hava açıkken 125 km/s ile gidiyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Saat 14:00’te gündüz otoyolda \"levha göremedim\" diye 130 km/s hızla sürüyorsun (gündüz 100 km/s!)."
+            },
+            {
+              "ok": false,
+              "text": "30 Zone içinde kavşaktan sağa döndüğün için hızı 50 km/s’e çıkarıyorsun (Zone bitmedi!)."
+            }
+          ],
+          "compare": [
+            {
+              "code": "G7",
+              "title": "Erf (15 km/s)",
+              "text": "Yürüme hızı; çıkışta herkese yol ver."
+            },
+            {
+              "code": "H1",
+              "title": "Şehir İçi (50)",
+              "text": "Aksi levha yoksa varsayılan 50 km/s."
+            },
+            {
+              "code": "G3",
+              "title": "Autoweg (100)",
+              "text": "Yeşil orta çizgi + min. 50 km/s araç."
+            },
+            {
+              "code": "G1",
+              "title": "Otoyol (100/130)",
+              "text": "06–19: 100 · 19–06: 130 km/s."
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-signs/sign-zone-application.jpg",
+          "extraCaption": "Zone levhası tüm bölgede geçerlidir; kavşaklardan sonra da sona ermez.",
+          "quizKeys": [
+            "t1_hiz_genel",
+            "t1_hiz_genel_2",
+            "t1_hiz_genel_3"
+          ]
         },
         {
           "id": "K1-04",
@@ -150,15 +280,57 @@
           "rule": "Kavşaktan, yaya geçidinden ve demiryolundan 5 metre içinde PARK yasaktır. Ayrıca yaya geçidi üzerinde, bisiklet şeridinde, otobüs durağında (damalı çizgi) ve sarı sürekli çizgide DURMAK bile yasaktır.",
           "exception": "Mavi park bölgesinde (E10) yalnızca mavi çizgili alanlarda, mavi park diskini varış saatini bir sonraki yarım saate yuvarlayarak koyarsan park edebilirsin.",
           "trap": "Tünel içinde ve kavşak ortasında gönüllü durmak kesinlikle yasaktır. Otobüs durağı çizgilerinde durmak yasaktır ama hemen yolcu indirmek/bindirmek serbesttir!",
-          "deepIntro": "Park (aracı bırakma) ile durma (hemen yolcu indir/bindir veya hızlı yük/boşalt) farkı sınavda onlarca soruda karşına çıkar.",
+          "deepIntro": "CBR sınavında en çok puan kaybettiren ikili: Park etmek (parkeren) ile Durmak (stilstaan). Yolcu hemen inip biniyorsa veya yük aralıksız yüklenip boşaltılıyorsa bu park değil durmadır.",
           "deepPoints": [
-            "<strong>Durmak (stilstaan) yasak yerler:</strong> Yaya geçidi üzeri, tünel, kavşak, bisiklet şeridi, sürekli sarı çizgi, E2 levhası.",
-            "<strong>Yalnızca park yasak yerler:</strong> Kavşağa 5 m, araç giriş-çıkışı önü (uitrit), kesik sarı çizgi, E1 levhası, otobüs durağı (indirme/bindirme ✓).",
-            "<strong>Park diski (E10):</strong> Saat 14:10’da geldiysen diski 14:30’a ayarla!"
+            "<strong>DURMAK (stilstaan) bile yasak yerler:</strong> Yaya geçidi üzeri, kavşak içi, tünel içi, bisiklet şeridi/yolu, hemzemin geçit, sürekli sarı çizgi ve E2 (çarpı) levhası.",
+            "<strong>Sadece PARK yasak yerler:</strong> Kavşağa/yaya geçidine/demiryoluna <strong>5 m</strong> mesafe içinde, araç giriş-çıkışı (uitrit) önünde, kesik sarı çizgide, E1 (tek çizgi) levhasında ve otobüs durağında (indirme/bindirme ✓).",
+            "<strong>Mavi Bölge / Park Diski (E10):</strong> Yalnızca mavi çizgili alanlarda, mavi park diskiyle park edilir.",
+            "<strong>Park diski yuvarlama kuralı:</strong> Geldiğin saati bir sonraki yarım saate yuvarla (ör. 14:05 geldiysen <strong>14:30</strong>, 14:30 geldiysen 14:30).",
+            "<strong>Otobüs durağı damalı çizgi:</strong> Bekleyip park edemezsin; ama hemen yolcu indirmek/bindirmek serbesttir.",
+            "<strong>Yön kuralı:</strong> E1 ve E2 levhaları yalnızca levhanın yerleştirildiği <em>yol tarafında</em> geçerlidir."
           ],
           "fieldPhoto": "/theory/images/traffic-rules/parking-disc-blue-zone.jpg",
-          "fieldCaption": "Mavi çizgili bölgede (E10) mavi park diski zorunludur.",
-          "quizKey": "t1_park_durma"
+          "fieldCaption": "Mavi çizgili bölgede (E10) varış saati bir sonraki yarım saate yuvarlanır.",
+          "quizKey": "t1_park_durma",
+          "memoryTip": "E1 (tek çizgi) = park ✕ / yolcu ✓. E2 (çarpı X) = park ✕ / yolcu ✕. Kesik sarı = E1, düz sarı = E2.",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Kesik sarı çizgide veya E1 levhası altında durup yolcunu hemen indiriyor ve devam ediyorsun."
+            },
+            {
+              "ok": false,
+              "text": "E1 levhasının altında \"2 dakika markete giriyorum, dörtlüler açık\" diyerek aracı bırakıyorsun."
+            },
+            {
+              "ok": true,
+              "text": "Mavi bölgeye saat 10:12’de park edip park diskini bir sonraki yarım saate (10:30) ayarlıyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "code": "E1",
+              "title": "Park Yasak",
+              "text": "Park ✕ · Yolcu/Yük ✓ · Kesik sarı çizgi"
+            },
+            {
+              "code": "E2",
+              "title": "Durmak Yasak",
+              "text": "Park ✕ · Yolcu/Yük ✕ · Düz sarı çizgi"
+            },
+            {
+              "code": "E10",
+              "title": "Mavi Zone",
+              "text": "Mavi çizgi + yuvarlanmış park diski"
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-rules/no-stop-yellow-line.jpg",
+          "extraCaption": "Sürekli sarı çizgide durmak ve yolcu indirmek bile yasaktır.",
+          "quizKeys": [
+            "t1_park_durma",
+            "t1_park_durma_2",
+            "t1_park_durma_3"
+          ]
         },
         {
           "id": "K1-05",
@@ -177,15 +349,58 @@
           "rule": "G11 mavi yuvarlak levhalı zorunlu bisiklet yoluna (fietspad) otomobil giremez. Kesik çizgili bisiklet şeridi ise ana yolun parçasıdır.",
           "exception": "Sürücü yalnızca dönüş hazırlığında veya acil kaçışta kesik çizgili şeride geçebilir; bisikletlileri asla sıkıştırma.",
           "trap": "Bir bisiklet şeridinde HER ZAMAN bisiklet sembolü bulunmak zorunda değildir — ancak sembol yoksa yasal \"bisiklet şeridi\" sayılmaz, sadece öneri şerididir (suggestiestrook)!",
-          "deepIntro": "Bu ince fark Hollanda CBR sınavının klasik favorisidir: Sembol varsa = gerçek fietsstrook; sembol yoksa = suggestiestrook (üzerinde durmak bile farklı değerlendirilir).",
+          "deepIntro": "Hollanda’da bisiklet altyapısı 3 ayrı sınıfa ayrılır: Bisiklet yolu (fietspad), Bisiklet şeridi (fietsstrook) ve Öneri şeridi (suggestiestrook). Üçünün kuralları birbirinden farklıdır!",
           "deepPoints": [
-            "<strong>Sembol + kesik çizgi:</strong> Kullanılabilir ama park/duraklama yasak.",
-            "<strong>Sembol + düz çizgi:</strong> Girmek, üzerinden geçmek ve durmak tamamen yasak.",
-            "<strong>Sembol yok (kırmızı asfalt):</strong> Öneri şeridi (suggestiestrook)."
+            "<strong>Zorunlu bisiklet yolu (G11):</strong> Ana yoldan ayrı veya levhalıdır; otomobil asla giremez, park edemez ve duramaz.",
+            "<strong>Düz çizgili bisiklet şeridi (sembollü):</strong> Otomobil için girmek, üzerinden geçmek, durmak ve park etmek tamamen yasaktır.",
+            "<strong>Kesik çizgili bisiklet şeridi (sembollü):</strong> Gerekiyorsa sürücü üzerinden geçebilir/kullanabilir; ama durmak ve park etmek yasaktır!",
+            "<strong>Öneri şeridi (suggestiestrook):</strong> Kırmızı asfaltlı olsa da üzerinde <em>bisiklet sembolü yoktur</em>. Yasal olarak normal yolun parçasıdır; park yasağı yoksa durmak bile farklı değerlendirilir.",
+            "<strong>Dönüş sırasında:</strong> Sağa dönerken bisiklet şeridini kesmeden önce ayna + sağ omuz kör nokta kontrolü şarttır!"
           ],
           "fieldPhoto": "/theory/images/traffic-rules/solid-bike-lane-no-entry.jpg",
-          "fieldCaption": "Bisiklet sembollü düz çizgili şeride otomobil giremez ve park edemez.",
-          "quizKey": "t1_bisiklet_serit"
+          "fieldCaption": "Bisiklet sembollü kesiksiz şeride otomobil giremez ve duramaz.",
+          "quizKey": "t1_bisiklet_serit",
+          "memoryTip": "Bisiklet sembolü + DÜZ çizgi = dokunma! Bisiklet sembolü + KESİK çizgi = geçebilirsin ama park ✕!",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Kesik çizgili bisiklet şeridine, yakınında bisikletli yokken sağa dönüş hazırlığı için geçiyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Üzerinde bisiklet sembolü olan düz çizgili kırmızı şeritte \"kısa süreliğine\" duruyorsun."
+            },
+            {
+              "ok": true,
+              "text": "Kırmızı asfaltlı ama bisiklet sembolü bulunmayan öneri şeridinde (suggestiestrook) kurallara uyarak ilerliyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "code": "G11",
+              "title": "Bisiklet Yolu",
+              "text": "Otomobil girmesi tamamen yasak."
+            },
+            {
+              "title": "Düz Bisiklet Şeridi",
+              "text": "Sembollü düz çizgi: geçme ✕, park ✕."
+            },
+            {
+              "title": "Kesik Bisiklet Şeridi",
+              "text": "Sembollü kesik çizgi: geçme ✓, park ✕."
+            },
+            {
+              "title": "Öneri Şeridi",
+              "text": "Sembol YOK: yasal bisiklet şeridi değil."
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-signs/marking-bicycle-symbol.jpg",
+          "extraCaption": "Yol üzerindeki bisiklet sembolü şeridin yasal statüsünü belirler.",
+          "quizKeys": [
+            "t1_bisiklet_serit",
+            "t1_bisiklet_serit_2",
+            "t1_bisiklet_serit_3"
+          ]
         },
         {
           "id": "K1-06",
@@ -204,14 +419,54 @@
           "rule": "Sağa dönerken mümkün olduğunca sağa yanaş (bisiklet şeridini engelleme). Sola dönerken tek yönlü yolda en sola, iki yönlü yolda yol eksenine yakın konumlan.",
           "exception": "Büyük araçlar (kamyon/otobüs) geniş dönüş açısı için önce ters yöne açılabilir; sağında asla sıkışma!",
           "trap": "Dönüşte öncelik kuralları: karşıdan düz gelen araca ve aynı yoldaki yayaya/bisikletliye mutlaka yol ver.",
-          "deepIntro": "Doğru şerit seçimi (voorsorteren) arkandaki trafiğin akmasını sağlar ve kavşakta kör nokta kazalarını azaltır.",
+          "deepIntro": "Dönüşten önce doğru konumlanmak (voorsorteren) hem kendi güvenliğini hem arkadaki trafiğin akışını korur. En kritik ayrıntı: yol tek yönlü mü, yoksa iki yönlü mü?",
           "deepPoints": [
-            "<strong>İki yönlü yolda sola dönüş:</strong> Yolun tam ortasına (eksen çizgisinin sağında) konumlan.",
-            "<strong>Tek yönlü yolda sola dönüş:</strong> Yolun en sol kenarına yanaş."
+            "<strong>Sağa dönüş (her yolda):</strong> Mümkün olduğunca sağa yanaş — ancak düz bisiklet şeridini veya kaldırım kenarını gereksiz kapatma.",
+            "<strong>İki yönlü yolda sola dönüş:</strong> Karşıdan gelen trafiğe engel olmadan yolun <em>eksen çizgisine (ortasına)</em> yakın konumlan.",
+            "<strong>Tek yönlü yolda sola dönüş (C3):</strong> Karşıdan araç gelmeyeceği için yolun <em>en sol kenarına</em> yanaş!",
+            "<strong>Erken sinyal:</strong> Şehir içinde ve dışında dönüşten önce arkadakilerin tepki vereceği kadar erken sinyal yak.",
+            "<strong>Büyük araçlar:</strong> Kamyon/otobüs sağa dönerken önce sola açılabilir; arkasındaki sağ boşluğa asla dalma!"
           ],
           "fieldPhoto": "/theory/images/traffic-rules/turn-positioning.jpg",
-          "fieldCaption": "Sağa ve sola dönüşlerde doğru konumlanma arkadaki akışı güvenli kılar.",
-          "quizKey": "t1_donus"
+          "fieldCaption": "Dönüşte doğru konumlanma kavşak tıkanıklığını ve kazaları önler.",
+          "quizKey": "t1_donus",
+          "memoryTip": "İki yönlüde sola = ORTAYA. Tek yönlüde sola = EN SOLA. Sağa = SAĞA.",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Tek yönlü sokaktan sola dönerken yolun sol kenarına yanaşıp sağından düz gidecek araçlara yer bırakıyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Sağa dönüş sinyali vermiş bir kamyonetin sağındaki boşluğa girip geçmeye çalışıyorsun."
+            },
+            {
+              "ok": true,
+              "text": "İki yönlü yolda sola dönmek için orta çizginin hemen sağında bekliyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "title": "Sağa Dönüş",
+              "text": "Sağ kenara yanaş; bisiklet şeridine dikkat."
+            },
+            {
+              "title": "İki Yön → Sola",
+              "text": "Yol ortasının (eksen çizgisi) sağına konumlan."
+            },
+            {
+              "code": "C3",
+              "title": "Tek Yön → Sola",
+              "text": "En sol kenara yanaş (karşı trafik yok)."
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-signs/direction-arrows-road.jpg",
+          "extraCaption": "Yol üzerindeki yön oklarına kavşağa girmeden önce uyulmalıdır.",
+          "quizKeys": [
+            "t1_donus",
+            "t1_donus_2",
+            "t1_donus_3"
+          ]
         },
         {
           "id": "K1-07",
@@ -230,12 +485,58 @@
           "rule": "Otomobil + römork (≤3.500 kg): otoyol/autoweg 90 km/s · şehir dışı 80 km/s. Moped (bromfiets): yol 45 / şehir içi bisiklet yolu 30 km/s. Snorfiets: 25 km/s.",
           "exception": "3.500 kg üzerindeki kamyon/ağır kombinasyonlarda otoyol üst sınırı 80 km/s’dir.",
           "trap": "130 km/s otoyol levhası olsa bile römork veya karavan çekiyorsan 90 km/s’i geçemezsin!",
-          "deepIntro": "Sınavda sıkça \"bu araç en fazla kaçla gider?\" sorusu gelir; araç türünü mutlaka oku.",
+          "deepIntro": "Sınavda hız sorusu çözerken sadece yol tipine değil, kendi aracının cinsine de bak! Çünkü bazı araçlarda 130 km/s levhası olsa bile çok daha düşük özel üst sınırlar geçerlidir.",
           "deepPoints": [
-            "<strong>Brommobiel (mini araba):</strong> Tasarım/yasal üst sınır 45 km/s; otoyol ve autoweg’e giremez.",
-            "<strong>Traktör (T):</strong> Genel sınır 25–40 km/s (araca ve yola bağlı)."
+            "<strong>Otomobil + römork/karavan (toplam ≤3.500 kg):</strong> Otoyol ve autoweg’de en fazla <strong>90 km/s</strong>; şehir dışı normal yolda <strong>80 km/s</strong>.",
+            "<strong>Ağır araç / kamyon (>3.500 kg):</strong> Otoyol ve autoweg’de en fazla <strong>80 km/s</strong>.",
+            "<strong>Bromfiets (moped, sarı plaka):</strong> Şehir içi yolda <strong>45 km/s</strong>, şehir içi bisiklet yolunda <strong>30 km/s</strong>, şehir dışı bisiklet yolunda <strong>40 km/s</strong>.",
+            "<strong>Snorfiets (mavi plaka):</strong> En fazla <strong>25 km/s</strong> (kask zorunlu!).",
+            "<strong>Brommobiel (mini 4 tekerlekli):</strong> En fazla <strong>45 km/s</strong>; otoyol ve autoweg’e giremez.",
+            "<strong>Traktör / tarım aracı (T):</strong> Normalde <strong>25–40 km/s</strong> (araç onayına ve yola bağlı)."
           ],
-          "quizKey": "t1_ozel_hiz"
+          "quizKey": "t1_ozel_hiz",
+          "memoryTip": "Römork bağladığın an otoyol tavanın 90 km/s’dir — 100 veya 130 levhası seni ilgilendirmez!",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Karavanlı aracınla 100 km/s levhalı otoyolda 90 km/s’yi geçmeden ilerliyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Şehir içindeki bisiklet yolunda (G12a) sarı plakalı mopedle 45 km/s gidiyorsun (limit 30!)."
+            },
+            {
+              "ok": false,
+              "text": "Brommobiel (mini araba) ile G3 motorlu yola (autoweg) giriyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "title": "Otomobil + Römork",
+              "text": "G1/G3: 90 km/s · Şehir dışı: 80 km/s"
+            },
+            {
+              "title": "Kamyon (>3.500 kg)",
+              "text": "Otoyol / Autoweg: 80 km/s"
+            },
+            {
+              "title": "Moped (Sarı Plaka)",
+              "text": "Yol: 45 · Şehir içi bisiklet yolu: 30 km/s"
+            },
+            {
+              "title": "Snorfiets (Mavi)",
+              "text": "En fazla 25 km/s (kask zorunlu)"
+            }
+          ],
+          "fieldPhoto": "/theory/images/traffic-rules/motorway-restricted-users.jpg",
+          "fieldCaption": "Traktör, moped, bisiklet ve brommobiel otoyol/autoweg’e giremez.",
+          "extraPhoto": "/theory/images/traffic-rules/moped-path-rules.jpg",
+          "extraCaption": "Mopedin hız limiti yolda ve bisiklet yolunda farklıdır.",
+          "quizKeys": [
+            "t1_ozel_hiz",
+            "t1_ozel_hiz_2",
+            "t1_ozel_hiz_3"
+          ]
         },
         {
           "id": "K1-08",
@@ -254,16 +555,56 @@
           "rule": "Geçerli GPK (mavi kart) ön camda açıkça göründüğünde, E1 park yasağında ve kesik sarı çizgide park diskiyle EN FAZLA 3 saat park edilebilir.",
           "exception": "Yalnızca engelli yolcunun araca binmesi veya inmesi amacıyla kullanılır; sağlıklı akraban kendi işi için kullanamaz!",
           "trap": "GPK kartın olsa bile SÜREKLİ sarı çizgide, E2 durmak yasak levhasında, yaya geçidinde, kavşakta ve tünelde ASLA park edemezsin!",
-          "deepIntro": "Hollanda dışında düzenlenen AB/AEA ve tanınan yabancı engelli kartları da aynı şekil ve şartlarda geçerlidir.",
+          "deepIntro": "Engelli Park Kartı (GPK / mavi kart) sahibine önemli park kolaylıkları tanır — ancak bu kart \"istediğim her yere park edebilirim\" izni değildir. Hangi yerde izin var, hangisinde kesin yasak mutlaka ayır.",
           "deepPoints": [
-            "<strong>3 saat sınırı:</strong> Park diskini (blauwe parkeerschijf) kartla birlikte ön cama koy.",
-            "<strong>Araç plakası E6 altındaysa:</strong> O yer yalnızca belirtilen plakaya ayrılmıştır."
+            "<strong>Kartın geçerli sayılma şartı:</strong> Geçerli mavi kart ön camın iç tarafında dışarıdan net okunacak biçimde durmalıdır.",
+            "<strong>İzinli yerler (park diskiyle maks. 3 saat):</strong> E1 park yasağı levhası altı, kesik sarı çizgi ve genel zaman sınırlı park alanları.",
+            "<strong>Ücretli park alanları:</strong> Belediyeden belediyeye değişebilir; girişteki levha/kuralı kontrol et.",
+            "<strong>Plakalı E6 levhası:</strong> E6 altında belirli bir plaka yazıyorsa o yer <em>yalnızca o araca</em> aittir.",
+            "<strong>GPK ile bile KESİNLİKLE YASAK yerler:</strong> E2 durmak yasak, sürekli sarı çizgi, yaya geçidi (zebra), kavşak içi, tünel ve trafik güvenliğini bozan noktalar!",
+            "<strong>Yabancı kartlar:</strong> AB/AEA ve Hollanda tarafından tanınan yabancı engelli park kartları da aynı şartlarda geçerlidir."
           ],
           "fieldPhoto": "/theory/images/special-provisions/disability-card-displayed-windscreen.jpg",
-          "fieldCaption": "Engelli park kartı ön camda görünür şekilde ve gerektiğinde park diskiyle kullanılır.",
+          "fieldCaption": "Geçerli mavi engelli park kartı ön camda net şekilde görünür olmalıdır.",
           "extraPhoto": "/theory/images/special-provisions/three-hour-parking-disc-rule.jpg",
-          "extraCaption": "E1/kesik sarı çizgide en fazla 3 saat park diski kuralı uygulanır.",
-          "quizKey": "t1_engelli"
+          "extraCaption": "Park yasağında (E1/kesik sarı) en fazla 3 saat için park diski şarttır.",
+          "quizKey": "t1_engelli",
+          "memoryTip": "GPK = E1 & kesik sarı çizgide 3 saat (diskle) ✓ · E2, düz sarı çizgi ve yaya geçidinde ASLA ✕!",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Engelli yolcuyla birlikte E1 park yasağı altında ön cama mavi kart + 3 saatlik park diski koyuyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Engelli kartı olan annenin arabasıyla tek başına markete gidip engelli yerine park ediyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Engelli kartın olduğu için sürekli sarı çizginin üzerine park ediyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "code": "E6",
+              "title": "GPK İzinli ✓",
+              "text": "E1 / kesik sarı çizgide park diskiyle 3 saat."
+            },
+            {
+              "code": "E2",
+              "title": "GPK ile de Yasak ✕",
+              "text": "Düz sarı çizgi, zebra, kavşak, tünel."
+            },
+            {
+              "title": "Plakalı E6",
+              "text": "Sadece altındaki plaka sahibi park edebilir."
+            }
+          ],
+          "quizKeys": [
+            "t1_engelli",
+            "t1_engelli_2",
+            "t1_engelli_3"
+          ]
         },
         {
           "id": "K1-09",
@@ -282,13 +623,53 @@
           "rule": "İki şerit bire düşerken erken sola/sağa sıkışıp boş şeridi kapatma: biten şeritteki araçlar tam birleşme noktasında fermuar gibi sırayla (1’er 1’er) geçer.",
           "exception": null,
           "trap": "Yoğun trafikte (file) SAĞDAKİ şerit daha hızlı akıyorsa sağdan geçmek serbesttir; ama şeritler arası zikzak yapmak yasaktır.",
-          "deepIntro": "Fermuar geçişi yolun tamamını kullanarak trafik kuyruğunu kısaltır.",
+          "deepIntro": "Fermuar geçişi (ritsen) ve yoğun trafik (file) kuralları trafiğin daha hızlı ve stressiz akmasını sağlar. Şerit erken boşaltmak değil, sonuna kadar kullanmak doğrudur!",
           "deepPoints": [
-            "<strong>Son 100 m:</strong> Sağ/sol şerit sürücüsü birleşmeye gelen araca yer açmalıdır."
+            "<strong>Fermuar (ritsen) kuralı:</strong> Bir şerit kapanıyorsa kapanma noktasına kadar her iki şeridi de doldur; tam birleşmede 1 soldan 1 sağdan sırayla geç.",
+            "<strong>Önündeki sürücünün görevi:</strong> Biten şeritten gelen tek bir araca birleşme noktasında güvenli boşluk aç.",
+            "<strong>File (yoğun trafik) içinde sağdan geçme:</strong> Tüm şeritler dolu ve yavaş akıyorsa sağ şeridin daha hızlı gitmesi serbesttir!",
+            "<strong>Zikzak yasağı:</strong> Yoğun trafikte bir şeritten diğerine sürekli atlamak tehlikeli ve gereksizdir.",
+            "<strong>Kuyruk sonu uyarısı:</strong> Otoyolda ani duran/yavaşlayan trafik görünce dörtlü flaşörlerini yakıp arkadaki sürücüyü uyar."
           ],
           "fieldPhoto": "/theory/images/traffic-rules/traffic-jam-rules.jpg",
-          "fieldCaption": "Yoğun trafikte sağ şeridin hızlı akması normaldir; fermuar düzeniyle birleşilir.",
-          "quizKey": "t1_ritsen"
+          "fieldCaption": "Yoğun trafikte sağ şeridin daha hızlı akması sağdan sollama ihlali değildir.",
+          "quizKey": "t1_ritsen",
+          "memoryTip": "Biten şeridi 500 m önceden boşaltma — sonuna kadar sür ve tam birleşmede fermuar gibi 1-1 birleş!",
+          "examples": [
+            {
+              "ok": true,
+              "text": "Sol şerit 300 m ileride kapanıyorsa sonuna kadar ilerleyip fermuar düzeniyle sağ şeride katılıyorsun."
+            },
+            {
+              "ok": false,
+              "text": "Sağ şeritteki araçlar yavaşlıyor diye erken soldan girenleri engellemek için iki şeridin ortasında sürüyorsun."
+            },
+            {
+              "ok": true,
+              "text": "Otoyolda yoğun trafikte (file) kendi sağ şeridin daha hızlı aktığı için sol şerittekileri sağdan geçiyorsun."
+            }
+          ],
+          "compare": [
+            {
+              "title": "Fermuar (Ritsen) ✓",
+              "text": "Sonuna kadar sür → birleşmede 1’er 1’er geç."
+            },
+            {
+              "title": "File (Yoğun Trafik) ✓",
+              "text": "Sağ şerit hızlı akıyorsa geçmek serbest."
+            },
+            {
+              "title": "Şerit Blokajı ✕",
+              "text": "İki şeridin ortasına geçip geçişi kesmek yasak."
+            }
+          ],
+          "extraPhoto": "/theory/images/traffic-signs/marking-block-markings.jpg",
+          "extraCaption": "Blok çizgili birleşme şeritleri trafiği düzenler; erken sıkışma yapma.",
+          "quizKeys": [
+            "t1_ritsen",
+            "t1_ritsen_2",
+            "t1_ritsen_3"
+          ]
         }
       ]
     },

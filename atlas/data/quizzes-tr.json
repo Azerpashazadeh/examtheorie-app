@@ -1164,5 +1164,246 @@
     "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/18.jpg",
     "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/ca7a94a3902402b748a9ef2c92a205cf.mp3?v=20261208",
     "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/2b55ca9bad0cd9e56cf3181155ea0429.mp3?v=20261208"
+  },
+  "t1_konum_2": {
+    "test": 13,
+    "soru": "Otoyolda sol şeritte arıza yaşadınız ve emniyet şeridine ulaşamıyorsunuz. İlk olarak ne yapmalısınız?",
+    "cevaplar": [
+      "Dörtlüleri yakıp araçtan inip emniyet şeridine geçmek.",
+      "Dörtlüleri yakıp araçtan inip refüjde durmak.",
+      "Dörtlüleri yakıp aracı emniyet şeridine itmek."
+    ],
+    "dogruCevap": "Dörtlüleri yakıp araçtan inip refüjde durmak.",
+    "metin": "Sol şeritte arızalandığınızda ve emniyet şeridine ulaşamıyorsanız, dörtlüleri yakın ve aracınızı mümkün olduğunca bariyere veya refüje yanaştırın. Araçtan inin ve refüjde bekleyin. Ardından hemen 112’yi arayın. Asla şeritleri geçmeyin ve aracınızı itmeyin.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test13/40.gif",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/634a69a6fe3608dd062264b2f2edf950.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/92eec3e3027cb40284bb939f9cff62e3.mp3?v=20261208"
+  },
+  "t1_konum_3": {
+    "test": 20,
+    "soru": "Burada sol şeritteki araçları sağdan geçebilir misiniz?",
+    "cevaplar": [
+      "Yalnızca diğer sürücüler gereksiz yere solda kalıyorsa.",
+      "Hayır, burada sağdan geçmek yasaktır.",
+      "Evet, bu durumda sağdan geçmek serbesttir."
+    ],
+    "dogruCevap": "Hayır, burada sağdan geçmek yasaktır.",
+    "metin": "Sol şeritteki araçları sağdan geçmek yasaktır. Sollamayı soldan yapmalısınız. Diğer yol kullanıcılarını engellemek veya tehlikeye atmak yasaktır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test20/9.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/b5fd64177962226d88da7ee14556ad5a.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/d8de2440454431bebad6204f2b753fdd.mp3?v=20261208"
+  },
+  "t1_sollama_2": {
+    "test": 10,
+    "soru": "Burada sollama yaparsanız ne gibi bir risk oluşur?",
+    "cevaplar": [
+      "Camınıza serpilen tuzlu su nedeniyle hiçbir şey göremez hale gelirsiniz.",
+      "Kör nokta nedeniyle sürücü sizi göremez.",
+      "Tuzlama aracının önünde genellikle daha kaygan olduğu için kayma riski oluşur."
+    ],
+    "dogruCevap": "Camınıza serpilen tuzlu su nedeniyle hiçbir şey göremez hale gelirsiniz.",
+    "metin": "Bir tuzlama aracını sollamak akıllıca olmayabilir çünkü serpilen tuzlu su camınıza sıçrayarak görüşünüzü geçici olarak engelleyebilir. Tuzlama aracının önündeki yolun daha kaygan olduğu düşüncesi yanlıştır. Serpilen tuzlu su, üzerinden geçildikten ve bir süre geçtikten sonra etkili olur.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test10/41.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/e76644538617712bc81c60843e2bf6b7.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/7980ac67a6145a187552caa3d52d9125.mp3?v=20261208"
+  },
+  "t1_sollama_3": {
+    "test": 5,
+    "soru": "Doğru şekilde sollama yapıyor musunuz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Bir biniciyi sollarken mümkün olduğunca geniş yanal mesafe bırakmalısınız. Ayrıca, mümkün olduğunca sessiz sollama yapmalısınız. Kornayı asla kullanmayın; bu, atı korkutabilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/2.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/5452fc4991b114e4974aef83d935eff2.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/73ed1a69ac2f07f66451a41971e756a5.mp3?v=20261208"
+  },
+  "t1_hiz_genel_2": {
+    "test": 7,
+    "soru": "Burada 100 km/s hızla araç kullanabilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Şu anda hız sınırının 100 km/s olduğu bir bölünmüş karayolundasınız (autoweg). Bu hız sınırı, bisiklet taşıyıcılı binek araçlar için de geçerlidir. Bisiklet taşıyıcılar, römork olarak değerlendirilmez. Römorklu binek araçlar için bölünmüş karayolları ve otoyollarda hız sınırı 90 km/s'dir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test7/27.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/69dabaf1fca5edfe5be922bc4ac5335c.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/9050289fa500e4a8fe2ed42f28c00328.mp3?v=20261208"
+  },
+  "t1_hiz_genel_3": {
+    "test": 3,
+    "soru": "Yerleşim alanı dışındaki normal bir yolda hız limiti nedir?",
+    "cevaplar": [
+      "60 km/s.",
+      "80 km/s.",
+      "100 km/s."
+    ],
+    "dogruCevap": "80 km/s.",
+    "metin": "Yerleşim yeri dışındaki normal yollarda hız limiti 80 km/s’dir. Kırsal alanlarda bu sınır bazen 60 km/s olabilir, bu durum trafik işaretleriyle belirtilir. Otoyol ve ekspres yollar (autoweg) için hız limitleri genellikle trafik levhalarıyla belirtilmiştir. Autoweg’lerde 100 km/s, otoyollarda ise 130 km/s hız sınırı geçerlidir, aksi belirtilmedikçe.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test3/15.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/c26a88ed26b5ddb14011ad8f674f71c4.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/275fa5fb4e3370aa679ba0086e06ee34.mp3?v=20261208"
+  },
+  "t1_park_durma_2": {
+    "test": 9,
+    "soru": "Park diski bölgesi nereye kadar geçerlidir?",
+    "cevaplar": [
+      "Park diski bölgesinin sona erdiğini belirten bir işarete kadar.",
+      "İlk kavşağa kadar.",
+      "İlk tali yola kadar."
+    ],
+    "dogruCevap": "Park diski bölgesinin sona erdiğini belirten bir işarete kadar.",
+    "metin": "Bölge işaretleri, o bölgeye ilişkin kuralların sona erdiğini belirten yeni bir işaretle geçerliliğini kaybeder. Bu süre zarfında kural geçerliliğini sürdürür.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test9/46.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/e923bd359b0717cc43f92e494aae18bc.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/f31f89af3a3ee07a0b437b72af086c08.mp3?v=20261208"
+  },
+  "t1_park_durma_3": {
+    "test": 9,
+    "soru": "Buraya park edebilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Bir kavşaktan 5 metreden (yaklaşık bir araç uzunluğu) daha yakın mesafede park etmek yasaktır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test9/50.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/8fb18d6c05ed399c0619685aea21a0e9.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/4b3bb7c4d60685c2720d803531f135f7.mp3?v=20261208"
+  },
+  "t1_bisiklet_serit_2": {
+    "test": 27,
+    "soru": "Burada bisiklet yolunda şerit değiştirip sağa dönmek için sıralanabilir misiniz?",
+    "cevaplar": [
+      "Hayır. Bu yalnızca kesik çizgi varsa mümkündür.",
+      "Evet. Ama yoldaki diğer trafiği engelleyemezsiniz.",
+      "Hayır. Bisiklet yolunda sıralanmak her zaman yasaktır."
+    ],
+    "dogruCevap": "Hayır. Bu yalnızca kesik çizgi varsa mümkündür.",
+    "metin": "Taşıt yolundan kesintisiz (düz) çizgi ile ayrılmış bisiklet yollarında sürmek veya şerit değiştirmek yasaktır. Bu yollar yalnızca bisikletliler, snorfiets sürücüleri ve engelli araçları tarafından kullanılabilir. Eğer bisiklet yolu kesik çizgi ile ayrılmışsa, diğer trafiği engellememek şartıyla şerit değiştirmek mümkündür.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test27/6.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/7abe69492bbbcbda3cd443840a8bba93.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/3e65531c1bddaeebd8a257824c4a6c27.mp3?v=20261208"
+  },
+  "t1_bisiklet_serit_3": {
+    "test": 25,
+    "soru": "Mopetler bisiklet şeridini kullanmalı mıdır?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Mopetler bisiklet/mopet yolunu kullanmalıdır. Eğer böyle bir yol yoksa, taşıt yolunu kullanmak zorundadırlar. Bisiklet şeritleri yalnızca bisikletliler, snorfiets kullanıcıları ve engelli araçları için kullanılabilir. Bu durumda mopetler taşıt yolunu kullanmalıdır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test25/6.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/3566ff92f3eb205a2bac8f8e102774d3.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/9c48a959de2fc171e9a2c48130d4ba84.mp3?v=20261208"
+  },
+  "t1_donus_2": {
+    "test": 10,
+    "soru": "Sola dönmek istiyorsunuz. Düz giden bisikletliye yol vermeniz gerekiyor mu?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Bisikletliye yol vermelisiniz. Siz ve bisikletli aynı yol üzerindesiniz. Aynı yoldaki düz giden trafik, dönüş yapan trafikten önceliklidir. Bu yüzden bisikletli önce geçebilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test10/10.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/e751da99c4828ec3df80752d07f6cc63.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/afe905969e2f400baae1a64311062bb0.mp3?v=20261208"
+  },
+  "t1_donus_3": {
+    "test": 10,
+    "soru": "Burada sola dönmeniz zorunlu mu?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Bu trafik görevlisi, arkadan gelen trafik için dur işareti veriyor. Burada sola ve sağa dönebilir ya da düz devam edebilirsiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test10/34.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/b4e16a8680484418a5e17e8e66adee68.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/adf671dc86bf03fb4ebc4a158a68af7f.mp3?v=20261208"
+  },
+  "t1_ozel_hiz_2": {
+    "test": 10,
+    "soru": "Traktör kullanabilmek için hangi sürücü belgesini almanız gerekir?",
+    "cevaplar": [
+      "B sınıfı sürücü belgesi.",
+      "AM sınıfı sürücü belgesi.",
+      "T sınıfı sürücü belgesi."
+    ],
+    "dogruCevap": "T sınıfı sürücü belgesi.",
+    "metin": "Traktör kullanabilmek için T sınıfı sürücü belgesine sahip olmanız gerekir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test10/29.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/cef598f87045520f7ca7c50fe9a19373.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/5b403d18581af8fc474b33fd66601dd3.mp3?v=20261208"
+  },
+  "t1_ozel_hiz_3": {
+    "test": 5,
+    "soru": "Traktörü sağdan sollayabilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Çok şeritli bir döner kavşakta sürüyorsunuz. Döner kavşaklara girmeden hemen önce ve döner kavşaklar üzerinde sağdan sollama serbesttir. Bu nedenle traktörü sağdan geçebilirsiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/30.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/6804a062239c2473d6f9a90bce626c92.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/7b7f94ae8d1e549e5be74d09cd3f1ed6.mp3?v=20261208"
+  },
+  "t1_engelli_2": {
+    "test": 12,
+    "soru": "Engelli park kartınız varsa burada park edebilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Bu işaret engelli park yerini gösterir ve yalnızca engelli park kartı olanlar park edebilir. Ancak altında plaka numarası bulunan ek bir tabela vardır. Yalnızca bu plakaya sahip araç burada park edebilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test12/42.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/6312d7728d08b397cb2a178e50696395.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/cab9bfe0e8b86b408aa6fcc18edd6295.mp3?v=20261208"
+  },
+  "t1_engelli_3": {
+    "test": 30,
+    "soru": "Yolcunuzun engelli park kartı varsa burada park edebilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Engelli park kartı olan bir yolcu taşıyorsanız, engelli park yerine park edebilirsiniz. Ancak bu park, engelli yolcunun taşınmasıyla doğrudan bağlantılı olmalıdır. Engelli yolcu araçta otururken kendi işlerinizi halletmek için park etmek yasaktır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test30/49.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/a45432c03f5b035765b766d258a95221.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/191af47940f9e6be370f3d22738451c4.mp3?v=20261208"
+  },
+  "t1_ritsen_2": {
+    "test": 10,
+    "soru": "Çıkışa girmek istiyorsunuz. Burada sağdan trafik sıkışıklığını geçmenize izin verilir mi?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Sağdan trafik sıkışıklığını geçmek için emniyet şeridini kullanmanız gerekir. Bu ise yasaktır. Blok çizgisine (kesikli şerit) kadar trafik sıkışıklığında kalmanız gerekir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test10/35.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/855a63814cd992bd183cb2610f616b5b.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/7a573f48b3755130e2c4a9bff67ec7d3.mp3?v=20261208"
+  },
+  "t1_ritsen_3": {
+    "test": 9,
+    "soru": "Bir trafik sıkışıklığıyla karşılaştığınızda dörtlü ikaz lambalarını yakmak akıllıca mıdır?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Bir trafik sıkışıklığına yaklaşırken, dörtlü ikaz lambalarını yakarak arkanızdaki trafiği uyarın. Sizden sonraki araç da dörtlülerini yaktığında, siz kendi lambalarınızı kapatabilirsiniz. Trafik sıkışıklıklarına uygun hızla yaklaşın, aynaları düzenli olarak kontrol edin ve trafik sıkışıklığı arasından geçebilecek motosikletleri göz önünde bulundurun.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test9/37.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/009e70110ebf563dd4168a679a551415.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/8084b1f0ada5bf55471a290f1d2ea824.mp3?v=20261208"
   }
 }

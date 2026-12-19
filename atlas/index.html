@@ -255,11 +255,21 @@
   .photo-card { border: 1.5px solid #d5e0ef; border-radius: 14px; overflow: hidden; background: #f8fafc; }
   .photo-card img { width: 100%; height: 220px; object-fit: contain; background: #f1f5f9; display: block; }
   .photo-card figcaption { padding: 8px 10px; font-size: 11.8px; color: var(--ink-soft); font-weight: 600; }
-  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
-  .cmp-box { background: #fff; border: 1.5px solid #d5e0ef; border-radius: 14px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .cmp-box { background: #fff; border: 1.5px solid #d5e0ef; border-top: 4px solid var(--blue); border-radius: 14px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .cmp-box img { width: 60px; height: 60px; object-fit: contain; }
-  .cmp-box strong { font-size: 12.5px; }
-  .cmp-box span { font-size: 11.5px; color: var(--ink-soft); }
+  .cmp-box strong { font-size: 12.8px; color: var(--ink); }
+  .cmp-box span { font-size: 11.8px; color: var(--ink-soft); line-height: 1.4; }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 4px; }
+  .ex-box { border-radius: 14px; padding: 11px 13px; border: 1.5px solid; font-size: 12.8px; line-height: 1.48; }
+  .ex-box.ok { background: var(--green-soft); border-color: var(--green-line); color: #14532d; }
+  .ex-box.bad { background: var(--red-soft); border-color: var(--red-line); color: #7f1d1d; }
+  .ex-box strong { display: block; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+  .quiz-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .qpill { border: 1.5px solid var(--blue-line); background: var(--blue-soft); color: var(--blue); padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .qpill:hover, .qpill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .mem-tip { background: linear-gradient(135deg, #fffbeb 0%, #fff3e8 100%); border: 1.5px solid #fcd34d; border-radius: 14px; padding: 11px 14px; font-size: 13px; color: #78350f; margin-top: 10px; }
+  .mem-tip strong { color: #b45309; }
   .video-split { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: start; margin-bottom: 12px; }
   .video-box { background: #000; border-radius: 18px; overflow: hidden; border: 2px solid var(--green); aspect-ratio: 9/16; }
   .video-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -625,25 +635,60 @@ window.openDetail = (id) => {
     : '';
 
   const cmp = c.compare && c.compare.length
-    ? '<div class="detail-sec">Karıştırılan Levhalar — Yan Yana</div><div class="compare-grid">' + c.compare.map((m)=>'<div class="cmp-box"><img src="'+signUrl(m.code)+'" /><strong>'+esc(m.code)+' • '+esc(m.title)+'</strong><span>'+esc(m.text)+'</span></div>').join('') + '</div>'
+    ? '<div class="detail-sec">Yan Yana Karşılaştırma</div><div class="compare-grid">' + c.compare.map((m)=>'<div class="cmp-box">'+(m.code?'<img src="'+signUrl(m.code)+'" alt="'+esc(m.code)+'" />':'')+'<strong>'+(m.code?esc(m.code)+' • ':'')+esc(m.title)+'</strong><span>'+esc(m.text)+'</span></div>').join('') + '</div>'
+    : '';
+
+  const exHtml = c.examples && c.examples.length
+    ? '<div class="detail-sec">Gerçek Sınav Senaryoları (Doğru vs Yanlış)</div><div class="ex-grid">' + c.examples.map((ex)=>'<div class="ex-box '+(ex.ok?'ok':'bad')+'"><strong>'+(ex.ok?'✓ DOĞRU':'✕ YANLIŞ')+'</strong>'+esc(ex.text)+'</div>').join('') + '</div>'
+    : '';
+
+  const tipHtml = c.memoryTip
+    ? '<div class="mem-tip"><strong>Hafıza İpucu:</strong> ' + esc(c.memoryTip) + '</div>'
+    : '';
+
+  const qKeys = (c.quizKeys && c.quizKeys.length ? c.quizKeys : (c.quizKey ? [c.quizKey] : [])).filter((k) => QUIZZES[k]);
+  const qBtns = qKeys.length > 1
+    ? '<div class="detail-sec">Bu Kuralın Gerçek CBR Soruları (' + qKeys.length + ' Soru)</div><div class="quiz-pills">' +
+      qKeys.map((k, i) => '<button class="qpill" onclick="closeDetail();openQuiz(\''+c.id+'\','+i+')">Soru '+(i+1)+' (Test '+QUIZZES[k].test+') →</button>').join('') + '</div>'
     : '';
 
   document.getElementById('detailBody').innerHTML =
-    '<h2 class="detail-title">' + esc(c.title) + '</h2>' +
-    (c.nlTerm ? '<div class="detail-nl">Hollandaca Terim: ' + esc(c.nlTerm) + '</div>' : '') +
-    vidHtml + photos + cmp +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+      '<div><h2 class="detail-title">' + esc(c.title) + '</h2>' +
+      (c.nlTerm ? '<div class="detail-nl">Hollandaca Terim: ' + esc(c.nlTerm) + '</div>' : '') + '</div>' +
+      '<button class="btn" style="flex-shrink:0;" onclick="speakCard(\''+c.id+'\')">Dinle</button>' +
+    '</div>' +
+    vidHtml + tipHtml + exHtml + cmp + photos + qBtns +
     '<div class="detail-foot"><div style="display:flex;gap:7px;"><button class="btn" onclick="openDetail(\''+prev.id+'\')">← '+prev.id+'</button><button class="btn" onclick="openDetail(\''+next.id+'\')">'+next.id+' →</button></div>' +
-    '<button class="cta-orange" onclick="closeDetail();openQuiz(\''+c.id+'\')">Gerçek CBR Sorusunu Çöz</button></div>';
+    '<button class="cta-orange" onclick="closeDetail();openQuiz(\''+c.id+'\',0)">' + (qKeys.length > 1 ? 'Soruları Çöz ('+qKeys.length+' Soru)' : 'Gerçek CBR Sorusunu Çöz') + '</button></div>';
   document.getElementById('detailBg').classList.add('open');
 };
-window.closeDetail = () => { pauseVideos(); document.getElementById('detailBg').classList.remove('open'); };
+window.closeDetail = () => { pauseVideos(); stopAudio(); try { speechSynthesis.cancel(); } catch(_){} document.getElementById('detailBg').classList.remove('open'); };
 
-window.openQuiz = (id) => {
+window.speakCard = (id) => {
   const c = allCards().find((x) => x.id === id);
-  const q = c && QUIZZES[c.quizKey];
+  if (!c) return;
+  stopAudio();
+  try { speechSynthesis.cancel(); } catch (_) {}
+  const plainPts = (c.deepPoints || []).map((p) => p.replace(/<[^>]+>/g, '')).join('. ');
+  const txt = c.title + '. ' + c.rule + (c.exception ? ' İstisna: ' + c.exception : '') + ' Sınav tuzağı: ' + c.trap + (plainPts ? ' Detaylar: ' + plainPts : '');
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'tr-TR'; u.rate = 0.96;
+  speechSynthesis.speak(u);
+};
+
+window.openQuiz = (id, qIdx = 0) => {
+  const c = allCards().find((x) => x.id === id);
+  const qKeys = c ? ((c.quizKeys && c.quizKeys.length ? c.quizKeys : (c.quizKey ? [c.quizKey] : [])).filter((k) => QUIZZES[k])) : [];
+  const safeIdx = Math.max(0, Math.min(qKeys.length - 1, qIdx || 0));
+  const q = qKeys.length ? QUIZZES[qKeys[safeIdx]] : null;
   if (!q) { alert('Bu kart için soru yüklenemedi.'); return; }
-  document.getElementById('quizTitle').textContent = c.id + ' • Gerçek CBR Sorusu (Test ' + q.test + ')';
+  document.getElementById('quizTitle').textContent = c.id + ' • Soru ' + (safeIdx + 1) + '/' + qKeys.length + ' (Test ' + q.test + ')';
+  const navPills = qKeys.length > 1
+    ? '<div class="quiz-pills" style="margin:0 0 12px;">' + qKeys.map((k, i) => '<button class="qpill ' + (i===safeIdx?'active':'') + '" onclick="openQuiz(\''+c.id+'\','+i+')">Soru '+(i+1)+'</button>').join('') + '</div>'
+    : '';
   document.getElementById('quizBody').innerHTML =
+    navPills +
     (q.resim ? '<div class="q-img-wrap"><img class="q-img" src="' + esc(q.resim) + '" onload="this.classList.add(\'loaded\')" onerror="this.parentElement.style.display=\'none\'" /></div>' : '') +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div class="q-title">' + esc(q.soru) + '</div>' +
     (q.audioUrl ? '<button class="btn" style="flex-shrink:0;" onclick="playUrl(\'' + esc(q.audioUrl) + '\')">Dinle</button>' : '') + '</div>' +
