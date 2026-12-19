@@ -830,5 +830,339 @@
     "resim": "https://azerpashazadeh.github.io/sorularveresimler/test1/27.jpg",
     "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/90e9839cf246f2f16979c17a3eb011f5.mp3?v=20261208",
     "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/487142ab3f65fd21105c7a229a5be878.mp3?v=20261208"
+  },
+  "t1_donus": {
+    "test": 8,
+    "soru": "Dönüş yapmakta olan tramvaya yol vermeli misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Tramvaylar sabit raylara bağlı olduklarından manevra kabiliyetleri daha düşüktür, bu nedenle tramvaylara farklı kurallar uygulanır. Nereden geldikleri fark etmeksizin tramvaylara her zaman yol vermek zorundasınız; ancak siz öncelikli bir yoldaysanız ve tramvay öncelikli yolda değilse yol vermek zorunda değilsiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test8/25.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/3ee94747ddd0da126a3b2b3147529f1a.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/82f796b483e173e448d089d012d61991.mp3?v=20261208"
+  },
+  "t1_ozel_hiz": {
+    "test": 18,
+    "soru": "Mopedler için izin verilen azami hız nedir?",
+    "cevaplar": [
+      "25 km/s.",
+      "30 km/s.",
+      "45 km/s."
+    ],
+    "dogruCevap": "45 km/s.",
+    "metin": "Bir mopedin yapım hız sınırı 45 km/s’dir. Bu, mopedlerin hiçbir zaman 45 km/s’den daha hızlı gidemeyeceği anlamına gelir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test18/16.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/d373168bef2796191771044b8970ad87.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/837fff6f1eead23a74338dd584d12c5e.mp3?v=20261208"
+  },
+  "t1_engelli": {
+    "test": 14,
+    "soru": "Yolcunuzun ayağı alçıda olsa da, engelli park izniniz yoksa burada park edebilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Engelli park alanına yalnızca sizin veya yolcunuzun geçerli bir engelli park izni varsa park edebilirsiniz. Yolcunuz açıkça yürüyemeyecek durumda olsa bile, izniniz yoksa park edemezsiniz. Ancak yolcunun inmesine izin verip ardından hemen ayrılabilirsiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test14/43.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/8c5a1da95db1713bf4604b91891c0f13.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/9a6d89f94298b3849c4285ecce7a1a5b.mp3?v=20261208"
+  },
+  "t1_ritsen": {
+    "test": 1,
+    "soru": "Düz gitmek istiyorsunuz. Kırmızı arabaya yol vermeniz gerekir mi?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Doğru cevap: Hayır. Sarı yanıp sönen trafik ışığı geçiş sırasını belirlemez; tehlikeli bir noktaya yaklaşıldığını ve dikkatli olunması gerektiğini bildirir. Bu durumda kavşaktaki geçiş sırası, geçerli trafik işaretleri ve genel trafik kurallarına göre belirlenir. Siz düz devam ediyorsunuz, kırmızı araç ise aynı yol üzerinde dönüş yapıyor. Dönüş yapan sürücü, aynı yol üzerinde kendisiyle karşılaşan ve düz devam eden trafiği önünden geçirmek zorundadır. Bu nedenle kırmızı araç sizi beklemelidir ve sizin kırmızı araca yol vermeniz gerekmez.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test1/11.gif",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/b7b334d02d0442fccaab515e7d136989.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/f74b24cd0007775babc3048ea8cdd531.mp3?v=20261208"
+  },
+  "t2_oncelik_egik": {
+    "test": 4,
+    "soru": "Burada park etmenize izin var mı?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Yerleşim bölgeleri dışında, öncelikli yolların taşıt yolunda park etmek yasaktır. Ancak burada taşıt yolu üzerinde değil, bankette park ediyorsunuz. Bu nedenle burada park etmenize izin verilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test4/4.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/80b84856ae9488bf5a62cfe0d99076dd.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/27baa3118435cf1e3a537e5d15b81155.mp3?v=20261208"
+  },
+  "t2_okul_gorevli": {
+    "test": 40,
+    "soru": "Yetkili ve tanınabilir bir okul geçidi görevlisinin (lollipop man/lady) verdiği tüm talimatlara uymak zorunda mısınız?",
+    "cevaplar": [
+      "Hayır. Sadece sürücüleri durdurabilirler.",
+      "Evet. Sürücüler tüm talimatlara uymalıdır.",
+      "Hayır. Bu zorunlu değil ama tavsiye edilir."
+    ],
+    "dogruCevap": "Hayır. Sadece sürücüleri durdurabilirler.",
+    "metin": "Yetkili ve tanınabilir okul geçidi görevlileri ancak belirli şartları sağladıklarında yetkilendirilir. Örneğin belediye başkanı tarafından atanmış olmalı ve nerede/ne zaman görev yapacakları belirlenmiş olmalıdır. Sadece sürücülere \"dur\" talimatı verebilirler. Bu durumda durmak zorunludur. Ancak sürücüleri başka bir yola yönlendiremezler veya yayalara talimat veremezler.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test40/22.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/7d406d29314d5ca303659c84678f7642.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/abc99d8289ee5bb1315fc74bd0adf627.mp3?v=20261208"
+  },
+  "t3_geri_u": {
+    "test": 5,
+    "soru": "Burada geri gitmek serbest mi?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Siyah ok bulunan bu sarı tabela bir sapma (detour) rotasını gösterir. Bu tabeladaki yönü takip etme zorunluluğunuz yoktur. Burada geri gitmek veya dönmek serbesttir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/4.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/4a793a929a59a9b22a83e959a766e169.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/ac75ca39172581d6b74afe2b3830199d.mp3?v=20261208"
+  },
+  "t3_moped_yer": {
+    "test": 1,
+    "soru": "Bir moped (bromfiets) motorlu taşıt sayılır mı?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Doğru cevap: Hayır. Bir moped (bromfiets) motorla çalışan bir araç olsa da RVV 1990 kapsamında motorlu taşıt (motorvoertuig) olarak kabul edilmez. RVV 1990'ın 1. maddesindeki tanımda bromfiets'ler açıkça motorlu taşıt kategorisinin dışında tutulmuştur. Bu nedenle günlük dilde motorlu bir araç olarak düşünülebilse bile, trafik mevzuatındaki motorvoertuig kavramıyla aynı anlama gelmez. Bu ayrım önemlidir; çünkü RVV 1990'daki bazı trafik kuralları ve trafik işaretleri özellikle motorlu taşıtlar için geçerlidir. Dolayısıyla bir kuralda motorvoertuig ifadesinin kullanılması, o kuralın otomatik olarak mopedleri de kapsadığı anlamına gelmez.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test1/9.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/fe5db619b7850cebdf9fb1d75121915b.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/891ed8bb8c4c7fdb3388dd7bb3d8cd02.mp3?v=20261208"
+  },
+  "t3_engelli_arac": {
+    "test": 6,
+    "soru": "Bu atlılar yolu doğru şekilde kullanıyor mu?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Atlılar, binicilik yolunu (bridle path) kullanmak zorundadır. Eğer yoksa banket veya taşıt yolunu kullanabilirler. Ancak taşıt yolunda yan yana gitmeleri yasaktır. Yan yana gitmeye yalnızca bisikletliler izinlidir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test6/41.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/5f71854d056413d87d58a4949ba6380e.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/3f8aa2741ea22134722eb908122850a5.mp3?v=20261208"
+  },
+  "t4_kemer_istisna": {
+    "test": 2,
+    "soru": "Hamile kadınlar da üç noktalı emniyet kemeri takmak zorunda mıdır?",
+    "cevaplar": [
+      "Hayır. Sadece karnın altına gelen kalça kemeri takılır.",
+      "Hayır. Bu yasaktır.",
+      "Evet. Herkes için zorunludur."
+    ],
+    "dogruCevap": "Evet. Herkes için zorunludur.",
+    "metin": "Diğer herkes gibi, hamile kadınlar da üç noktalı emniyet kemeri takmak zorundadır. Hamile kadınlar kemerin kalça kısmını mümkün olduğunca aşağıdan, leğen kemiği üzerinden geçirecek şekilde takmalıdır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test2/22.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/c7a5940b3130abd15dcf552e932b4ec3.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/e33eed6460764a3e48ba6d95bf1b5ca5.mp3?v=20261208"
+  },
+  "t4_korna": {
+    "test": 4,
+    "soru": "Bir otomobilin korna sesi melodi çalabilir mi?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Bir korna sabit bir tona sahip olmalıdır. Melodi çalmamalıdır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test4/24.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/0573cc4f64c259d1c02d266e76ed77c9.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/9e5a6cb3ada62f67b76ac5ac141975af.mp3?v=20261208"
+  },
+  "t4_kask": {
+    "test": 4,
+    "soru": "Hırsızlık her zaman araç sigortası tarafından karşılanır mı?",
+    "cevaplar": [
+      "Hayır.",
+      "Evet."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Her sigorta poliçesi hırsızlık durumunda ödeme yapmaz. Sadece üçüncü şahıs (trafik) sigortanız varsa, aracınıza gelen zarar veya aracınızın çalınması durumunda sigorta ödeme yapmaz. Ancak sınırlı kasko veya tam kasko (all-risk) sigortanız varsa, belirli şartlar altında hırsızlık durumunda ödeme yapılır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test4/21.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/01d5ae6657f0c6954b354ca1ca8bcd4a.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/6d1097b0849bc66d2e014c371cecfe7e.mp3?v=20261208"
+  },
+  "t5_d_serisi": {
+    "test": 27,
+    "soru": "Burada sağdan geçiş yapabilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Normalde sollama soldan yapılmalıdır. Ancak blok çizgilerinin sağ tarafında ilerlerken olduğu gibi bazı istisnai durumlarda sağdan sollamaya izin verilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test27/27.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/780730ca0b088bd9ca04de4c3737d4bd.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/fa4122d026d4fe8f7d8f747a54b09dc5.mp3?v=20261208"
+  },
+  "t5_j_uyari": {
+    "test": 25,
+    "soru": "Hangi işaretten sonra sola viraj beklemelisiniz?",
+    "cevaplar": [
+      "Yalnızca A işaretinden sonra.",
+      "Yalnızca B işaretinden sonra.",
+      "Her iki işaretten sonra.",
+      "Hiçbirinden sonra."
+    ],
+    "dogruCevap": "Her iki işaretten sonra.",
+    "metin": "A işareti sola virajı bildirir. B işareti ise önce sola sonra sağa virajı bildiren çift viraj işaretidir. Bu nedenle her iki işaretten sonra da sola viraj beklemelisiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test25/25.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/345cd67dfd71c1b52279b34c5c2d609d.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/6cf1a5b633a89211ebf2e5f60bcaa589.mp3?v=20261208"
+  },
+  "t5_cizgi": {
+    "test": 18,
+    "soru": "Burada hangi çizgilere uymalısınız?",
+    "cevaplar": [
+      "Sarı çizgilere.",
+      "Her ikisine de.",
+      "Beyaz çizgilere."
+    ],
+    "dogruCevap": "Sarı çizgilere.",
+    "metin": "Yol çalışmaları sırasında mevcut beyaz çizgilere ek olarak geçici sarı çizgiler çizilir. Bu durumda geçici sarı çizgiler geçerlidir ve genellikle hız sınırı da düşürülür.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test18/44.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/a72c675382eae3df3ea28859bf02e0a1.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/17c3f51db8ecbc90d32ad2fe757cb628.mp3?v=20261208"
+  },
+  "t5_isik": {
+    "test": 9,
+    "soru": "Burada trafik ışığını beklemeli misiniz, yeterli boşluk oluşana kadar?",
+    "cevaplar": [
+      "Hayır.",
+      "Evet."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Bir kavşağa ancak hemen geçebilecekseniz girebilirsiniz. Burada bu şart sağlanmamaktadır çünkü kavşak doludur ve araçlar fren yapmaktadır. Kavşaktan sonraki alanda henüz yeterli boşluk yoktur. Ancak bu boşluk oluştuğunda ve trafik ışığı tekrar sarı ya da kırmızıya dönmemişse devam edebilirsiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test9/43.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/dbdcdbecb79ddb079ee38bc7447f0124.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/c7c3b333c8d2467f46f5546f16100665.mp3?v=20261208"
+  },
+  "t5_polis_el": {
+    "test": 24,
+    "soru": "Trafik düzenleyicisinin polisle aynı yetkisi var mıdır?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Trafik düzenleyicisinin ve polisin talimatlarına uymanız zorunludur. Ancak trafik düzenleyicisinin polis kadar yetkisi yoktur. Örneğin, sizden ehliyet isteyemez, alkol testi yaptıramaz veya hız cezası kesemez.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test24/47.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/fff416276eba88ab2d52a03411d41bbe.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/79f4275e55c22584c118b59886b1e7b8.mp3?v=20261208"
+  },
+  "t6_kayma": {
+    "test": 4,
+    "soru": "Bir kaza sonrası sürücü boyun ağrısından şikayet ediyor. Ne yapmalısınız?",
+    "cevaplar": [
+      "Onu araçta tutun ve başını sabitleyin.",
+      "Yardımcı kişilerle birlikte sürücüyü araçtan çıkarın ve düz bir şekilde yere yatırın.",
+      "Sürücünün araçtan çıkmasına izin verin ve onu yere yatırın."
+    ],
+    "dogruCevap": "Onu araçta tutun ve başını sabitleyin.",
+    "metin": "Kaza mağdurlarını mümkün olduğunca az hareket ettirmelisiniz. Bir kişi boyun veya sırt ağrısından şikayet ediyorsa, araçta kalması daha tehlikeli olmadığı sürece onu asla araçtan çıkarmamalısınız. Örneğin yangın ya da demiryolu geçidinde bulunmak gibi durumlar tehlikeli olabilir. Yaralının arkasına (veya önüne) oturup başını sabit tutarak hareket ettirmesini engellemelisiniz.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test4/33.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/198dc818d8957cf59f4639b4202ba1c5.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/80120e4bdbeb995f6b1d4f0ecc4d15ef.mp3?v=20261208"
+  },
+  "t6_hava_gece": {
+    "test": 5,
+    "soru": "Bu durumda arka sis lambasını yakmak serbest mi?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Bu durumda yalnızca ön sis lambalarını açmanız serbesttir. Arka sis lambaları yalnızca görüş mesafesi sis veya kar nedeniyle maksimum 50 metreye düştüğünde açılabilir. Bu durumda görüş mesafesi yaklaşık 100 metredir. Bu, 100 metre aralıklarla yerleştirilen hektometre direklerinden anlaşılır. Görüş mesafesi 100 ila 200 metre arasındaysa ön sis lambası açılabilir, ancak arka sis lambası henüz açılmamalıdır. Arka sis lambasının erken açılması arkanızdaki sürücülerin gözünü alabilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/10.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/b11c79a0f15cf60c4b776ee7e2ebbfa0.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/3387ac80a3744e6251b5263ab4e57215.mp3?v=20261208"
+  },
+  "t6_zero_em": {
+    "test": 13,
+    "soru": "İçten yanmalı motorlu bir binek otomobille yapılan kısa yolculuklar, uzun yolculuklara kıyasla çevre için daha mı iyidir?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "İçten yanmalı motorun en iyi verimliliği sağlayabilmesi için ısınması gerekir. Aynısı üç yollu katalitik konvertör için de geçerlidir. Bu nedenle, içten yanmalı motorlu binek otomobillerle yapılan kısa yolculuklar uzun yolculuklara kıyasla daha kirletici olur.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test13/1.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/607021961068ec20c62c8dfa268de989.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/440cd6730c37771a6d437d69e9c736cf.mp3?v=20261208"
+  },
+  "t8_adas_detay": {
+    "test": 2,
+    "soru": "Hız sabitleyici (cruise control) kullanmak enerji tasarrufu sağlar mı?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Hız sabitleyici sabit bir hızda seyretmeyi sağlar, bu nedenle daha az fren yapar ve daha az hızlanırsınız. Bu da daha düşük enerji tüketimi anlamına gelir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test2/40.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/87d4feb1b00f3f6f81ff50cb0125f35e.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/f5a3103ccb6509c73d0e3d9936bad353.mp3?v=20261208"
+  },
+  "t8_gorus_cam": {
+    "test": 5,
+    "soru": "Ön yan camlarda minimum ışık geçirgenliği ne kadar olmalıdır?",
+    "cevaplar": [
+      "En az %55.",
+      "En az %65.",
+      "En az %75."
+    ],
+    "dogruCevap": "En az %55.",
+    "metin": "Ön cam ve ön yan camlar en az %55 ışık geçirgenliğe sahip olmalıdır. Eğer bu camlara daha az ışık geçiren koyu bir film uygularsanız, bu aracı kullanmanız yasaktır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/35.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/d923b71644d2a086cd922e9f9fc747c1.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/2115786dccbbee219025fb4028c55cfd.mp3?v=20261208"
+  },
+  "t8_romork_bag": {
+    "test": 16,
+    "soru": "Bir römorkun bağlantısının onay işareti taşıması gerekiyor mu?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Evet.",
+    "metin": "Sadece bağlantısında onay işareti bulunan römorklarla trafiğe çıkmanıza izin verilir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test16/33.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/108140156202add550526550641ff2df.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/558c2641f71fad40ad0e6f6816b905c8.mp3?v=20261208"
+  },
+  "t9_kapi_otobus": {
+    "test": 17,
+    "soru": "Park freni arızalı bir araçla sürebilir misiniz?",
+    "cevaplar": [
+      "Evet.",
+      "Hayır."
+    ],
+    "dogruCevap": "Hayır.",
+    "metin": "Araç sürmek için yasal gerekliliklerden biri, aracın düzgün çalışan bir el frenine (park freni) sahip olmasıdır.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test17/40.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/26b2313d48b8a59746329bfb9c5884d4.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/c11276539883fd527e55559816d42344.mp3?v=20261208"
+  },
+  "t9_kamyon_kor": {
+    "test": 5,
+    "soru": "Bir kamyon şoförü için otoyolda izin verilen azami hız nedir?",
+    "cevaplar": [
+      "80 km/s.",
+      "90 km/s.",
+      "100 km/s."
+    ],
+    "dogruCevap": "80 km/s.",
+    "metin": "Kamyon sürücüleri için yerleşim yerleri dışında izin verilen azami hız 80 km/s’dir. Bu, otoyollar ve autowegen için de geçerlidir; yalnızca tabelalarla daha düşük bir hız belirtilmişse farklılık gösterir.",
+    "resim": "https://azerpashazadeh.github.io/sorularveresimler/test5/18.jpg",
+    "audioUrl": "https://audio.examtheorie.nl/v1/tr/capella/ca7a94a3902402b748a9ef2c92a205cf.mp3?v=20261208",
+    "expAudioUrl": "https://audio.examtheorie.nl/v1/tr/capella/2b55ca9bad0cd9e56cf3181155ea0429.mp3?v=20261208"
   }
 }
