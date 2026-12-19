@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ExamTheorie Kural Atlası — Kartlarla Hızlı Öğren</title>
+<meta name="description" content="Hollanda CBR B teori sınavı güncel 9 resmi konusunu RVV 1990 levhaları, net kural-istisna-tuzak kartları, sesli okuma ve gerçek sorularla hızlı öğrenin." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0f172a; --ink-soft: #334155; --muted: #64748b;
+    --blue: #0070f3; --blue-soft: #eef5ff; --blue-line: #c7dfff;
+    --orange: #ff7a00; --orange-soft: #fff3e8; --orange-line: #ffd3ad;
+    --green: #15803d; --green-soft: #e9f9ef; --green-line: #9ee0b8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-line: #fecaca;
+    --purple: #7c3aed;
+    --card-border: #d5e0ef;
+    --card-shadow: 0 12px 28px rgba(15,23,42,0.08), 0 2px 6px rgba(15,23,42,0.04);
+    --card-shadow-hover: 0 20px 44px rgba(0,112,243,0.15), 0 4px 12px rgba(15,23,42,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif; color: var(--ink);
+    min-height: 100vh; padding-bottom: 84px;
+    background:
+      radial-gradient(ellipse 65% 48% at 0% 0%, #d9ecff 0%, transparent 65%),
+      radial-gradient(ellipse 60% 50% at 100% 4%, #ffe8d4 0%, transparent 65%),
+      radial-gradient(ellipse 55% 45% at 50% 100%, #e7f0fc 0%, transparent 68%),
+      #eff4fa;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 18px 0; }
+
+  /* NAVBAR */
+  .navbar {
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(14px);
+    border: 1px solid #e2eaf4; border-radius: 20px; padding: 11px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 8px 30px rgba(15,23,42,0.07); margin-bottom: 22px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-sq {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #0070f3, #0051cc); color: #fff;
+    font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,112,243,0.35); font-family: 'Outfit', sans-serif;
+  }
+  .brand-name { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: -0.4px; color: var(--ink); }
+  .brand-name span { color: var(--blue); }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-link {
+    text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+    background: #f1f5f9; padding: 7px 13px; border-radius: 999px; transition: 0.15s ease;
+  }
+  .nav-link:hover { background: var(--blue-soft); color: var(--blue); }
+  .nav-link.primary { background: var(--orange-soft); color: #c2410c; border: 1px solid var(--orange-line); }
+
+  /* HERO */
+  .hero { text-align: center; max-width: 860px; margin: 0 auto 20px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid #d5e0ef; color: var(--blue);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+  }
+  .hero h1 { font-family: 'Outfit', sans-serif; font-size: clamp(27px, 4.2vw, 42px); font-weight: 900; line-height: 1.12; letter-spacing: -0.6px; margin-bottom: 9px; }
+  .hero h1 .b { color: var(--blue); }
+  .hero h1 .o { color: var(--orange); }
+  .hero p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 14px; }
+  .hero-ctas { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+  .cta-orange {
+    background: linear-gradient(135deg, #ff8a00, #ff6b00); color: #fff; border: none;
+    padding: 10px 18px; border-radius: 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 10px 22px rgba(255,122,0,0.26); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .cta-white {
+    background: #fff; color: var(--ink); border: 1.5px solid #d5e0ef;
+    padding: 10px 18px; border-radius: 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .cta-white:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* PROGRESS */
+  .progress-card {
+    background: #fff; border: 1.5px solid #d5e0ef; border-radius: 18px;
+    padding: 10px 16px; max-width: 720px; margin: 16px auto 18px;
+    display: flex; align-items: center; gap: 14px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+  }
+  .pbar { flex: 1; height: 10px; background: #e8eef6; border-radius: 999px; overflow: hidden; }
+  .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, #0070f3, #16a34a); transition: width 0.25s ease; }
+  .ptext { font-size: 12.5px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
+  /* 9 TOPIC STRIP */
+  .topics-card {
+    background: #fff; border: 1.5px solid #d5e0ef; border-radius: 20px;
+    padding: 13px 16px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 18px;
+  }
+  .topics-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 9px; }
+  .topics-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tchip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    padding: 6px 11px; border-radius: 999px; border: 1.5px solid #d8e2ee; background: #f8fafc;
+    color: var(--ink-soft); cursor: pointer; transition: 0.15s ease;
+  }
+  .tchip:hover { border-color: var(--blue); color: var(--blue); }
+  .tchip .tn {
+    width: 19px; height: 19px; border-radius: 50%; background: #e2e8f0; color: var(--ink);
+    font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .tchip.active { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 6px 16px rgba(0,112,243,0.28); }
+  .tchip.active .tn { background: rgba(255,255,255,0.25); color: #fff; }
+  .tchip .tdone { font-size: 10px; opacity: 0.78; font-weight: 700; }
+
+  /* INTERACTIVE WIDGET SLOT */
+  .widget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .widget-card {
+    background: #fff; border: 1.5px solid #d5e0ef; border-top: 5px solid var(--blue);
+    border-radius: 22px; padding: 18px 20px; box-shadow: var(--card-shadow);
+  }
+  .widget-card.orange { border-top-color: var(--orange); }
+  .widget-card.green { border-top-color: var(--green); }
+  .widget-full { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
+  .widget-card h2 { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 3px; }
+  .widget-card .wsub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+  .seg-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .seg { border: 1.5px solid #d5e0ef; background: #f8fafc; color: var(--ink-soft); padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .seg.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .sim-res { background: var(--green-soft); border: 1.5px solid var(--green-line); border-radius: 14px; padding: 11px 13px; text-align: center; }
+  .sim-res strong { display: block; font-size: 16px; margin-bottom: 2px; }
+  .sim-res span { font-size: 12px; color: var(--ink-soft); }
+  .sl-row { margin-bottom: 10px; }
+  .sl-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+  .sl-row input[type=range] { width: 100%; accent-color: var(--blue); }
+
+  .pyramid { display: flex; flex-direction: column; gap: 6px; }
+  .py-row { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 11px; border: 1.5px solid #e2e8f0; background: #f8fafc; opacity: 0.52; transition: 0.18s ease; }
+  .py-row .plvl { width: 22px; height: 22px; border-radius: 50%; background: #cbd5e1; color: #fff; font-weight: 900; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .py-row strong { display: block; font-size: 12px; }
+  .py-row span { font-size: 10.5px; color: var(--muted); }
+  .py-row.winner { opacity: 1; border-color: var(--green); background: var(--green-soft); transform: translateX(4px); }
+  .py-row.winner .plvl { background: var(--green); }
+  .py-row.loser { opacity: 0.85; border-color: var(--red-line); background: var(--red-soft); }
+  .py-row.loser .plvl { background: var(--red); }
+  .py-tag { margin-left: auto; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; display: none; }
+  .py-row.winner .py-tag { display: inline-block; background: var(--green); color: #fff; }
+  .py-row.loser .py-tag { display: inline-block; background: var(--red); color: #fff; }
+
+  /* STICKY CONTROLS */
+  .controls {
+    position: sticky; top: 8px; z-index: 20;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(14px);
+    border: 1.5px solid #d5e0ef; border-radius: 17px; padding: 9px 13px;
+    box-shadow: 0 10px 26px rgba(15,23,42,0.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    border: 1.5px solid #d5e0ef; background: #f8fafc; color: var(--ink-soft);
+    padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--blue); color: var(--blue); }
+  .btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn-recall { border-color: #c4b5fd; background: #f5f3ff; color: var(--purple); }
+  .btn-recall.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .btn-night { border-color: var(--orange-line); background: var(--orange-soft); color: #c2410c; }
+  .btn-night.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .search { border: 1.5px solid #d5e0ef; border-radius: 10px; padding: 6px 11px; font-size: 12px; width: 210px; background: #fff; outline: none; }
+  .search:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,112,243,0.12); }
+
+  /* CARDS GRID */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+  .card {
+    background: #fff; border: 1.5px solid var(--card-border);
+    border-top: 6px solid var(--accent-bar, var(--blue)); border-radius: 22px;
+    padding: 17px 17px 15px; box-shadow: var(--card-shadow);
+    display: flex; flex-direction: column; gap: 10px; cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
+  .card.done { border-color: var(--green-line); background: linear-gradient(180deg, #f3fdf6 0%, #ffffff 32%); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badges { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .code { font-size: 11px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border: 1px solid var(--blue-line); padding: 2px 8px; border-radius: 7px; flex-shrink: 0; }
+  .tag { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .head-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .freq { font-size: 10px; font-weight: 800; color: var(--orange); background: var(--orange-soft); border: 1px solid var(--orange-line); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .star-btn { border: 1px solid #d5e0ef; background: #fff; color: #94a3b8; width: 27px; height: 27px; border-radius: 8px; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+  .star-btn.on { color: #f59e0b; border-color: #fde68a; background: #fffbeb; }
+
+  .sign-strip {
+    display: flex; align-items: flex-start; justify-content: center; gap: 6px; flex-wrap: nowrap;
+    background: linear-gradient(180deg, #f4f8ff 0%, #f8fafc 100%);
+    border: 1px solid #e2eaf4; border-radius: 14px; padding: 10px 8px;
+  }
+  .sign-mini { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; min-width: 0; max-width: 88px; }
+  .sign-mini img { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(15,23,42,0.14)); }
+  .sign-mini .sc { font-size: 10px; font-weight: 800; background: #fff; border: 1px solid #d5e0ef; padding: 1px 6px; border-radius: 6px; }
+  .sign-mini .sl { font-size: 9.5px; color: var(--muted); text-align: center; line-height: 1.2; font-weight: 600; }
+
+  .card h3 { font-family: 'Outfit', sans-serif; font-size: 17.5px; font-weight: 800; line-height: 1.26; }
+  .lbl { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+  .rule-box { background: var(--blue-soft); border: 1px solid var(--blue-line); border-radius: 12px; padding: 9px 11px; font-size: 12.8px; line-height: 1.46; font-weight: 600; }
+  .rule-box .lbl { color: var(--blue); }
+  .exc-box { background: var(--orange-soft); border: 1px solid var(--orange-line); border-radius: 12px; padding: 8px 11px; font-size: 12px; line-height: 1.44; color: #7c2d12; }
+  .exc-box .lbl { color: #d97706; }
+  .trap-box { background: var(--red-soft); border: 1px solid var(--red-line); border-radius: 12px; padding: 8px 11px; font-size: 12px; line-height: 1.44; color: #7f1d1d; }
+  .trap-box .lbl { color: var(--red); }
+
+  .recall-mask { background: #f5f3ff; border: 2px dashed #a78bfa; border-radius: 14px; padding: 20px 12px; text-align: center; color: var(--purple); font-weight: 700; font-size: 12.5px; }
+
+  .card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding-top: 3px; }
+  .detail-cta {
+    width: 100%; border: none; border-radius: 11px; padding: 9px 12px;
+    background: linear-gradient(135deg, #0070f3, #0058cc); color: #fff;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 7px 16px rgba(0,112,243,0.22);
+  }
+  .mini-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .abtn { border: 1.5px solid #d5e0ef; background: #fff; color: var(--ink-soft); padding: 6px 9px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .abtn.mastered { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+
+  /* NUMBERS TABLE & FLASHCARD */
+  .num-wrap { background: #fff; border: 1.5px solid #d5e0ef; border-radius: 22px; overflow: hidden; box-shadow: var(--card-shadow); }
+  .num-wrap table { width: 100%; border-collapse: collapse; }
+  .num-wrap th { background: #f1f6fc; text-align: left; padding: 13px 16px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); }
+  .num-wrap td { padding: 12px 16px; border-top: 1px solid #e8eef6; font-size: 13.5px; }
+  .num-wrap td.val { font-weight: 800; color: var(--orange); white-space: nowrap; }
+  .flash-stage { max-width: 720px; margin: 0 auto; background: #fff; border: 2px solid var(--orange); border-radius: 24px; padding: 24px; box-shadow: var(--card-shadow); }
+  .flash-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+  .adas-note {
+    margin-top: 22px; background: #fff; border: 1.5px solid var(--orange-line); border-left: 6px solid var(--orange);
+    border-radius: 16px; padding: 13px 16px; font-size: 13px; color: var(--ink-soft); line-height: 1.5;
+  }
+
+  /* MODALS */
+  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.56); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 24px; max-width: 860px; width: 100%; max-height: 92vh; overflow-y: auto; border: 1.5px solid #d5e0ef; padding: 20px 22px 22px; box-shadow: 0 30px 70px rgba(15,23,42,0.30); }
+  .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid #e2eaf4; margin-bottom: 14px; }
+  .modal-close { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid #d5e0ef; background: #f8fafc; font-size: 21px; cursor: pointer; color: var(--ink-soft); }
+  .detail-title { font-family: 'Outfit', sans-serif; font-size: 23px; font-weight: 900; line-height: 1.2; margin-bottom: 3px; }
+  .detail-nl { font-size: 12.5px; color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+  .detail-sec { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 7px; }
+  .sign-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; background: #f4f8ff; border: 1.5px solid #d9e6f7; border-radius: 16px; padding: 13px; margin-bottom: 12px; }
+  .gal-item { background: #fff; border: 1px solid #e2eaf4; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+  .gal-item img { width: 76px; height: 76px; object-fit: contain; }
+  .detail-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .detail-list li { background: #f8fafc; border: 1px solid #e2eaf4; border-left: 4px solid var(--blue); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.48; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .photo-card { border: 1.5px solid #d5e0ef; border-radius: 14px; overflow: hidden; background: #f8fafc; }
+  .photo-card img { width: 100%; height: 220px; object-fit: contain; background: #f1f5f9; display: block; }
+  .photo-card figcaption { padding: 8px 10px; font-size: 11.8px; color: var(--ink-soft); font-weight: 600; }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+  .cmp-box { background: #fff; border: 1.5px solid #d5e0ef; border-radius: 14px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .cmp-box img { width: 60px; height: 60px; object-fit: contain; }
+  .cmp-box strong { font-size: 12.5px; }
+  .cmp-box span { font-size: 11.5px; color: var(--ink-soft); }
+  .video-split { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: start; margin-bottom: 12px; }
+  .video-box { background: #000; border-radius: 18px; overflow: hidden; border: 2px solid var(--green); aspect-ratio: 9/16; }
+  .video-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-soon { background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 13px; padding: 10px 13px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .detail-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2eaf4; }
+
+  .q-img-wrap { background: #f1f5f9; border-radius: 15px; overflow: hidden; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; min-height: 180px; max-height: 340px; }
+  .q-img { max-width: 100%; max-height: 340px; object-fit: contain; opacity: 0; transition: opacity 0.2s; }
+  .q-img.loaded { opacity: 1; }
+  .q-title { font-size: 16.5px; font-weight: 800; line-height: 1.38; }
+  .q-opts { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+  .q-opt { text-align: left; border: 1.5px solid #d5e0ef; background: #fff; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .q-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .q-opt.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .q-exp { margin-top: 12px; background: var(--green-soft); border: 1.5px solid var(--green-line); border-radius: 13px; padding: 12px 14px; font-size: 13px; line-height: 1.52; color: #14532d; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 820px) {
+    .widget-grid, .widget-full, .video-split { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .search { width: 100%; }
+    .video-box { max-width: 260px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="navbar">
+    <a class="brand" href="/tr/">
+      <div class="logo-sq">Et</div>
+      <div class="brand-name">Exam<span>Theorie</span></div>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" id="classicLink" href="/theory/tr/traffic-rules">Klasik Teori (Oku) →</a>
+      <a class="nav-link primary" href="/tr/">← Ana Sayfa</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge" id="topicBadge">KONU 1 / 9 • RESMÎ CBR MÜFREDATI</div>
+    <h1 id="topicTitle"><span class="b">Kural Atlası</span> Yükleniyor…</h1>
+    <p id="topicDesc">Tüm 9 resmî CBR konusunda net kural, istisna, sınav tuzağı, RVV levhaları ve gerçek sorular tek yerde.</p>
+    <div class="hero-ctas">
+      <button class="cta-orange" onclick="setView('night')">Son 15 Dk Tekrar Modu</button>
+      <button class="cta-white" onclick="toggleRecall()">Kendini Sına (Active Recall)</button>
+      <a class="cta-white" id="heroClassicBtn" href="/theory/tr/traffic-rules">Klasik Bölüm Metnini Oku</a>
+    </div>
+    <div class="progress-card">
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <div class="ptext" id="ptext">0 / 0 öğrenildi (%0)</div>
+    </div>
+  </section>
+
+  <!-- 9 OFFICIAL CBR TOPICS -->
+  <section class="topics-card">
+    <div class="topics-lbl">Güncel 9 Resmî CBR Sınav Konusu</div>
+    <div class="topics-list" id="topicsStrip"></div>
+  </section>
+
+  <!-- TOPIC-SPECIFIC INTERACTIVE WIDGETS -->
+  <div id="widgetSlot"></div>
+
+  <!-- STICKY CONTROLS -->
+  <div class="controls">
+    <div class="tabs">
+      <button class="btn active" data-view="all">Kartlar</button>
+      <button class="btn" data-view="exc">İstisnası Var</button>
+      <button class="btn" data-view="star">★ Yıldızlılar</button>
+      <button class="btn" data-view="todo">Eksiklerim</button>
+      <button class="btn" data-view="numbers">Sayılar Tablosu</button>
+      <button class="btn btn-recall" id="recallBtn" onclick="toggleRecall()">Kendini Sına</button>
+      <button class="btn btn-night" data-view="night">Son 15 Dk</button>
+    </div>
+    <input type="search" class="search" id="searchInput" placeholder="Tüm konularda ara..." />
+  </div>
+
+  <div class="grid" id="cardsGrid"></div>
+  <div class="num-wrap hidden" id="numbersView"></div>
+  <div class="hidden" id="nightView"></div>
+
+  <div class="adas-note">
+    <strong>Güncel CBR Bilgisi:</strong> Resmî sınav müfredatı 9 ana konudan oluşur (Tehlikeyi Fark Etme entegre). <strong>1 Ekim 2026</strong> itibarıyla sürüş destek sistemleri (<strong>ADAS</strong>) sorularının içeriği güncellenmiştir (bkz. <strong>Konu 8</strong>). Klasik uzun teori sayfaları silinmedi — üstteki <em>“Klasik Teori (Oku)”</em> düğmesinden istediğiniz an geçebilirsiniz.
+  </div>
+</div>
+
+<!-- DETAIL (BACK-SIDE) MODAL -->
+<div class="modal-bg" id="detailBg">
+  <div class="modal">
+    <div class="modal-top">
+      <div id="detailKicker" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"></div>
+      <button class="modal-close" onclick="closeDetail()">×</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-bg" id="quizBg">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-top">
+      <div id="quizTitle" style="font-weight:800;font-size:15px;color:var(--blue);">Gerçek CBR Sorusu</div>
+      <button class="modal-close" onclick="closeQuiz()">×</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<script>
+const SVG_BASE = 'https://raw.githubusercontent.com/Azerpashazadeh/teoriveresimler/main/svg_verkeersborden/';
+const params = new URLSearchParams(location.search);
+const LANG = ['tr'].includes(params.get('lang')) ? params.get('lang') : 'tr';
+let TOPICS = [];
+let QUIZZES = {};
+let activeTopicId = Math.max(1, Math.min(9, parseInt(params.get('topic') || '1', 10) || 1));
+let currentView = 'all';
+let recallMode = false;
+let revealedSet = new Set();
+let nightIdx = 0;
+let activeAudio = null;
+
+const STORE_DONE = 'et_atlas_done_' + LANG + '_v1';
+const STORE_STAR = 'et_atlas_star_' + LANG + '_v1';
+let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_DONE) || '[]'));
+let starSet = new Set(JSON.parse(localStorage.getItem(STORE_STAR) || '[]'));
+
+// Widget states
+let activeScen = 0;
+let activeConf = 0;
+let drvType = 'new';
+let alcLevel = 1;
+
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function signUrl(c) { return SVG_BASE + c + '.svg'; }
+function saveState() {
+  localStorage.setItem(STORE_DONE, JSON.stringify([...doneSet]));
+  localStorage.setItem(STORE_STAR, JSON.stringify([...starSet]));
+  updateProgress();
+}
+function stopAudio() { if (activeAudio) { activeAudio.pause(); activeAudio = null; } }
+function playUrl(u) { stopAudio(); if (!u) return; activeAudio = new Audio(u); activeAudio.play().catch(()=>{}); }
+function pauseVideos() { document.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch(_){} }); }
+
+function getTopic() { return TOPICS.find((t) => t.id === activeTopicId) || TOPICS[0]; }
+function allCards() { return TOPICS.flatMap((t) => t.cards.map((c) => ({ ...c, _topicColor: t.color, _topicId: t.id }))); }
+
+function updateProgress() {
+  const total = allCards().length;
+  const done = doneSet.size;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('ptext').textContent = done + ' / ' + total + ' öğrenildi (%' + pct + ')';
+}
+
+function renderTopicsStrip() {
+  document.getElementById('topicsStrip').innerHTML = TOPICS.map((t) => {
+    const done = t.cards.filter((c) => doneSet.has(c.id)).length;
+    return '<button class="tchip ' + (t.id === activeTopicId ? 'active' : '') + '" onclick="selectTopic(' + t.id + ')">' +
+      '<span class="tn">' + t.id + '</span>' + esc(t.short) +
+      '<span class="tdone">' + done + '/' + t.cards.length + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+window.selectTopic = (id) => {
+  activeTopicId = id;
+  nightIdx = 0;
+  revealedSet.clear();
+  document.getElementById('searchInput').value = '';
+  const url = new URL(location.href);
+  url.searchParams.set('topic', id);
+  history.replaceState({}, '', url.toString());
+  renderAll();
+};
+
+function renderWidgets() {
+  const slot = document.getElementById('widgetSlot');
+  if (activeTopicId === 2) {
+    const SCEN = [
+      { title: 'Eşdeğer + Sağdan Bisiklet', order: ['1. Sağdan Gelen Bisikletli', '2. Otomobil'], rule: 'Bisikletli tam haklı sürücüdür; levha yoksa sağdan gelen bisikletli önce geçer.' },
+      { title: 'Tramvay (Soldan) vs Otomobil', order: ['1. Tramvay (Levha Yoksa)', '2. Otomobil'], rule: 'Eşdeğer kavşakta tramvay yönüne bakılmaksızın tüm sürücülerden önce geçer.' },
+      { title: 'Dönüş + Aynı Yolda Yaya', order: ['1. Aynı Yoldaki Yaya', '2. Dönen Otomobil'], rule: 'Zebra olmasa bile aynı yolda düz yürüyen yaya dönüş yapan araca karşı önceliklidir.' },
+      { title: 'Düz + 90° Yaya (Zebra Yok)', order: ['1. Otomobil', '2. 90° Kesen Yaya'], rule: 'Zebra yoksa ve yaya yolunu dik kesiyorsa yasal önceliği yoktur (WVW 5 güvenliği koru).' }
+    ];
+    const s = SCEN[activeScen];
+    slot.innerHTML = '<div class="widget-grid"><div class="widget-card green widget-full"><div><h2>Geçiş Sırası Karar Simülatörü</h2><p class="wsub">Klasik CBR çakışmasını seç — önce kim geçer, anında gör:</p><div class="seg-row">' +
+      SCEN.map((x, i) => '<button class="seg ' + (i === activeScen ? 'on' : '') + '" onclick="activeScen=' + i + ';renderWidgets()">' + esc(x.title) + '</button>').join('') +
+      '</div></div><div class="sim-res"><strong style="color:var(--green);">' + esc(s.order[0]) + ' → ' + esc(s.order[1]) + '</strong><span>' + esc(s.rule) + '</span></div></div></div>';
+  } else if (activeTopicId === 5) {
+    const HIER = [
+      { key: 'cop', lvl: 4, label: 'Polis / Görevli Talimatı', desc: 'Işık, levha ve genel kuralların hepsini ezer.' },
+      { key: 'light', lvl: 3, label: 'Trafik Işıkları (Sinyal)', desc: 'Çalışıyorsa B6/B7 levhalarını geçersiz kılar.' },
+      { key: 'sign', lvl: 2, label: 'Trafik Levhaları & Çizgiler', desc: 'Genel kuralları (sağdan gelen) ezer.' },
+      { key: 'rule', lvl: 1, label: 'Genel Trafik Kuralları', desc: 'Hiçbir işaret yoksa uygulanır.' }
+    ];
+    const CONF = [
+      { a: 'cop', b: 'light', t: 'Kırmızı Işık vs Polis "Geç"', w: 'cop', why: 'Görevli en üsttedir; kırmızı ışıkta bile ilerlersin.' },
+      { a: 'light', b: 'sign', t: 'Yeşil Işık vs B6 Üçgen', w: 'light', why: 'Işık çalışıyorsa köpekbalığı dişleri pasiftir.' },
+      { a: 'sign', b: 'rule', t: 'B1 vs Sağdan Gelen', w: 'sign', why: 'Öncelik levhası sağdan gelen kuralını ezer.' },
+      { a: 'sign', b: 'light', t: 'Işık Arızalı vs STOP (B7)', w: 'sign', why: 'Işık sönükse levhalara uyulur.' }
+    ];
+    const c = CONF[activeConf];
+    slot.innerHTML = '<div class="widget-grid"><div class="widget-card widget-full"><div><h2>Trafik Talimat Hiyerarşisi Simülatörü</h2><p class="wsub">Çelişen durumu seç — piramitte kimin kazandığını gör:</p><div class="seg-row">' +
+      CONF.map((x, i) => '<button class="seg ' + (i === activeConf ? 'on' : '') + '" onclick="activeConf=' + i + ';renderWidgets()">' + esc(x.t) + '</button>').join('') +
+      '</div><div class="sim-res"><strong style="color:var(--green);">' + esc(HIER.find((h)=>h.key===c.w).label) + '</strong><span>' + esc(c.why) + '</span></div></div><div class="pyramid">' +
+      HIER.map((h) => {
+        const win = h.key === c.w;
+        const lose = (h.key === c.a || h.key === c.b) && !win;
+        return '<div class="py-row ' + (win ? 'winner' : (lose ? 'loser' : '')) + '"><div class="plvl">' + h.lvl + '</div><div><strong>' + esc(h.label) + '</strong><span>' + esc(h.desc) + '</span></div><span class="py-tag">' + (win ? 'GEÇERLİ ✓' : 'EZİLDİ') + '</span></div>';
+      }).join('') + '</div></div></div>';
+  } else if (activeTopicId === 7) {
+    slot.innerHTML = '<div class="widget-grid">' +
+      '<div class="widget-card"><h2>B / Kod 96 / BE Römork Hesaplayıcı</h2><p class="wsub">Azami yüklü ağırlığı (TMM) kaydır, gereken ehliyeti gör:</p>' +
+        '<div class="sl-row"><label><span>Otomobil (TMM)</span><span id="cVal">2.400 kg</span></label><input id="cMass" type="range" min="1200" max="3500" step="50" value="2400" oninput="updCalc()" /></div>' +
+        '<div class="sl-row"><label><span>Römork (TMM)</span><span id="tVal">850 kg</span></label><input id="tMass" type="range" min="400" max="3500" step="50" value="850" oninput="updCalc()" /></div>' +
+        '<div class="sim-res" id="calcOut"><strong>B Sınıfı Yeter</strong><span></span></div></div>' +
+      '<div class="widget-card orange"><h2>Alkol & Ehliyet Karar Simülatörü</h2><p class="wsub">Sürücü tipini ve durumu seç:</p>' +
+        '<div class="seg-row"><button class="seg ' + (drvType==='new'?'on':'') + '" onclick="drvType=\'new\';renderWidgets()">Yeni (0,2 ‰)</button><button class="seg ' + (drvType==='exp'?'on':'') + '" onclick="drvType=\'exp\';renderWidgets()">Deneyimli (0,5 ‰)</button></div>' +
+        '<div class="seg-row">' + [0,1,2,4,'mix'].map((v) => '<button class="seg ' + (alcLevel===v?'on':'') + '" onclick="alcLevel=' + (v==='mix'?"'mix'":v) + ';renderWidgets()">' + (v==='mix'?'Alkol + İlaç':(v===4?'4+ kadeh':v+' kadeh')) + '</button>').join('') + '</div>' +
+        '<div class="sim-res" id="alcOut"></div></div></div>';
+    updCalc(); updAlc();
+  } else {
+    slot.innerHTML = '';
+  }
+}
+
+window.updCalc = () => {
+  const cEl = document.getElementById('cMass'); if (!cEl) return;
+  const car = +cEl.value, trl = +document.getElementById('tMass').value, sum = car + trl;
+  document.getElementById('cVal').textContent = car.toLocaleString('tr-TR') + ' kg';
+  document.getElementById('tVal').textContent = trl.toLocaleString('tr-TR') + ' kg';
+  const out = document.getElementById('calcOut');
+  const plate = trl <= 750 ? 'Beyaz kopya plaka (≤750 kg)' : 'Kendi sarı plakası + ruhsat (>750 kg)';
+  if (trl <= 750 || sum <= 3500) { out.style.background = '#e9f9ef'; out.style.borderColor = '#9ee0b8'; out.innerHTML = '<strong style="color:#15803d;">B Sınıfı Yeter</strong><span>Toplam ' + sum.toLocaleString('tr-TR') + ' kg • ' + plate + '</span>'; }
+  else if (sum <= 4250) { out.style.background = '#fff3e8'; out.style.borderColor = '#ffd3ad'; out.innerHTML = '<strong style="color:#b45309;">B+ (Kod 96) veya BE</strong><span>Toplam ' + sum.toLocaleString('tr-TR') + ' kg • ' + plate + '</span>'; }
+  else { out.style.background = '#fef2f2'; out.style.borderColor = '#fecaca'; out.innerHTML = '<strong style="color:#dc2626;">BE Ehliyeti Zorunlu</strong><span>Toplam ' + sum.toLocaleString('tr-TR') + ' kg • ' + plate + '</span>'; }
+};
+
+window.updAlc = () => {
+  const out = document.getElementById('alcOut'); if (!out) return;
+  if (alcLevel === 'mix') { out.style.background = '#fef2f2'; out.style.borderColor = '#fecaca'; out.innerHTML = '<strong style="color:#dc2626;">Kesinlikle Yasak (Sıfır Sınır!)</strong><span>Alkol + ilaç/uyuşturucu miktara bakılmaksızın suçtur.</span>'; }
+  else if (alcLevel === 0) { out.style.background = '#e9f9ef'; out.style.borderColor = '#9ee0b8'; out.innerHTML = '<strong style="color:#15803d;">Güvenli & Yasal</strong><span>Sınır: ' + (drvType==='new'?'0,2 ‰ (88 µg/l)':'0,5 ‰ (220 µg/l)') + '</span>'; }
+  else if (alcLevel === 1 && drvType === 'exp') { out.style.background = '#fff3e8'; out.style.borderColor = '#ffd3ad'; out.innerHTML = '<strong style="color:#b45309;">Yasal Olsa Da Riskli</strong><span>Tepki süresi uzar; üst sınır 0,5 ‰.</span>'; }
+  else if (alcLevel >= 4) { out.style.background = '#fef2f2'; out.style.borderColor = '#fecaca'; out.innerHTML = '<strong style="color:#dc2626;">Ehliyete El Konulur!</strong><span>' + (drvType==='new'?'>0,8 ‰':' >1,3 ‰') + ' eşiği aşılır — polis teslim alır + EMA.</span>'; }
+  else { out.style.background = '#fef2f2'; out.style.borderColor = '#fecaca'; out.innerHTML = '<strong style="color:#dc2626;">Sınır Aşılabilir / Yasak!</strong><span>' + (drvType==='new'?'Yeni sürücü limiti 0,2 ‰ (tek kadeh bile aşabilir).':'2 kadeh 0,5 ‰ sınırına ulaşabilir.') + '</span>'; }
+};
+
+function getFilteredCards() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const base = q ? allCards() : getTopic().cards.map((c) => ({ ...c, _topicColor: getTopic().color, _topicId: getTopic().id }));
+  return base.filter((c) => {
+    if (currentView === 'exc' && !c.hasException) return false;
+    if (currentView === 'star' && !starSet.has(c.id)) return false;
+    if (currentView === 'todo' && doneSet.has(c.id)) return false;
+    if (q) {
+      const hay = (c.id + ' ' + c.title + ' ' + c.rule + ' ' + (c.exception||'') + ' ' + c.trap + ' ' + (c.nlTerm||'') + ' ' + (c.signs||[]).map((s)=>s.code+' '+s.label).join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  const list = getFilteredCards();
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #cbd5e1;border-radius:20px;text-align:center;padding:42px;color:#64748b;font-weight:700;">Bu filtreye uyan kart yok.</div>';
+    return;
+  }
+  grid.innerHTML = list.map((c) => {
+    const isDone = doneSet.has(c.id), isStar = starSet.has(c.id), masked = recallMode && !revealedSet.has(c.id);
+    const signsHtml = c.signs && c.signs.length
+      ? '<div class="sign-strip">' + c.signs.map((s) => '<div class="sign-mini"><img src="' + signUrl(s.code) + '" alt="' + esc(s.code) + '" loading="lazy" /><span class="sc">' + esc(s.code) + '</span>' + (masked ? '' : '<span class="sl">' + esc(s.label) + '</span>') + '</div>').join('') + '</div>'
+      : '';
+    const bodyHtml = masked
+      ? '<div class="recall-mask" onclick="event.stopPropagation();revealedSet.add(\'' + c.id + '\');renderCards()">Kuralı hatırlamaya çalış…<br><span style="font-size:11px;opacity:0.85;">Cevabı görmek için tıkla</span></div>'
+      : '<h3>' + esc(c.title) + '</h3>' +
+        '<div class="rule-box"><span class="lbl">Kural</span>' + esc(c.rule) + '</div>' +
+        (c.exception ? '<div class="exc-box"><span class="lbl">İstisna</span>' + esc(c.exception) + '</div>' : '') +
+        '<div class="trap-box"><span class="lbl">Sınav Tuzağı</span>' + esc(c.trap) + '</div>';
+    return '<article class="card ' + (isDone ? 'done' : '') + '" style="--accent-bar:' + (c._topicColor || '#0070f3') + '" onclick="openDetail(\'' + c.id + '\')">' +
+      '<div class="card-head"><div class="badges"><span class="code">' + c.id + '</span><span class="tag">' + esc(c.tag) + '</span></div>' +
+      '<div class="head-right"><span class="freq">' + (c.hot ? 'SIK ÇIKAR' : 'ÖNEMLİ') + '</span>' +
+      '<button class="star-btn ' + (isStar ? 'on' : '') + '" onclick="event.stopPropagation();toggleStar(\'' + c.id + '\')">' + (isStar ? '★' : '☆') + '</button></div></div>' +
+      signsHtml + bodyHtml +
+      '<div class="card-foot"><button class="detail-cta" onclick="event.stopPropagation();openDetail(\'' + c.id + '\')">' + (c.videoSrc ? '▶ Video & Detay Gör →' : 'Detay & Görseller →') + '</button>' +
+      '<div class="mini-actions"><button class="abtn" onclick="event.stopPropagation();openQuiz(\'' + c.id + '\')">1 Soruda Test Et</button>' +
+      '<button class="abtn ' + (isDone ? 'mastered' : '') + '" onclick="event.stopPropagation();toggleDone(\'' + c.id + '\')">' + (isDone ? '✓ Öğrendim' : 'Öğrendim') + '</button></div></div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderNumbers() {
+  const t = getTopic();
+  document.getElementById('numbersView').innerHTML = '<table><thead><tr><th>Sayı / Limit</th><th>Kural</th><th>Not / İstisna</th></tr></thead><tbody>' +
+    (t.numbers || []).map((n) => '<tr><td class="val">' + esc(n[0]) + '</td><td><strong>' + esc(n[1]) + '</strong></td><td style="color:var(--ink-soft);">' + esc(n[2]) + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+
+function renderNight() {
+  const pool = getTopic().cards.filter((c) => !doneSet.has(c.id));
+  const list = pool.length ? pool : getTopic().cards;
+  if (nightIdx >= list.length) nightIdx = 0; if (nightIdx < 0) nightIdx = list.length - 1;
+  const c = list[nightIdx];
+  document.getElementById('nightView').innerHTML = '<div class="flash-stage">' +
+    '<div class="card-head" style="margin-bottom:10px;"><div class="badges"><span class="code">' + c.id + '</span><span class="tag">Kart ' + (nightIdx+1) + ' / ' + list.length + '</span></div><span class="freq">SON 15 DK</span></div>' +
+    (c.signs && c.signs.length ? '<div class="sign-strip" style="margin-bottom:12px;">' + c.signs.map((s)=>'<div class="sign-mini"><img src="'+signUrl(s.code)+'" /><span class="sc">'+esc(s.code)+'</span></div>').join('') + '</div>' : '') +
+    '<h2 style="font-family:Outfit,sans-serif;font-size:22px;margin-bottom:10px;">' + esc(c.title) + '</h2>' +
+    '<div class="rule-box" style="font-size:15px;margin-bottom:9px;"><span class="lbl">Kural</span>' + esc(c.rule) + '</div>' +
+    (c.exception ? '<div class="exc-box" style="font-size:13.5px;margin-bottom:9px;"><span class="lbl">İstisna</span>' + esc(c.exception) + '</div>' : '') +
+    '<div class="trap-box" style="font-size:13.5px;"><span class="lbl">Sınav Tuzağı</span>' + esc(c.trap) + '</div>' +
+    '<div class="flash-nav"><button class="btn" onclick="nightIdx--;renderNight()">← Önceki</button><button class="btn" onclick="openQuiz(\'' + c.id + '\')">Soruyu Çöz</button><button class="abtn mastered" onclick="doneSet.add(\'' + c.id + '\');saveState();renderTopicsStrip();renderNight()">✓ Öğrendim & Geç</button><button class="btn" onclick="nightIdx++;renderNight()">Sonraki →</button></div>' +
+  '</div>';
+}
+
+function renderAll() {
+  const t = getTopic();
+  document.title = 'ExamTheorie Kural Atlası — ' + t.title;
+  document.getElementById('topicBadge').textContent = 'KONU ' + t.id + ' / 9 • RESMÎ CBR MÜFREDATI';
+  document.getElementById('topicTitle').innerHTML = '<span class="b">' + esc(t.short) + '</span> Kurallarını <span class="o">Kartlarla</span> Öğrenin';
+  document.getElementById('topicDesc').textContent = t.desc;
+  document.getElementById('classicLink').href = t.classicHref;
+  document.getElementById('heroClassicBtn').href = t.classicHref;
+
+  renderTopicsStrip();
+  renderWidgets();
+  updateProgress();
+  document.querySelectorAll('.tabs .btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === currentView));
+  document.getElementById('cardsGrid').classList.toggle('hidden', currentView === 'numbers' || currentView === 'night');
+  document.getElementById('numbersView').classList.toggle('hidden', currentView !== 'numbers');
+  document.getElementById('nightView').classList.toggle('hidden', currentView !== 'night');
+  if (currentView === 'numbers') renderNumbers();
+  else if (currentView === 'night') renderNight();
+  else renderCards();
+}
+
+window.setView = (v) => { currentView = v; renderAll(); };
+window.toggleRecall = () => { recallMode = !recallMode; revealedSet.clear(); document.getElementById('recallBtn').classList.toggle('active', recallMode); if (currentView === 'numbers' || currentView === 'night') currentView = 'all'; renderAll(); };
+window.toggleStar = (id) => { starSet.has(id) ? starSet.delete(id) : starSet.add(id); saveState(); renderCards(); };
+window.toggleDone = (id) => { doneSet.has(id) ? doneSet.delete(id) : doneSet.add(id); saveState(); renderTopicsStrip(); renderCards(); };
+
+window.openDetail = (id) => {
+  pauseVideos();
+  const list = allCards();
+  const idx = list.findIndex((x) => x.id === id);
+  if (idx < 0) return;
+  const c = list[idx];
+  const prev = list[(idx - 1 + list.length) % list.length];
+  const next = list[(idx + 1) % list.length];
+
+  document.getElementById('detailKicker').innerHTML = '<span class="code">' + c.id + '</span><span class="tag">' + esc(c.tag) + '</span><span class="freq">ARKA YÜZ • DETAY</span>';
+  const vidHtml = c.videoSrc
+    ? '<div class="video-split"><div class="video-box"><video controls playsinline preload="metadata"><source src="' + esc(c.videoSrc) + '" type="video/mp4" /></video></div><div><div class="detail-sec" style="margin-top:0;">Kapsamlı İzah</div><p style="font-size:13.5px;line-height:1.56;color:var(--ink-soft);margin-bottom:8px;">' + esc(c.deepIntro||'') + '</p><ul class="detail-list">' + (c.deepPoints||[]).map((p)=>'<li>'+p+'</li>').join('') + '</ul></div></div>'
+    : (c.signs && c.signs.length ? '<div class="sign-gallery">' + c.signs.map((s)=>'<div class="gal-item"><img src="'+signUrl(s.code)+'" /><strong style="font-size:12px;color:var(--blue);">'+esc(s.code)+'</strong><span style="font-size:11.5px;font-weight:600;">'+esc(s.label)+'</span></div>').join('') + '</div>' : '') +
+      '<div class="detail-sec">Kapsamlı İzah</div><p style="font-size:13.5px;line-height:1.56;color:var(--ink-soft);margin-bottom:8px;">' + esc(c.deepIntro||'') + '</p>' +
+      '<ul class="detail-list">' + (c.deepPoints||[]).map((p)=>'<li>'+p+'</li>').join('') + '</ul>' +
+      (c.videoNote ? '<div class="video-soon">🎬 ' + esc(c.videoNote) + '</div>' : '');
+
+  const photos = (c.fieldPhoto || c.extraPhoto)
+    ? '<div class="detail-sec">Gerçek Yol Görselleri</div><div class="photo-grid">' +
+      (c.fieldPhoto ? '<figure class="photo-card"><img src="' + esc(c.fieldPhoto) + '" onerror="this.closest(\'figure\').style.display=\'none\'" /><figcaption>' + esc(c.fieldCaption||'') + '</figcaption></figure>' : '') +
+      (c.extraPhoto ? '<figure class="photo-card"><img src="' + esc(c.extraPhoto) + '" onerror="this.closest(\'figure\').style.display=\'none\'" /><figcaption>' + esc(c.extraCaption||'') + '</figcaption></figure>' : '') +
+      '</div>'
+    : '';
+
+  const cmp = c.compare && c.compare.length
+    ? '<div class="detail-sec">Karıştırılan Levhalar — Yan Yana</div><div class="compare-grid">' + c.compare.map((m)=>'<div class="cmp-box"><img src="'+signUrl(m.code)+'" /><strong>'+esc(m.code)+' • '+esc(m.title)+'</strong><span>'+esc(m.text)+'</span></div>').join('') + '</div>'
+    : '';
+
+  document.getElementById('detailBody').innerHTML =
+    '<h2 class="detail-title">' + esc(c.title) + '</h2>' +
+    (c.nlTerm ? '<div class="detail-nl">Hollandaca Terim: ' + esc(c.nlTerm) + '</div>' : '') +
+    vidHtml + photos + cmp +
+    '<div class="detail-foot"><div style="display:flex;gap:7px;"><button class="btn" onclick="openDetail(\''+prev.id+'\')">← '+prev.id+'</button><button class="btn" onclick="openDetail(\''+next.id+'\')">'+next.id+' →</button></div>' +
+    '<button class="cta-orange" onclick="closeDetail();openQuiz(\''+c.id+'\')">Gerçek CBR Sorusunu Çöz</button></div>';
+  document.getElementById('detailBg').classList.add('open');
+};
+window.closeDetail = () => { pauseVideos(); document.getElementById('detailBg').classList.remove('open'); };
+
+window.openQuiz = (id) => {
+  const c = allCards().find((x) => x.id === id);
+  const q = c && QUIZZES[c.quizKey];
+  if (!q) { alert('Bu kart için soru yüklenemedi.'); return; }
+  document.getElementById('quizTitle').textContent = c.id + ' • Gerçek CBR Sorusu (Test ' + q.test + ')';
+  document.getElementById('quizBody').innerHTML =
+    (q.resim ? '<div class="q-img-wrap"><img class="q-img" src="' + esc(q.resim) + '" onload="this.classList.add(\'loaded\')" onerror="this.parentElement.style.display=\'none\'" /></div>' : '') +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div class="q-title">' + esc(q.soru) + '</div>' +
+    (q.audioUrl ? '<button class="btn" style="flex-shrink:0;" onclick="playUrl(\'' + esc(q.audioUrl) + '\')">Dinle</button>' : '') + '</div>' +
+    '<div class="q-opts" id="qOpts">' + q.cevaplar.map((o) => '<button class="q-opt" data-opt="' + esc(o) + '">' + esc(o) + '</button>').join('') + '</div><div id="qExp"></div>';
+  document.querySelectorAll('#qOpts .q-opt').forEach((b) => {
+    b.addEventListener('click', () => {
+      const ok = b.dataset.opt === q.dogruCevap;
+      document.querySelectorAll('#qOpts .q-opt').forEach((x) => {
+        x.disabled = true;
+        if (x.dataset.opt === q.dogruCevap) x.classList.add('correct');
+        else if (x === b && !ok) x.classList.add('wrong');
+      });
+      document.getElementById('qExp').innerHTML = '<div class="q-exp"><strong>Açıklama:</strong> ' + esc(q.metin) +
+        (q.expAudioUrl ? '<div style="margin-top:8px;"><button class="btn" onclick="playUrl(\'' + esc(q.expAudioUrl) + '\')">Açıklamayı Dinle</button></div>' : '') + '</div>';
+    });
+  });
+  document.getElementById('quizBg').classList.add('open');
+};
+window.closeQuiz = () => { stopAudio(); document.getElementById('quizBg').classList.remove('open'); };
+
+document.querySelectorAll('.tabs .btn[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+document.getElementById('searchInput').addEventListener('input', () => { if (currentView === 'numbers' || currentView === 'night') currentView = 'all'; renderCards(); });
+document.getElementById('detailBg').addEventListener('click', (e) => { if (e.target.id === 'detailBg') closeDetail(); });
+document.getElementById('quizBg').addEventListener('click', (e) => { if (e.target.id === 'quizBg') closeQuiz(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDetail(); closeQuiz(); } });
+
+(async function init() {
+  try {
+    const [tRes, qRes] = await Promise.all([
+      fetch('/atlas/data/topics-' + LANG + '.json'),
+      fetch('/atlas/data/quizzes-' + LANG + '.json')
+    ]);
+    const td = await tRes.json();
+    TOPICS = td.topics || [];
+    QUIZZES = await qRes.json();
+    renderAll();
+  } catch (err) {
+    document.getElementById('topicTitle').textContent = 'Veri yüklenemedi';
+    document.getElementById('topicDesc').textContent = String(err);
+  }
+})();
+</script>
+</body>
+</html>
