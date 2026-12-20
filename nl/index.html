@@ -45,14 +45,8 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=Noto+Sans+Arabic:wght@300;400;600;700;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=Noto+Sans+Arabic:wght@300;400;600;700;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script>
-        if (typeof supabase === 'undefined') {
-            var s = document.createElement('script');
-            s.src = 'https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-            document.head.appendChild(s);
-        }
-    </script>
+    <link rel="preload" as="image" href="/hero-preview.webp" fetchpriority="high">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" as="script">
     <style>
         :root {
             --cyan: #00d4ff;
@@ -1859,13 +1853,18 @@
             color: rgba(255, 255, 255, 0.58);
         }
 
-        .m-foot a {
+        .m-foot a, .m-foot button.m-link-btn {
             color: var(--cyan);
             font-weight: 600;
             cursor: pointer;
+            background: none;
+            border: 0;
+            padding: 0;
+            font-family: inherit;
+            font-size: inherit;
         }
 
-        .m-foot a:hover {
+        .m-foot a:hover, .m-foot button.m-link-btn:hover {
             text-decoration: underline;
         }
 
@@ -2622,7 +2621,7 @@
             -webkit-text-fill-color: transparent;
         }
         .et-acc-orange {
-            color: #ff6b00;
+            color: #c2410c;
             -webkit-text-fill-color: #ff6b00;
         }
         .hero-slogan {
@@ -2693,7 +2692,7 @@
             text-transform: uppercase;
             margin-bottom: 6px;
         }
-        .et-stage-card h3 {
+        .et-stage-card h2, .et-stage-card h3 {
             font-size: 19px;
             font-weight: 800;
             color: #0f172a;
@@ -2722,7 +2721,7 @@
             flex-shrink: 0;
         }
         .et-s-speed { background: #ffffff; border: 5px solid #e11d48; border-radius: 50%; color: #0f172a; }
-        .et-s-hwy { background: #0284c7; color: #ffffff; border: 3px solid #ffffff; outline: 2px solid #0284c7; }
+        .et-s-hwy { background: #0369a1; color: #ffffff; border: 3px solid #ffffff; outline: 2px solid #0369a1; }
         .et-s-prio { background: #facc15; border: 4px solid #ffffff; outline: 2px solid #cbd5e1; transform: rotate(45deg); width: 40px; height: 40px; margin: 4px; border-radius: 6px; }
         .et-stage-stat {
             margin-top: auto;
@@ -2911,12 +2910,12 @@
             box-shadow: 0 8px 20px rgba(0, 97, 255, 0.28);
         }
         .seo-free-tag {
-            color: #0061ff;
+            color: #004ecc;
             background: rgba(0, 97, 255, 0.09);
             border-color: rgba(0, 97, 255, 0.2);
         }
         .seo-free-cta {
-            color: #ff6b00;
+            color: #c2410c;
         }
         .faq-item[open] {
             border-color: rgba(0, 97, 255, 0.32);
@@ -3443,8 +3442,8 @@
         .m-foot {
             color: #475569;
         }
-        .m-foot a {
-            color: #0061ff;
+        .m-foot a, .m-foot button.m-link-btn {
+            color: #004ecc;
         }
         .auth-msg.error {
             background: #fef2f2;
@@ -3829,7 +3828,7 @@
         <div class="et-stage-grid">
             <div class="et-stage-card">
                 <div class="et-stage-kicker" data-i18n="st_lk">VISUELE THEORIEBIBLIOTHEEK</div>
-                <h3 data-i18n="st_lt">RVV 1990 Verkeersborden &amp; Regels</h3>
+                <h2 data-i18n="st_lt">RVV 1990 Verkeersborden &amp; Regels</h2>
                 <div class="et-sign-row" aria-hidden="true">
                     <div class="et-rvv-sign et-s-speed">50</div>
                     <div class="et-rvv-sign et-s-hwy">A2</div>
@@ -3849,7 +3848,7 @@
                 </div>
                 <div class="et-win-body">
                     <div class="et-win-photo">
-                        <img src="https://azerpashazadeh.github.io/sorularveresimler/test1/1.jpg" alt="CBR Exam Question Preview" loading="eager" decoding="async" />
+                        <img src="/hero-preview.webp" alt="CBR Exam Question Preview" width="680" height="453" loading="eager" fetchpriority="high" decoding="async" />
                     </div>
                     <div>
                         <div class="et-win-q" data-i18n="st_wq">Wat is de minimumsnelheid die een motorvoertuig moet kunnen halen om een autosnelweg op te mogen?</div>
@@ -3863,7 +3862,7 @@
 
             <div class="et-stage-card">
                 <div class="et-stage-kicker" data-i18n="st_rk">WEB + ANDROID APP</div>
-                <h3 data-i18n="st_rt">Overal Naadloos Verdergaan</h3>
+                <h2 data-i18n="st_rt">Overal Naadloos Verdergaan</h2>
                 <p data-i18n="st_rd">Begin een examen op je laptop en ga onderweg op je telefoon direct verder met hetzelfde account.</p>
                 <div class="et-phone-list">
                     <div class="et-p-item"><span class="et-p-lang"><i class="et-flag et-flag-tr" aria-hidden="true"></i><span>Türkçe (<em data-i18n="st_50t">50 Examens</em>)</span></span><b data-i18n="st_act">Actief</b></div>
@@ -4329,9 +4328,9 @@
                 <div class="f-grp"><label class="f-lbl" data-i18n="f_pass">Wachtwoord</label><input type="password" id="si-pass"
                         class="f-inp" placeholder="••••••••" autocomplete="current-password"></div>
                 <div style="text-align:right;margin-top:-8px;margin-bottom:12px;">
-                    <a onclick="showForgotPassword()"
-                        style="font-size:12.5px;color:#0061ff;font-weight:600;cursor:pointer;text-decoration:underline;"
-                        data-i18n="forgot_pass">Wachtwoord vergeten?</a>
+                    <button type="button" onclick="showForgotPassword()"
+                        style="background:none;border:0;padding:0;font-family:inherit;font-size:12.5px;color:#0061ff;font-weight:600;cursor:pointer;text-decoration:underline;"
+                        data-i18n="forgot_pass">Wachtwoord vergeten?</button>
                 </div>
                 <button type="submit" class="btn-submit" id="si-btn" data-i18n="si_title">Inloggen</button>
             </form>
@@ -4349,8 +4348,8 @@
                             d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
                     </svg> Google</button>
             </div>
-            <div class="m-foot"><span data-i18n="si_no_acc">Nog geen account?</span> <a onclick="switchModal('si','su')"
-                    data-i18n="nav_signup">Registreren</a></div>
+            <div class="m-foot"><span data-i18n="si_no_acc">Nog geen account?</span> <button type="button" class="m-link-btn" onclick="switchModal('si','su')"
+                    data-i18n="nav_signup">Registreren</button></div>
         </div>
     </div>
 
@@ -4364,7 +4363,7 @@
                         class="f-inp" data-i18n-ph="f_email_ph" placeholder="uw@email.nl"></div>
                 <button type="submit" class="btn-submit" id="fp-btn" data-i18n="fp_btn">Resetlink Versturen</button>
             </form>
-            <div class="m-foot"><a onclick="switchModal('fp','si')" data-i18n="fp_back">← Terug naar Inloggen</a></div>
+            <div class="m-foot"><button type="button" class="m-link-btn" onclick="switchModal('fp','si')" data-i18n="fp_back">← Terug naar Inloggen</button></div>
         </div>
     </div>
 
@@ -4396,8 +4395,8 @@
                             d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
                     </svg> Google</button>
             </div>
-            <div class="m-foot"><span data-i18n="su_have_acc">Heb je al een account?</span> <a onclick="switchModal('su','si')"
-                    data-i18n="nav_signin">Inloggen</a></div>
+            <div class="m-foot"><span data-i18n="su_have_acc">Heb je al een account?</span> <button type="button" class="m-link-btn" onclick="switchModal('su','si')"
+                    data-i18n="nav_signin">Inloggen</button></div>
         </div>
     </div>
 
@@ -4506,6 +4505,14 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script>
+        if (typeof supabase === 'undefined') {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+            document.head.appendChild(s);
+        }
+    </script>
     <script>
         /* ─── RESET BANNER i18n ─── */
         const RESET_I18N = {
@@ -7191,7 +7198,7 @@
     </script>
         </div><!-- /#scroll-container -->
 
-    <script src="/consent-manager.js?v=1" defer></script>
+    <script src="/consent-manager.js?v=2" defer></script>
     <script src="/mobile-app-bridge.js?v=9" defer></script>
     <script src="/saved-questions-home.js?v=20261203a" defer></script>
 </body>
