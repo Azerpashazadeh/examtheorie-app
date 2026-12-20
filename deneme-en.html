@@ -293,7 +293,7 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
 <div class="exam-app">
 <header class="page-header">
 <div class="wordmark"><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M8 4h8l-3 8H5zm13 0h8l-3 8h-8zM4 16h8l-3 8H1zm13 0h8l-3 8h-8z" fill="currentColor"></path></svg><div>ExamTheorie<small>Theory today. Safer roads tomorrow.</small></div></div>
-<div class="page-tools"><span class="exam-label">CAR THEORY · PRACTICE EXAM 01</span><button aria-label="Enter fullscreen mode" class="js-toggle-fullscreen-btn toggle-fullscreen-btn icon-button" hidden="">
+<div class="page-tools"><span class="exam-label">CAR THEORY · PRACTICE EXAM 01</span><button type="button" aria-label="Enter fullscreen mode" class="js-toggle-fullscreen-btn toggle-fullscreen-btn icon-button" hidden="">
 <svg aria-hidden="true" class="toggle-fullscreen-svg" height="18" viewbox="-2 -2 28 28" width="18">
 <!-- Tam ekrana GİR (enter) ikonu -->
 <g class="icon-fullscreen-enter">
@@ -327,7 +327,7 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
 <span class="eyebrow">YOUR NEXT STEP STARTS HERE</span>
 <h1>Ready for the road?</h1><p class="lead">Put your theory knowledge to the test.</p>
 <div class="exam-facts"><div><strong>50</strong><span>questions</span></div><div><strong>30</strong><span>minutes</span></div><div><strong>44</strong><span>correct to pass</span></div></div>
-<button class="primary launch" id="quizButton1" onclick="startQuizAndFullscreen()">QUIZ-1</button><p class="small-muted">Read the instructions before your timer starts.</p>
+<button class="primary launch" id="quizButton1" onclick="startQuizAndFullscreen()">Start Free Exam</button><p class="small-muted">Read the instructions before your timer starts.</p>
 </section>
 <div id="startMessage" style="display: none">
 <h4>THEORY EXAM PASSENGER CAR</h4>
@@ -4181,31 +4181,38 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
     });
 
 
-    // Fullscreen Toggle Button Script
-    if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+    // Fullscreen Toggle Button Script (cross-browser & bulletproof)
+    (function () {
       const toggleBtn = document.querySelector('.js-toggle-fullscreen-btn');
+      if (!toggleBtn) return;
+      toggleBtn.type = 'button';
+      toggleBtn.style.position = 'relative';
+      toggleBtn.style.zIndex = '25';
+      toggleBtn.style.cursor = 'pointer';
+      toggleBtn.style.pointerEvents = 'auto';
 
-      // Düğmeyi görünür yap
+      const canFs = Boolean(
+        document.fullscreenEnabled ||
+        document.webkitFullscreenEnabled ||
+        document.mozFullScreenEnabled ||
+        document.msFullscreenEnabled
+      );
+      if (!canFs) return;
+
       toggleBtn.hidden = false;
 
-      toggleBtn.addEventListener('click', function () {
-        // Tüm sayfayı tam ekran yap/çık
-        if (document.fullscreenElement) {
-          document.exitFullscreen();
-        } else if (document.webkitFullscreenElement) {
-          document.webkitCancelFullScreen();
-        } else if (document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen();
-        } else {
-          document.documentElement.webkitRequestFullScreen();
-        }
-      });
-
-      document.addEventListener('fullscreenchange', handleFullscreen);
-      document.addEventListener('webkitfullscreenchange', handleFullscreen);
+      function getFsElement() {
+        return (
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement ||
+          null
+        );
+      }
 
       function handleFullscreen() {
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (getFsElement()) {
           toggleBtn.classList.add('on');
           toggleBtn.setAttribute('aria-label', 'Exit fullscreen mode');
         } else {
@@ -4213,7 +4220,44 @@ body{background:radial-gradient(circle at 12% 10%,rgba(0,97,255,.11),transparent
           toggleBtn.setAttribute('aria-label', 'Enter fullscreen mode');
         }
       }
-    }    
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          if (getFsElement()) {
+            const exitFn =
+              document.exitFullscreen ||
+              document.webkitExitFullscreen ||
+              document.webkitCancelFullScreen ||
+              document.mozCancelFullScreen ||
+              document.msExitFullscreen;
+            if (exitFn) {
+              const p = exitFn.call(document);
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            }
+          } else {
+            const el = document.documentElement;
+            const reqFn =
+              el.requestFullscreen ||
+              el.webkitRequestFullscreen ||
+              el.webkitRequestFullScreen ||
+              el.mozRequestFullScreen ||
+              el.msRequestFullscreen;
+            if (reqFn) {
+              const p = reqFn.call(el);
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            }
+          }
+        } catch (_) {}
+      });
+
+      document.addEventListener('fullscreenchange', handleFullscreen);
+      document.addEventListener('webkitfullscreenchange', handleFullscreen);
+      document.addEventListener('mozfullscreenchange', handleFullscreen);
+      document.addEventListener('MSFullscreenChange', handleFullscreen);
+      handleFullscreen();
+    })();    
   </script>
 <script>
 (function setupMobileExamOverlaySupport() {
