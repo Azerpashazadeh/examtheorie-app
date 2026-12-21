@@ -18,7 +18,12 @@
       bodyFail: 'افتح الآن الـ 49 امتحاناً تجريبياً المتبقية بنظام CBR 2026 مع الشرح الصوتي بالعربي وميزة حفظ الأسئلة الصعبة لتنجح من المحاولة الأولى.',
       bodyPass: 'لا تعتمد على امتحان واحد فقط — تدرّب على جميع الـ 50 امتحاناً حقيقياً بنظام CBR 2026 مع الشرح الصوتي بالعربي لتضمن النجاح 100%.',
       cta: 'افتح جميع الـ 50 امتحاناً الآن ←',
-      sub: 'دفع لمرة واحدة ابتداءً من 3€ • بدون اشتراك شهري'
+      sub: 'دفع لمرة واحدة ابتداءً من 3€ • بدون اشتراك شهري',
+      review: {
+        title: 'هل أفادك الامتحان التجريبي المجاني؟',
+        body: 'خصّص 10 ثوانٍ لمشاركة تجربتك على Google لمساعدة المتقدمين الآخرين.',
+        btn: 'قيّمنا على Google ←'
+      }
     },
     tr: {
       rtl: false,
@@ -47,7 +52,12 @@
       bodyFail: 'Ontgrendel direct de overige 49 CBR 2026 oefenexamens met duidelijke uitleg, audio en je eigen moeilijke-vragenlijst.',
       bodyPass: 'Vergroot je slaagkans naar 100% door alle 50 verschillende CBR 2026 oefenexamens en volledige theoriehoofdstukken te oefenen.',
       cta: 'Ontgrendel alle 50 examens →',
-      sub: 'Eenmalige betaling vanaf €3 • Geen abonnement'
+      sub: 'Eenmalige betaling vanaf €3 • Geen abonnement',
+      review: {
+        title: 'Was dit gratis proefexamen nuttig voor je?',
+        body: 'Deel in 10 seconden je ervaring op Google en help andere kandidaten.',
+        btn: 'Beoordeel op Google →'
+      }
     },
     en: {
       rtl: false,
@@ -59,7 +69,12 @@
       bodyFail: 'Unlock all 49 remaining 2026 CBR mock exams with audio explanations and Saved Hard Questions to pass on your first try.',
       bodyPass: 'Don\'t stop at one test — master all 50 unique 2026 CBR practice exams and full RVV theory chapters to guarantee your pass.',
       cta: 'Unlock All 50 Exams →',
-      sub: 'One-time payment from €3 • No subscription'
+      sub: 'One-time payment from €3 • No subscription',
+      review: {
+        title: 'Did you find this free mock exam helpful?',
+        body: 'Take 10 seconds to share your experience on Google and help fellow learners.',
+        btn: 'Review on Google →'
+      }
     },
     ru: {
       rtl: false,
@@ -71,7 +86,12 @@
       bodyFail: 'Откройте оставшиеся 49 реальных экзаменов CBR 2026 с русской озвучкой, разбором ошибок и списком сложных вопросов.',
       bodyPass: 'Закрепите успех: пройдите все 50 уникальных экзаменов CBR 2026 с объяснениями на русском языке, чтобы сдать с первого раза.',
       cta: 'Открыть все 50 экзаменов →',
-      sub: 'Разовая оплата от 3€ • Без подписки'
+      sub: 'Разовая оплата от 3€ • Без подписки',
+      review: {
+        title: 'Был ли полезен этот бесплатный тест?',
+        body: 'Уделите 10 секунд и поделитесь впечатлением в Google — это поможет другим ученикам.',
+        btn: 'Оставить отзыв в Google →'
+      }
     },
     fa: {
       rtl: true,
@@ -83,7 +103,12 @@
       bodyFail: 'همین حالا ۴۹ آزمون واقعی باقی‌مانده CBR 2026 را با توضیح صوتی فارسی و لیست سوالات سخت باز کنید تا در اولین تلاش قبول شوید.',
       bodyPass: 'به یک آزمون بسنده نکنید — با تمرین هر ۵۰ آزمون متفاوت CBR 2026 و آموزش‌های فارسی، قبولی خود را تضمین کنید.',
       cta: 'باز کردن هر ۵۰ آزمون ←',
-      sub: 'پرداخت یک‌باره از ۳ یورو • بدون اشتراک ماهانه'
+      sub: 'پرداخت یک‌باره از ۳ یورو • بدون اشتراک ماهانه',
+      review: {
+        title: 'آیا این آزمون آزمایشی رایگان برایتان مفید بود؟',
+        body: 'در ۱۰ ثانیه تجربه خود را در Google ثبت کنید تا به دیگر داوطلبان کمک کنید.',
+        btn: 'ثبت نظر در Google ←'
+      }
     },
     es: {
       rtl: false,
@@ -95,7 +120,12 @@
       bodyFail: 'Desbloquea los 49 exámenes reales CBR 2026 restantes con explicaciones en audio y lista de preguntas difíciles para aprobar a la primera.',
       bodyPass: 'No te quedes con un solo test: practica los 50 exámenes reales CBR 2026 diferentes en español para asegurar tu aprobado.',
       cta: 'Desbloquear los 50 exámenes →',
-      sub: 'Pago único desde 3€ • Sin suscripción'
+      sub: 'Pago único desde 3€ • Sin suscripción',
+      review: {
+        title: '¿Te resultó útil este examen gratuito?',
+        body: 'Dedica 10 segundos a compartir tu experiencia en Google y ayuda a otros estudiantes.',
+        btn: 'Valorar en Google →'
+      }
     }
   };
 
