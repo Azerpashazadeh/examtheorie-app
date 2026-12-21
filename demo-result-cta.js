@@ -30,7 +30,12 @@
       bodyFail: 'Kalan 49 gerçek CBR 2026 sınavını, Türkçe sesli açıklamaları ve Zorlandığım Sorular listesini hemen aç — ilk seferde geç.',
       bodyPass: 'Tek bir sınavla yetinme — farklı sorulardan oluşan tüm 50 gerçek CBR sınavını Türkçe sesli anlatımla çözüp sınavı garantile.',
       cta: 'Tüm 50 Sınavı Aç →',
-      sub: '3€\'dan başlayan tek seferlik paketler • Abonelik yok'
+      sub: '3€\'dan başlayan tek seferlik paketler • Abonelik yok',
+      review: {
+        title: 'Ücretsiz deneme sınavımız işine yaradı mı?',
+        body: '10 saniyeni ayırıp Google\'da deneyimini paylaşırsan yeni adaylara büyük destek olursun.',
+        btn: 'Google\'da Değerlendir →'
+      }
     },
     nl: {
       rtl: false,
@@ -137,7 +142,22 @@
       'box-shadow:0 10px 24px rgba(255,107,0,0.32);transition:transform .16s ease,box-shadow .16s ease;}' +
       '.et-demo-cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,107,0,0.42);}' +
       '.et-demo-cta-sub{margin-top:10px;font-size:12.5px;font-weight:600;color:#64748b;}' +
-      '@media(max-width:600px){.et-demo-cta{padding:18px 16px;margin-top:18px;}.et-demo-cta h3{font-size:17px;}.et-demo-cta-btn{width:100%;padding:14px 18px;box-sizing:border-box;}}';
+      '.et-review-card{margin:12px auto 6px;max-width:640px;padding:16px 20px;border-radius:16px;' +
+      'background:#ffffff;border:1.5px solid #e2e8f0;box-shadow:0 6px 18px rgba(15,23,42,0.05);' +
+      'display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;box-sizing:border-box;}' +
+      '.et-review-card[dir="rtl"]{direction:rtl;text-align:right;}' +
+      '.et-review-left{display:flex;align-items:center;gap:14px;min-width:0;}' +
+      '.et-review-g{width:40px;height:40px;flex-shrink:0;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;' +
+      'display:flex;align-items:center;justify-content:center;}' +
+      '.et-review-stars{color:#f59e0b;font-size:14px;letter-spacing:1.5px;line-height:1;margin-bottom:4px;}' +
+      '.et-review-title{margin:0 0 2px;font-size:14.5px;font-weight:800;color:#0f172a;line-height:1.3;}' +
+      '.et-review-body{margin:0;font-size:13px;color:#475569;line-height:1.45;}' +
+      '.et-review-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;' +
+      'border-radius:12px;background:#eff6ff;border:1.5px solid rgba(0,97,255,0.22);color:#004ecc!important;' +
+      'text-decoration:none!important;font-size:13.5px;font-weight:700;white-space:nowrap;transition:background .15s ease,transform .15s ease;}' +
+      '.et-review-btn:hover{background:#dbeafe;transform:translateY(-1px);}' +
+      '@media(max-width:600px){.et-demo-cta{padding:18px 16px;margin-top:18px;}.et-demo-cta h3{font-size:17px;}.et-demo-cta-btn{width:100%;padding:14px 18px;box-sizing:border-box;}' +
+      '.et-review-card{flex-direction:column;align-items:stretch;text-align:center;padding:16px;}.et-review-left{flex-direction:column;text-align:center;}.et-review-btn{width:100%;box-sizing:border-box;}}';
     document.head.appendChild(style);
   }
 
@@ -174,6 +194,61 @@
     return card;
   }
 
+  var GOOGLE_REVIEW_URL = 'https://g.page/r/CU9e9nu73q8aEBM/review';
+
+  function buildReviewCard(id, cfg) {
+    if (!cfg.review) return null;
+    var box = document.createElement('div');
+    box.id = id;
+    box.className = 'et-review-card';
+    if (cfg.rtl) box.setAttribute('dir', 'rtl');
+
+    var left = document.createElement('div');
+    left.className = 'et-review-left';
+
+    var gWrap = document.createElement('div');
+    gWrap.className = 'et-review-g';
+    gWrap.setAttribute('aria-hidden', 'true');
+    gWrap.innerHTML =
+      '<svg width="22" height="22" viewBox="0 0 48 48">' +
+      '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
+      '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
+      '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
+      '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>' +
+      '</svg>';
+
+    var textWrap = document.createElement('div');
+    var stars = document.createElement('div');
+    stars.className = 'et-review-stars';
+    stars.setAttribute('aria-label', '5/5');
+    stars.textContent = '★★★★★';
+
+    var title = document.createElement('div');
+    title.className = 'et-review-title';
+    title.textContent = cfg.review.title;
+
+    var body = document.createElement('p');
+    body.className = 'et-review-body';
+    body.textContent = cfg.review.body;
+
+    textWrap.appendChild(stars);
+    textWrap.appendChild(title);
+    textWrap.appendChild(body);
+    left.appendChild(gWrap);
+    left.appendChild(textWrap);
+
+    var btn = document.createElement('a');
+    btn.className = 'et-review-btn';
+    btn.href = GOOGLE_REVIEW_URL;
+    btn.target = '_blank';
+    btn.rel = 'noopener noreferrer';
+    btn.textContent = cfg.review.btn;
+
+    box.appendChild(left);
+    box.appendChild(btn);
+    return box;
+  }
+
   function init() {
     var lang = detectLang();
     var cfg = COPY[lang] || COPY.en;
@@ -196,6 +271,8 @@
         var existing1 = document.getElementById('et-demo-cta-1');
         if (!existing1) {
           viewBox.appendChild(buildCard('et-demo-cta-1', cfg, passed));
+          var rev1 = buildReviewCard('et-demo-rev-1', cfg);
+          if (rev1) viewBox.appendChild(rev1);
         } else {
           existing1.querySelector('h3').textContent = passed ? cfg.titlePass : cfg.titleFail;
           existing1.querySelector('p').textContent = passed ? cfg.bodyPass : cfg.bodyFail;
@@ -206,6 +283,8 @@
         var existing2 = document.getElementById('et-demo-cta-2');
         if (!existing2) {
           finalBox.appendChild(buildCard('et-demo-cta-2', cfg, passed));
+          var rev2 = buildReviewCard('et-demo-rev-2', cfg);
+          if (rev2) finalBox.appendChild(rev2);
         } else {
           existing2.querySelector('h3').textContent = passed ? cfg.titlePass : cfg.titleFail;
           existing2.querySelector('p').textContent = passed ? cfg.bodyPass : cfg.bodyFail;
