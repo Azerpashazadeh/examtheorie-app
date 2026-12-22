@@ -9,6 +9,10 @@
 (function () {
   'use strict';
 
+  const SUPABASE_URL = 'https://rvbcsakzfadhtlfeigus.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ2YmNzYWt6ZmFkaHRsZmVpZ3VzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzNjE0NTAsImV4cCI6MjA4NjkzNzQ1MH0.jU0Yt5pMurD9vhZeDTQCasQLkz-saZlhWekXDgUegRs';
+  const INVITE_PREF_KEY = 'et_duel_invites_off';
+
   const COPY = {
     en: {
       nav: '⚔️ 1v1 Duel · 2X',
@@ -24,7 +28,10 @@
       inc_t: '⚔️ Incoming 1v1 Duel Challenge!',
       inc_d: '{name} challenges you to a live Theory Duel (win 2X package duration)!',
       accept: 'Accept ⚔️',
-      decline: 'Decline'
+      decline: 'Decline',
+      inv_on: '🔔 Duel invites: ON',
+      inv_off: '🔕 Duel invites: OFF',
+      mute_btn: '🔕 Mute duel invites'
     },
     tr: {
       nav: '⚔️ Canlı Düello · x2',
@@ -40,7 +47,10 @@
       inc_t: '⚔️ Canlı Düello Daveti Geldi!',
       inc_d: '{name} seni 1v1 Teori Düellosuna davet ediyor (kazanırsan x2 paket süresi)!',
       accept: 'Kabul Et ⚔️',
-      decline: 'Reddet'
+      decline: 'Reddet',
+      inv_on: '🔔 Düello davetleri: Açık',
+      inv_off: '🔕 Düello davetleri: Kapalı',
+      mute_btn: '🔕 Düello davetlerini kapat'
     },
     nl: {
       nav: '⚔️ 1v1 Duel · 2X',
@@ -56,7 +66,10 @@
       inc_t: '⚔️ Live Duel-uitdaging!',
       inc_d: '{name} daagt je uit voor een 1v1 Theorie Duel (win 2X pakketduur)!',
       accept: 'Accepteren ⚔️',
-      decline: 'Weigeren'
+      decline: 'Weigeren',
+      inv_on: '🔔 Duel-uitnodigingen: AAN',
+      inv_off: '🔕 Duel-uitnodigingen: UIT',
+      mute_btn: '🔕 Uitnodigingen uitzetten'
     },
     ar: {
       nav: '⚔️ تحدي 1 ضد 1 · 2X',
@@ -72,7 +85,10 @@
       inc_t: '⚔️ دعوة لتحدي مباشر 1 ضد 1!',
       inc_d: '{name} يتحداك الآن في مباراة تيوري (اربح مضاعفة الباقة 2X)!',
       accept: 'قبول ⚔️',
-      decline: 'رفض'
+      decline: 'رفض',
+      inv_on: '🔔 دعوات التحدي: مفعّلة',
+      inv_off: '🔕 دعوات التحدي: متوقفة',
+      mute_btn: '🔕 إيقاف دعوات التحدي'
     },
     ru: {
       nav: '⚔️ Дуэль 1v1 · 2X',
@@ -88,7 +104,10 @@
       inc_t: '⚔️ Вызов на Дуэль 1v1!',
       inc_d: '{name} вызывает вас на дуэль по теории (приз: 2X срок пакета)!',
       accept: 'Принять ⚔️',
-      decline: 'Отклонить'
+      decline: 'Отклонить',
+      inv_on: '🔔 Приглашения в дуэль: ВКЛ',
+      inv_off: '🔕 Приглашения в дуэль: ВЫКЛ',
+      mute_btn: '🔕 Отключить приглашения'
     },
     fa: {
       nav: '⚔️ دوئل ۱ به ۱ · 2X',
@@ -104,7 +123,10 @@
       inc_t: '⚔️ دعوت به دوئل زنده ۱ به ۱!',
       inc_d: '{name} تو را به دوئل تئوری دعوت کرد (جایزه ۲ برابر مدت پکیج)!',
       accept: 'قبول ⚔️',
-      decline: 'رد'
+      decline: 'رد',
+      inv_on: '🔔 دعوت‌های دوئل: روشن',
+      inv_off: '🔕 دعوت‌های دوئل: خاموش',
+      mute_btn: '🔕 خاموش کردن دعوت‌های دوئل'
     },
     es: {
       nav: '⚔️ Duelo 1v1 · 2X',
@@ -120,13 +142,32 @@
       inc_t: '⚔️ ¡Desafío de Duelo 1v1!',
       inc_d: '¡{name} te desafía a un Duelo en vivo (gana 2X duración)!',
       accept: 'Aceptar ⚔️',
-      decline: 'Rechazar'
+      decline: 'Rechazar',
+      inv_on: '🔔 Invitaciones de duelo: SÍ',
+      inv_off: '🔕 Invitaciones de duelo: NO',
+      mute_btn: '🔕 Silenciar invitaciones'
     }
   };
 
   let homeLobbyCh = null;
   let homeUser = null;
   let lastLangRendered = null;
+
+  function isInvitesMuted() {
+    try { return localStorage.getItem(INVITE_PREF_KEY) === '1'; } catch (_) { return false; }
+  }
+
+  function getSupabaseClient() {
+    if (window.__etDuelHomeSb) return window.__etDuelHomeSb;
+    if (window._supabase && window._supabase.auth) return window._supabase;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      window.__etDuelHomeSb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      });
+      return window.__etDuelHomeSb;
+    }
+    return null;
+  }
 
   function getLang() {
     try {
@@ -176,6 +217,10 @@
       '.et-duel-invite-btns button{flex:1;padding:10px 14px;border-radius:12px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;}' +
       '.et-duel-inv-acc{border:0;background:linear-gradient(135deg,#ff6b00,#ff8800);color:#fff;}' +
       '.et-duel-inv-dec{border:1px solid #cbd5e1;background:#f8fafc;color:#475569;}' +
+      '.et-duel-inv-mute{display:block;width:100%;margin-top:8px;padding:6px;border:0;background:transparent;color:#64748b;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;font-family:inherit;}' +
+      '.et-duel-cta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}' +
+      '.et-duel-inv-toggle{display:none;border:1px solid #cbd5e1;background:#ffffff;color:#334155;border-radius:12px;padding:10px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}' +
+      '.et-duel-inv-toggle:hover{border-color:#0061ff;color:#0061ff;}' +
       '@keyframes etPopIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}' +
       '@media(max-width:860px){.et-duel-hero-box{grid-template-columns:1fr;padding:18px 16px;gap:16px;margin:18px 12px 10px;}.et-duel-cta{width:100%;}}';
     document.head.appendChild(st);
@@ -229,10 +274,20 @@
         card.id = 'etDuelHeroBox';
         card.className = 'et-duel-hero-box';
         card.innerHTML =
-          '<div><span class="et-duel-tag"></span><h2></h2><ul class="et-duel-rules"></ul><a class="et-duel-cta"></a></div>' +
+          '<div><span class="et-duel-tag"></span><h2></h2><ul class="et-duel-rules"></ul><div class="et-duel-cta-row"><a class="et-duel-cta"></a><button type="button" class="et-duel-inv-toggle" id="etDuelInvToggle"></button></div></div>' +
           '<div><a class="et-duel-img-link"><img class="et-duel-img" src="/duel/duel-banner.svg" alt="1v1 Theory Duel" width="800" height="420" loading="eager" decoding="async" /></a></div>';
         if (stageGrid) heroSec.insertBefore(card, stageGrid);
         else heroSec.appendChild(card);
+        const tBtn = card.querySelector('#etDuelInvToggle');
+        if (tBtn) {
+          tBtn.onclick = () => {
+            const nextMuted = !isInvitesMuted();
+            try { localStorage.setItem(INVITE_PREF_KEY, nextMuted ? '1' : '0'); } catch (_) {}
+            updateInviteToggleUI();
+            if (nextMuted) disconnectHomePresence();
+            else syncSessionAndRewards();
+          };
+        }
       }
       card.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
       card.querySelector('.et-duel-tag').textContent = c.tag;
@@ -248,6 +303,7 @@
       cta.href = duelUrl;
       cta.textContent = c.cta;
       card.querySelector('.et-duel-img-link').href = duelUrl;
+      updateInviteToggleUI();
     }
 
     // 4. Pricing overlay active 2X reward banner placeholder
@@ -337,25 +393,65 @@
     toast.appendChild(h4);
     toast.appendChild(p);
     toast.appendChild(btns);
+
+    const muteBtn = document.createElement('button');
+    muteBtn.type = 'button';
+    muteBtn.className = 'et-duel-inv-mute';
+    muteBtn.textContent = c.mute_btn;
+    muteBtn.onclick = () => {
+      try { localStorage.setItem(INVITE_PREF_KEY, '1'); } catch (_) {}
+      try {
+        if (homeLobbyCh && homeUser) {
+          homeLobbyCh.send({
+            type: 'broadcast',
+            event: 'challenge_reply',
+            payload: { to: payload.from, from: homeUser.id, fromName: '', roomCode: payload.roomCode, accepted: false }
+          });
+        }
+      } catch (_) {}
+      toast.remove();
+      disconnectHomePresence();
+      updateInviteToggleUI();
+    };
+    toast.appendChild(muteBtn);
+
     document.body.appendChild(toast);
 
     setTimeout(() => { if (toast.parentNode) toast.remove(); }, 28000);
   }
 
+  function updateInviteToggleUI() {
+    const tBtn = document.getElementById('etDuelInvToggle');
+    if (!tBtn) return;
+    if (!homeUser) { tBtn.style.display = 'none'; return; }
+    const c = COPY[getLang()] || COPY.en;
+    tBtn.style.display = 'inline-flex';
+    tBtn.textContent = isInvitesMuted() ? c.inv_off : c.inv_on;
+  }
+
+  function disconnectHomePresence() {
+    const sbClient = getSupabaseClient();
+    if (homeLobbyCh && sbClient) {
+      try { sbClient.removeChannel(homeLobbyCh); } catch (_) {}
+    }
+    homeLobbyCh = null;
+  }
+
   function connectHomePresence(sbClient, user) {
     if (!sbClient || !user) return;
-    if (homeLobbyCh && homeUser && homeUser.id === user.id) return;
-    if (homeLobbyCh) {
-      try { sbClient.removeChannel(homeLobbyCh); } catch (_) {}
-      homeLobbyCh = null;
-    }
     homeUser = user;
+    updateInviteToggleUI();
+    if (isInvitesMuted()) {
+      disconnectHomePresence();
+      return;
+    }
+    if (homeLobbyCh) return;
     const meta = user.user_metadata || {};
     const nm = String(meta.full_name || meta.name || (user.email ? user.email.split('@')[0] : 'Player')).trim().slice(0, 22);
 
     homeLobbyCh = sbClient.channel('duel:lobby', { config: { presence: { key: user.id } } });
     homeLobbyCh.on('broadcast', { event: 'challenge' }, ({ payload }) => {
-      if (!payload || payload.to !== user.id) return;
+      if (!payload || payload.to !== user.id || isInvitesMuted()) return;
       showHomeChallengeToast(payload);
     });
     homeLobbyCh.subscribe(async (status) => {
@@ -368,10 +464,13 @@
   async function syncSessionAndRewards() {
     const x2El = document.getElementById('pricingDuelX2Banner');
     try {
-      const sbClient = window._supabase;
+      const sbClient = getSupabaseClient();
       if (!sbClient) return;
       const { data: { session } } = await sbClient.auth.getSession();
       if (!session || !session.user) {
+        homeUser = null;
+        disconnectHomePresence();
+        updateInviteToggleUI();
         if (x2El) x2El.style.display = 'none';
         return;
       }
@@ -413,16 +512,18 @@
       }
     });
 
-    // Hook auth state changes when _supabase becomes available
+    // Hook auth state changes when Supabase client is ready
     setTimeout(() => {
-      const sbClient = window._supabase;
+      const sbClient = getSupabaseClient();
       if (sbClient && sbClient.auth && sbClient.auth.onAuthStateChange) {
         sbClient.auth.onAuthStateChange((_ev, session) => {
           if (session && session.user) connectHomePresence(sbClient, session.user);
+          else { homeUser = null; disconnectHomePresence(); updateInviteToggleUI(); }
           syncSessionAndRewards();
         });
       }
-    }, 500);
+      syncSessionAndRewards();
+    }, 600);
 
     const origOpenPricing = window.openPricing;
     if (typeof origOpenPricing === 'function') {
