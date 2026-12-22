@@ -379,6 +379,8 @@
     ['viewAuth', 'viewLobby', 'viewArena', 'viewResult'].forEach(v => {
       document.getElementById(v).classList.toggle('hidden', v !== id);
     });
+    const seoEl = document.getElementById('duelSeoInfo');
+    if (seoEl) seoEl.classList.toggle('hidden', id === 'viewArena');
   }
 
   async function refreshRewards() {
