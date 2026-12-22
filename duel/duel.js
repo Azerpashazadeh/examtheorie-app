@@ -325,6 +325,8 @@
   let authMode = 'signup';
   let quickTimer = null;
   let onlineOthers = [];
+  const presenceCache = new Map();
+  let presencePruneTimer = null;
 
   // Active Match State
   let match = null;
@@ -435,23 +437,63 @@
     if (!user || lobbyCh) return;
     lobbyCh = sb.channel('duel:lobby', { config: { presence: { key: user.id } } });
 
+    function flushPresenceList() {
+      const now = Date.now();
+      const visible = [];
+      let hasExpiring = false;
+      presenceCache.forEach((p, uid) => {
+        const age = now - p.lastSeen;
+        if (age <= 5000) {
+          visible.push(p);
+          if (age > 0) hasExpiring = true;
+        } else {
+          presenceCache.delete(uid);
+        }
+      });
+      onlineOthers = visible;
+      renderOnlineList(visible);
+      if (hasExpiring && !presencePruneTimer) {
+        presencePruneTimer = setTimeout(() => {
+          presencePruneTimer = null;
+          flushPresenceList();
+        }, 1200);
+      }
+    }
+
     lobbyCh.on('presence', { event: 'sync' }, () => {
       const state = lobbyCh.presenceState();
-      const others = [];
+      const now = Date.now();
+      const activeIds = new Set();
       Object.keys(state).forEach(uid => {
         if (uid === user.id) return;
         const arr = state[uid];
         if (arr && arr.length) {
           const p = arr[0];
-          if (!p.inMatch) others.push({ id: uid, name: p.name || 'Player', lang: p.lang || 'en', searching: !!p.searching });
+          if (p.inMatch) {
+            presenceCache.delete(uid);
+          } else {
+            activeIds.add(uid);
+            presenceCache.set(uid, {
+              id: uid,
+              name: p.name || 'Player',
+              lang: p.lang || 'en',
+              searching: !!p.searching,
+              lastSeen: now
+            });
+          }
         }
       });
-      onlineOthers = others;
-      renderOnlineList(others);
+      // Anyone missing from state gets a 5s grace window before removal (zero flicker!)
+      presenceCache.forEach((p, uid) => {
+        if (!activeIds.has(uid) && p.lastSeen === now) {
+          p.lastSeen = now - 1;
+        }
+      });
+      flushPresenceList();
 
       // Auto-pair if I am searching in Quick Match and another player is also searching
       if (quickTimer && !match) {
-        const partner = others.find(o => o.searching && user.id < o.id);
+        const partner = onlineOthers.find(o => o.searching && user.id < o.id);
         if (partner) {
           const code = makeRoomCode();
           clearTimeout(quickTimer);
