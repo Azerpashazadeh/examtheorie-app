@@ -53,7 +53,10 @@
       chat_mute: '🔕 Mute chat', chat_unmute: '🔔 Enable chat',
       chat_muted_note: 'You muted messages for this match.',
       q_gl: '👋 Good luck!', q_nice: '👏 Nice one!', q_hard: '😅 Tough question!',
-      q_fast: '🔥 So fast!', q_again: '🔄 Rematch?', q_gg: '🤝 Good game!'
+      q_fast: '🔥 So fast!', q_again: '🔄 Rematch?', q_gg: '🤝 Good game!',
+      seo_h: 'How the Free 1v1 CBR Theory Duel Works',
+      seo_p1: 'ExamTheorie 1v1 Theory Duel is a free, real-time Dutch driving theory (CBR Rijbewijs B) multiplayer quiz game available in 7 languages. Compete against live online learners, invite a friend with a private WhatsApp link, or practice immediately against our AI rival.',
+      seo_p2: 'Every duel draws from a dedicated 321-question CBR RVV 1990 pool (139 traffic rules & road safety questions plus 182 official Dutch traffic sign questions) — completely separate from our 50 full CBR mock exams. Both players see the exact same questions in their own chosen language.'
     },
     tr: {
       pill: '⚔️ CANLI 1v1 · KAZAN, PAKETİNİ x2 YAP',
@@ -96,7 +99,10 @@
       chat_mute: '🔕 Mesaj almak istemiyorum', chat_unmute: '🔔 Mesajları aç',
       chat_muted_note: 'Bu maçta mesaj almayı kapattın.',
       q_gl: '👋 İyi şanslar!', q_nice: '👏 Harika!', q_hard: '😅 Zor soruydu!',
-      q_fast: '🔥 Çok hızlısın!', q_again: '🔄 Bir el daha?', q_gg: '🤝 Tebrikler!'
+      q_fast: '🔥 Çok hızlısın!', q_again: '🔄 Bir el daha?', q_gg: '🤝 Tebrikler!',
+      seo_h: 'Ücretsiz 1v1 CBR Teori Düellosu Nasıl Çalışır?',
+      seo_p1: 'ExamTheorie 1v1 Teori Düellosu, 7 dilde oynanabilen ücretsiz ve canlı bir Hollanda ehliyet teorisi (CBR B sınıfı) bilgi yarışmasıdır. Çevrimiçi oyuncularla yarışabilir, WhatsApp üzerinden özel oda linkiyle arkadaşını davet edebilir veya hemen Akıllı Rakibe karşı pratik yapabilirsin.',
+      seo_p2: 'Her düello, 50 resmi deneme sınavımızdan tamamen ayrı 321 soruluk özel CBR RVV 1990 havuzundan (139 trafik kuralı ve sürüş güvenliği sorusu + 182 resmi Hollanda trafik levhası sorusu) seçilir. İki oyuncu da aynı soruları kendi seçtiği dilde görür.'
     },
     nl: {
       pill: '⚔️ LIVE 1v1 · WIN 2X PAKKETDUUR',
@@ -139,7 +145,10 @@
       chat_mute: '🔕 Geen berichten ontvangen', chat_unmute: '🔔 Chat aanzetten',
       chat_muted_note: 'Je hebt berichten voor deze match uitgezet.',
       q_gl: '👋 Veel succes!', q_nice: '👏 Goed gedaan!', q_hard: '😅 Lastige vraag!',
-      q_fast: '🔥 Lekker snel!', q_again: '🔄 Nog een potje?', q_gg: '🤝 Goed gespeeld!'
+      q_fast: '🔥 Lekker snel!', q_again: '🔄 Nog een potje?', q_gg: '🤝 Goed gespeeld!',
+      seo_h: 'Hoe het Gratis 1v1 CBR Theorie Duel Werkt',
+      seo_p1: 'ExamTheorie 1v1 Theorie Duel is een gratis live multiplayer quiz voor het Nederlandse CBR auto theorie-examen (Rijbewijs B) in 7 talen. Speel tegen online leerlingen, nodig een vriend uit via een WhatsApp-link of oefen direct tegen onze AI-rivaal.',
+      seo_p2: 'Elk duel gebruikt een aparte CBR RVV 1990 vragenbank van 321 vragen (139 verkeersregels & veiligheid + 182 officiële Nederlandse verkeersborden) — volledig gescheiden van onze 50 volledige proefexamens. Beide spelers zien dezelfde vragen in hun eigen taal.'
     },
     ar: {
       pill: '⚔️ تحدي مباشر 1 ضد 1 · اربح مضاعفة باقتك 2X',
@@ -182,7 +191,10 @@
       chat_mute: '🔕 لا أريد استقبال الرسائل', chat_unmute: '🔔 تفعيل الدردشة',
       chat_muted_note: 'تم إيقاف استقبال الرسائل لهذه المباراة.',
       q_gl: '👋 بالتوفيق!', q_nice: '👏 أحسنت!', q_hard: '😅 سؤال صعب!',
-      q_fast: '🔥 سريع جداً!', q_again: '🔄 جولة أخرى؟', q_gg: '🤝 مباراة رائعة!'
+      q_fast: '🔥 سريع جداً!', q_again: '🔄 جولة أخرى؟', q_gg: '🤝 مباراة رائعة!',
+      seo_h: 'كيف يعمل تحدي التيوري الهولندي المجاني 1 ضد 1؟',
+      seo_p1: 'تحدي التيوري 1 ضد 1 من ExamTheorie هو لعبة تنافسية مجانية ومباشرة لاختبار نظرية القيادة الهولندية (CBR الفئة B) بـ 7 لغات. نافس لاعبين متصلين الآن، أو ادعُ صديقاً عبر رابط واتساب خاص، أو تدرّب فوراً ضد المنافس الذكي.',
+      seo_p2: 'يعتمد كل تحدٍّ على بنك خاص يضم 321 سؤالاً وفق نظام RVV 1990 (139 سؤالاً في قواعد المرور والسلامة + 182 سؤالاً في إشارات المرور الهولندية الرسمية) — منفصل تماماً عن الـ 50 امتحاناً تجريبياً. يرى كل لاعب نفس الأسئلة بلغته الخاصة.'
     },
     ru: {
       pill: '⚔️ LIVE 1v1 · ВЫИГРАЙ 2X ПАКЕТ',
@@ -225,7 +237,10 @@
       chat_mute: '🔕 Не получать сообщения', chat_unmute: '🔔 Включить чат',
       chat_muted_note: 'Вы отключили сообщения в этом матче.',
       q_gl: '👋 Удачи!', q_nice: '👏 Отлично!', q_hard: '😅 Сложный вопрос!',
-      q_fast: '🔥 Очень быстро!', q_again: '🔄 Ещё партию?', q_gg: '🤝 Хорошая игра!'
+      q_fast: '🔥 Очень быстро!', q_again: '🔄 Ещё партию?', q_gg: '🤝 Хорошая игра!',
+      seo_h: 'Как работает бесплатная 1v1 дуэль по теории CBR',
+      seo_p1: 'ExamTheorie 1v1 Дуэль — это бесплатная онлайн-викторина по теории ПДД Нидерландов (CBR категории B) на 7 языках. Соревнуйтесь с игроками онлайн, приглашайте друзей по ссылке в WhatsApp или тренируйтесь сразу против ИИ-соперника.',
+      seo_p2: 'В каждой дуэли используются 321 вопрос из отдельного банка CBR RVV 1990 (139 вопросов по правилам и безопасности + 182 вопроса по официальным дорожным знакам Нидерландов) — полностью отдельно от 50 полных экзаменов. Оба игрока видят вопросы на своём языке.'
     },
     fa: {
       pill: '⚔️ دوئل زنده ۱ به ۱ · برنده شو، پکیجت ۲ برابر شود',
@@ -268,7 +283,10 @@
       chat_mute: '🔕 پیام نمی‌خواهم', chat_unmute: '🔔 فعال‌سازی گفتگو',
       chat_muted_note: 'دریافت پیام برای این بازی خاموش است.',
       q_gl: '👋 موفق باشی!', q_nice: '👏 آفرین!', q_hard: '😅 سوال سختی بود!',
-      q_fast: '🔥 خیلی سریعی!', q_again: '🔄 یک دست دیگه؟', q_gg: '🤝 بازی خوبی بود!'
+      q_fast: '🔥 خیلی سریعی!', q_again: '🔄 یک دست دیگه؟', q_gg: '🤝 بازی خوبی بود!',
+      seo_h: 'دوئل رایگان ۱ به ۱ تئوری CBR چگونه کار می‌کند؟',
+      seo_p1: 'دوئل ۱ به ۱ ExamTheorie یک بازی آنلاین و رایگان برای تمرین تئوری رانندگی هلند (CBR گواهینامه B) به ۷ زبان است. با کاربران آنلاین رقابت کنید، دوستتان را با لینک واتساپ دعوت کنید یا بلافاصله با رقیب هوشمند تمرین کنید.',
+      seo_p2: 'هر دوئل از بانک اختصاصی ۳۲۱ سوالی CBR RVV 1990 (۱۳۹ سوال قوانین راهنمایی و ایمنی + ۱۸۲ سوال تابلوهای رسمی هلند) استفاده می‌کند که کاملاً جدا از ۵۰ آزمون اصلی است. هر دو بازیکن همان سوالات را به زبان خودشان می‌بینند.'
     },
     es: {
       pill: '⚔️ DUELO 1v1 EN VIVO · GANA 2X DURACIÓN',
@@ -311,7 +329,10 @@
       chat_mute: '🔕 No recibir mensajes', chat_unmute: '🔔 Activar chat',
       chat_muted_note: 'Has silenciado los mensajes en esta partida.',
       q_gl: '👋 ¡Buena suerte!', q_nice: '👏 ¡Bien hecho!', q_hard: '😅 ¡Pregunta difícil!',
-      q_fast: '🔥 ¡Qué rápido!', q_again: '🔄 ¿Revancha?', q_gg: '🤝 ¡Buena partida!'
+      q_fast: '🔥 ¡Qué rápido!', q_again: '🔄 ¿Revancha?', q_gg: '🤝 ¡Buena partida!',
+      seo_h: 'Cómo Funciona el Duelo Teórico CBR 1v1 Gratis',
+      seo_p1: 'El Duelo Teórico 1v1 de ExamTheorie es un juego multijugador gratuito en tiempo real para el examen teórico de conducir de Países Bajos (CBR B) en 7 idiomas. Compite contra alumnos en línea, invita a un amigo por WhatsApp o practica al instante contra nuestra IA.',
+      seo_p2: 'Cada duelo utiliza un banco dedicado de 321 preguntas CBR RVV 1990 (139 de normas y seguridad vial + 182 de señales oficiales neerlandesas), totalmente independiente de los 50 exámenes completos. Ambos jugadores ven las mismas preguntas en su propio idioma.'
     }
   };
 
