@@ -48,7 +48,10 @@
       accept: 'Accept ⚔️', decline: 'Decline',
       waiting_acc_t: 'Challenge Sent!', waiting_acc_d: 'Waiting for {name} to accept...',
       declined: 'Challenge was declined.', opp_left: 'Opponent left the match.',
-      ai_name: 'CBR AI Coach', you: 'You'
+      ai_name: 'CBR AI Coach', you: 'You',
+      chat_title: '💬 Live Chat', chat_ph: 'Write a message...', chat_send: 'Send',
+      chat_mute: '🔕 Mute chat', chat_unmute: '🔔 Enable chat',
+      chat_muted_note: 'You muted messages for this match.'
     },
     tr: {
       pill: '⚔️ CANLI 1v1 · KAZAN, PAKETİNİ x2 YAP',
@@ -86,7 +89,10 @@
       accept: 'Kabul Et ⚔️', decline: 'Reddet',
       waiting_acc_t: 'Davet Gönderildi!', waiting_acc_d: '{name} kabul etmesi bekleniyor...',
       declined: 'Davet reddedildi.', opp_left: 'Rakip maçtan ayrıldı.',
-      ai_name: 'CBR Akıllı Rakip', you: 'Sen'
+      ai_name: 'CBR Akıllı Rakip', you: 'Sen',
+      chat_title: '💬 Canlı Sohbet', chat_ph: 'Mesaj yaz...', chat_send: 'Gönder',
+      chat_mute: '🔕 Mesaj almak istemiyorum', chat_unmute: '🔔 Mesajları aç',
+      chat_muted_note: 'Bu maçta mesaj almayı kapattın.'
     },
     nl: {
       pill: '⚔️ LIVE 1v1 · WIN 2X PAKKETDUUR',
@@ -124,7 +130,10 @@
       accept: 'Accepteren ⚔️', decline: 'Weigeren',
       waiting_acc_t: 'Uitdaging Verstuurd!', waiting_acc_d: 'Wachten op {name}...',
       declined: 'Uitdaging geweigerd.', opp_left: 'Tegenstander heeft de match verlaten.',
-      ai_name: 'CBR AI Coach', you: 'Jij'
+      ai_name: 'CBR AI Coach', you: 'Jij',
+      chat_title: '💬 Live Chat', chat_ph: 'Typ een bericht...', chat_send: 'Stuur',
+      chat_mute: '🔕 Geen berichten ontvangen', chat_unmute: '🔔 Chat aanzetten',
+      chat_muted_note: 'Je hebt berichten voor deze match uitgezet.'
     },
     ar: {
       pill: '⚔️ تحدي مباشر 1 ضد 1 · اربح مضاعفة باقتك 2X',
@@ -162,7 +171,10 @@
       accept: 'قبول ⚔️', decline: 'رفض',
       waiting_acc_t: 'تم إرسال الدعوة!', waiting_acc_d: 'بانتظار قبول {name}...',
       declined: 'تم رفض الدعوة.', opp_left: 'غادر المنافس المباراة.',
-      ai_name: 'منافس CBR الذكي', you: 'أنت'
+      ai_name: 'منافس CBR الذكي', you: 'أنت',
+      chat_title: '💬 الدردشة المباشرة', chat_ph: 'اكتب رسالة...', chat_send: 'إرسال',
+      chat_mute: '🔕 لا أريد استقبال الرسائل', chat_unmute: '🔔 تفعيل الدردشة',
+      chat_muted_note: 'تم إيقاف استقبال الرسائل لهذه المباراة.'
     },
     ru: {
       pill: '⚔️ LIVE 1v1 · ВЫИГРАЙ 2X ПАКЕТ',
@@ -200,7 +212,10 @@
       accept: 'Принять ⚔️', decline: 'Отклонить',
       waiting_acc_t: 'Вызов отправлен!', waiting_acc_d: 'Ждём ответа от {name}...',
       declined: 'Вызов отклонён.', opp_left: 'Соперник покинул матч.',
-      ai_name: 'ИИ-тренер CBR', you: 'Вы'
+      ai_name: 'ИИ-тренер CBR', you: 'Вы',
+      chat_title: '💬 Чат матча', chat_ph: 'Напишите сообщение...', chat_send: 'Отправить',
+      chat_mute: '🔕 Не получать сообщения', chat_unmute: '🔔 Включить чат',
+      chat_muted_note: 'Вы отключили сообщения в этом матче.'
     },
     fa: {
       pill: '⚔️ دوئل زنده ۱ به ۱ · برنده شو، پکیجت ۲ برابر شود',
@@ -238,7 +253,10 @@
       accept: 'قبول ⚔️', decline: 'رد',
       waiting_acc_t: 'دعوت ارسال شد!', waiting_acc_d: 'منتظر تایید {name}...',
       declined: 'دعوت رد شد.', opp_left: 'حریف بازی را ترک کرد.',
-      ai_name: 'رقیب هوشمند CBR', you: 'تو'
+      ai_name: 'رقیب هوشمند CBR', you: 'تو',
+      chat_title: '💬 گفتگوی زنده', chat_ph: 'پیام بنویس...', chat_send: 'ارسال',
+      chat_mute: '🔕 پیام نمی‌خواهم', chat_unmute: '🔔 فعال‌سازی گفتگو',
+      chat_muted_note: 'دریافت پیام برای این بازی خاموش است.'
     },
     es: {
       pill: '⚔️ DUELO 1v1 EN VIVO · GANA 2X DURACIÓN',
@@ -276,7 +294,10 @@
       accept: 'Aceptar ⚔️', decline: 'Rechazar',
       waiting_acc_t: '¡Desafío Enviado!', waiting_acc_d: 'Esperando a {name}...',
       declined: 'Desafío rechazado.', opp_left: 'El rival abandonó la partida.',
-      ai_name: 'IA Entrenador CBR', you: 'Tú'
+      ai_name: 'IA Entrenador CBR', you: 'Tú',
+      chat_title: '💬 Chat en vivo', chat_ph: 'Escribe un mensaje...', chat_send: 'Enviar',
+      chat_mute: '🔕 No recibir mensajes', chat_unmute: '🔔 Activar chat',
+      chat_muted_note: 'Has silenciado los mensajes en esta partida.'
     }
   };
 
@@ -294,6 +315,8 @@
   // Active Match State
   let match = null;
   let ansTimer = null;
+  let helloInterval = null;
+  let chatMuted = false;
 
   function detectLang() {
     const p = new URLSearchParams(location.search).get('lang');
@@ -434,10 +457,12 @@
 
     lobbyCh.on('broadcast', { event: 'challenge_reply' }, ({ payload }) => {
       if (!payload || payload.to !== user.id) return;
+      if (match) return;
       if (payload.accepted) {
+        if (quickTimer) { clearTimeout(quickTimer); quickTimer = null; }
         hideRoomModal();
         joinPvpRoom(payload.roomCode, true, payload.from, payload.fromName);
-      } else {
+      } else if (!quickTimer) {
         showRoomModal(t('declined'), '', [{ label: 'OK', cls: 'btn-ghost', fn: hideRoomModal }]);
       }
     });
@@ -558,18 +583,26 @@
       return;
     }
 
-    // 2. If any real player is online & available (in /duel/ or on homepage), invite them automatically!
+    // 2. If any real players are online & available (in /duel/ or on homepage), invite ALL available players so the first to accept joins immediately!
     if (onlineOthers.length > 0 && lobbyCh) {
-      const target = onlineOthers[Math.floor(Math.random() * onlineOthers.length)];
       const code = makeRoomCode();
-      lobbyCh.send({
-        type: 'broadcast',
-        event: 'challenge',
-        payload: { to: target.id, from: user.id, fromName: myName, roomCode: code }
-      });
+      const names = onlineOthers.map(o => o.name).slice(0, 3).join(', ');
+      const sendAllInvites = () => {
+        onlineOthers.forEach(target => {
+          lobbyCh.send({
+            type: 'broadcast',
+            event: 'challenge',
+            payload: { to: target.id, from: user.id, fromName: myName, roomCode: code }
+          });
+        });
+      };
+      sendAllInvites();
+      // Retry once after 900ms in case a peer just finished subscribing
+      setTimeout(() => { if (quickTimer && !match) sendAllInvites(); }, 900);
+
       showRoomModal(
         t('waiting_acc_t'),
-        t('waiting_acc_d', { name: target.name }),
+        t('waiting_acc_d', { name: names }),
         [
           { label: t('start_ai_now'), cls: 'btn-primary', fn: () => { cancelQuickMatch(); startBotMatch(); } },
           { label: t('cancel'), cls: 'btn-ghost', fn: cancelQuickMatch }
@@ -669,13 +702,20 @@
 
     roomCh.on('broadcast', { event: 'hello' }, ({ payload }) => {
       if (!payload || payload.uid === user.id) return;
+      if (helloInterval) { clearInterval(helloInterval); helloInterval = null; }
       roomCh.send({ type: 'broadcast', event: 'hello_ack', payload: { uid: user.id, name: myName } });
       begin(payload.uid, payload.name);
     });
 
     roomCh.on('broadcast', { event: 'hello_ack' }, ({ payload }) => {
       if (!payload || payload.uid === user.id) return;
+      if (helloInterval) { clearInterval(helloInterval); helloInterval = null; }
       begin(payload.uid, payload.name);
+    });
+
+    roomCh.on('broadcast', { event: 'chat' }, ({ payload }) => {
+      if (!match || !payload || payload.senderId === user.id || chatMuted) return;
+      appendChatMsg(payload.senderName || match.oppName, payload.text, false);
     });
 
     roomCh.on('broadcast', { event: 'question' }, ({ payload }) => {
@@ -696,15 +736,25 @@
 
     roomCh.subscribe((status) => {
       if (status === 'SUBSCRIBED') {
-        roomCh.send({ type: 'broadcast', event: 'hello', payload: { uid: user.id, name: myName } });
+        const pingHello = () => {
+          if (roomCh) roomCh.send({ type: 'broadcast', event: 'hello', payload: { uid: user.id, name: myName } });
+        };
+        pingHello();
+        let tries = 0;
+        helloInterval = setInterval(() => {
+          tries++;
+          if (started || tries > 10) { clearInterval(helloInterval); helloInterval = null; return; }
+          pingHello();
+        }, 1200);
         if (!waitingForFriend && oppId) {
-          setTimeout(() => begin(oppId, oppName), 600);
+          setTimeout(() => begin(oppId, oppName), 900);
         }
       }
     });
   }
 
   function leaveRoomChannel() {
+    if (helloInterval) { clearInterval(helloInterval); helloInterval = null; }
     if (roomCh) {
       try { sb.removeChannel(roomCh); } catch (_) {}
       roomCh = null;
@@ -741,8 +791,65 @@
     };
     document.getElementById('sbMyName').textContent = myName || t('you');
     document.getElementById('sbOppName').textContent = match.oppName;
+    setupChatPanel(match.mode === 'pvp');
     showView('viewArena');
     renderTurn();
+  }
+
+  // ─── LIVE PVP CHAT ───
+  function setupChatPanel(enabled) {
+    const box = document.getElementById('chatBox');
+    const msgs = document.getElementById('chatMsgs');
+    if (!box || !msgs) return;
+    msgs.innerHTML = '';
+    chatMuted = false;
+    if (!enabled) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    syncChatUI();
+  }
+
+  function syncChatUI() {
+    document.getElementById('chatTitle').textContent = t('chat_title');
+    document.getElementById('chatInput').placeholder = t('chat_ph');
+    document.getElementById('chatSendBtn').textContent = t('chat_send');
+    const muteBtn = document.getElementById('btnChatMute');
+    muteBtn.textContent = chatMuted ? t('chat_unmute') : t('chat_mute');
+    muteBtn.classList.toggle('muted', chatMuted);
+    document.getElementById('chatBody').classList.toggle('hidden', chatMuted);
+    const note = document.getElementById('chatMutedNote');
+    note.textContent = t('chat_muted_note');
+    note.classList.toggle('hidden', !chatMuted);
+  }
+
+  function appendChatMsg(who, text, isMe) {
+    const msgs = document.getElementById('chatMsgs');
+    if (!msgs) return;
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + (isMe ? 'me' : 'opp');
+    const w = document.createElement('span');
+    w.className = 'cm-who';
+    w.textContent = who;
+    const b = document.createElement('span');
+    b.textContent = text;
+    div.appendChild(w);
+    div.appendChild(b);
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function sendChatMessage(rawText) {
+    if (!match || match.mode !== 'pvp' || !roomCh || chatMuted) return;
+    const text = String(rawText || '').trim().slice(0, 200);
+    if (!text) return;
+    appendChatMsg(myName || t('you'), text, true);
+    roomCh.send({
+      type: 'broadcast',
+      event: 'chat',
+      payload: { senderId: user.id, senderName: myName || t('you'), text }
+    });
   }
 
   function isMyTurnToSend() {
@@ -1109,6 +1216,16 @@
   document.getElementById('btnSendQ').onclick = handleSendQuestion;
   document.getElementById('btnLeaveMatch').onclick = exitMatch;
   document.getElementById('btnPlayAgain').onclick = () => showView('viewLobby');
+  document.getElementById('btnChatMute').onclick = () => { chatMuted = !chatMuted; syncChatUI(); };
+  document.getElementById('chatForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('chatInput');
+    sendChatMessage(inp.value);
+    inp.value = '';
+  });
+  document.querySelectorAll('#chatQuick .chat-qbtn').forEach(btn => {
+    btn.addEventListener('click', () => sendChatMessage(btn.getAttribute('data-q')));
+  });
 
   applyLang();
   showView('viewAuth');
