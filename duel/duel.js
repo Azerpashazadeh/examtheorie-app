@@ -1027,14 +1027,17 @@
     chip.classList.remove('hidden');
 
     // Auto-join private room if ?room=CODE is in URL
-    const roomParam = new URLSearchParams(location.search).get('room');
+    const sp = new URLSearchParams(location.search);
+    const roomParam = sp.get('room');
     if (roomParam && /^[A-Z0-9]{4,12}$/i.test(roomParam.trim())) {
       const cleanCode = roomParam.trim().toUpperCase();
-      history.replaceState(null, '', '/duel/');
+      const oppIdParam = sp.get('oppId') || null;
+      const oppNameParam = sp.get('oppName') || 'Friend';
+      history.replaceState(null, '', '/duel/?lang=' + lang);
       showView('viewLobby');
       refreshRewards();
       try { connectLobby(); } catch (_) {}
-      joinPvpRoom(cleanCode, false, null, 'Friend', false);
+      joinPvpRoom(cleanCode, false, oppIdParam, oppNameParam, false);
       return;
     }
 

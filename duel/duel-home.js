@@ -1,7 +1,10 @@
 /*!
  * ExamTheorie Homepage Duel Integration (duel-home.js)
- * Places an impossible-to-miss Hero Duel promo card (with rules + 2X reward info + visual banner),
- * glowing top/mobile nav pill, and active 2X reward banner inside #pricing-ol across all 7 languages.
+ * 1. Places an impossible-to-miss Hero Duel promo card (with rules + 2X reward info + visual banner)
+ * 2. Instant language sync on mobile & desktop (MutationObserver + .lang-opt click)
+ * 3. Site-wide Realtime Presence on `duel:lobby` so logged-in users anywhere on the homepage
+ *    appear online in /duel/ and receive instant live duel challenge popups!
+ * 4. Active 2X reward banner inside #pricing-ol across all 7 languages.
  */
 (function () {
   'use strict';
@@ -17,7 +20,11 @@
         '2 reward chances per account: 1x vs. a live player + 1x vs. our AI Rival!'
       ],
       cta: '⚔️ Play Free & Win 2X Now →',
-      x2: '🏆 Your Duel 2X Reward is ACTIVE! Any Daily (1–10d), 14-Day or 30-Day package you buy now will automatically get 2X duration (e.g. 3→6, 14→28, 30→60 days)!'
+      x2: '🏆 Your Duel 2X Reward is ACTIVE! Any Daily (1–10d), 14-Day or 30-Day package you buy now will automatically get 2X duration (e.g. 3→6, 14→28, 30→60 days)!',
+      inc_t: '⚔️ Incoming 1v1 Duel Challenge!',
+      inc_d: '{name} challenges you to a live Theory Duel (win 2X package duration)!',
+      accept: 'Accept ⚔️',
+      decline: 'Decline'
     },
     tr: {
       nav: '⚔️ Canlı Düello · x2',
@@ -29,7 +36,11 @@
         'Her hesapta 2 ödül hakkı: 1 kez canlı oyuncuya karşı + 1 kez Akıllı Rakibe (Bot) karşı!'
       ],
       cta: '⚔️ Hemen Oyna ve x2 Kazan →',
-      x2: '🏆 Düello x2 Ödülün AKTİF! Şimdi alacağın Günlük (1–10 gün), 14 Günlük veya 30 Günlük paketin süresi otomatik 2 katına çıkar (ör. 3→6, 14→28, 30→60 gün)!'
+      x2: '🏆 Düello x2 Ödülün AKTİF! Şimdi alacağın Günlük (1–10 gün), 14 Günlük veya 30 Günlük paketin süresi otomatik 2 katına çıkar (ör. 3→6, 14→28, 30→60 gün)!',
+      inc_t: '⚔️ Canlı Düello Daveti Geldi!',
+      inc_d: '{name} seni 1v1 Teori Düellosuna davet ediyor (kazanırsan x2 paket süresi)!',
+      accept: 'Kabul Et ⚔️',
+      decline: 'Reddet'
     },
     nl: {
       nav: '⚔️ 1v1 Duel · 2X',
@@ -41,7 +52,11 @@
         '2 beloningskansen per account: 1x tegen een live speler + 1x tegen onze AI-Rivaal!'
       ],
       cta: '⚔️ Speel Gratis & Win 2X →',
-      x2: '🏆 Je Duel 2X Beloning is ACTIEF! Elk Dagpakket (1–10d), 14-Daags of 30-Daags pakket krijgt automatisch 2X duur (bijv. 3→6, 14→28, 30→60 dagen)!'
+      x2: '🏆 Je Duel 2X Beloning is ACTIEF! Elk Dagpakket (1–10d), 14-Daags of 30-Daags pakket krijgt automatisch 2X duur (bijv. 3→6, 14→28, 30→60 dagen)!',
+      inc_t: '⚔️ Live Duel-uitdaging!',
+      inc_d: '{name} daagt je uit voor een 1v1 Theorie Duel (win 2X pakketduur)!',
+      accept: 'Accepteren ⚔️',
+      decline: 'Weigeren'
     },
     ar: {
       nav: '⚔️ تحدي 1 ضد 1 · 2X',
@@ -53,7 +68,11 @@
         'فرصتان للفوز لكل حساب: مرة ضد لاعب حقيقي + مرة ضد المنافس الذكي!'
       ],
       cta: '⚔️ العب مجاناً واربح 2X ←',
-      x2: '🏆 مكافأة التحدي 2X نشطة الآن! أي باقة يومية (1–10 أيام) أو 14 يوماً أو 30 يوماً تشتريها الآن ستتضاعف مدتها تلقائياً (مثلاً 3←6، 14←28، 30←60 يوماً)!'
+      x2: '🏆 مكافأة التحدي 2X نشطة الآن! أي باقة يومية (1–10 أيام) أو 14 يوماً أو 30 يوماً تشتريها الآن ستتضاعف مدتها تلقائياً (مثلاً 3←6، 14←28، 30←60 يوماً)!',
+      inc_t: '⚔️ دعوة لتحدي مباشر 1 ضد 1!',
+      inc_d: '{name} يتحداك الآن في مباراة تيوري (اربح مضاعفة الباقة 2X)!',
+      accept: 'قبول ⚔️',
+      decline: 'رفض'
     },
     ru: {
       nav: '⚔️ Дуэль 1v1 · 2X',
@@ -65,7 +84,11 @@
         '2 шанса на аккаунт: 1x против живого игрока + 1x против ИИ-соперника!'
       ],
       cta: '⚔️ Играть и Выиграть 2X →',
-      x2: '🏆 Ваша награда Дуэли 2X АКТИВНА! Любой пакет на 1–10, 14 или 30 дней автоматически получит 2X срок (напр. 3→6, 14→28, 30→60 дней)!'
+      x2: '🏆 Ваша награда Дуэли 2X АКТИВНА! Любой пакет на 1–10, 14 или 30 дней автоматически получит 2X срок (напр. 3→6, 14→28, 30→60 дней)!',
+      inc_t: '⚔️ Вызов на Дуэль 1v1!',
+      inc_d: '{name} вызывает вас на дуэль по теории (приз: 2X срок пакета)!',
+      accept: 'Принять ⚔️',
+      decline: 'Отклонить'
     },
     fa: {
       nav: '⚔️ دوئل ۱ به ۱ · 2X',
@@ -77,7 +100,11 @@
         '۲ فرصت جایزه برای هر حساب: ۱ بار مقابل بازیکن واقعی + ۱ بار مقابل رقیب هوشمند!'
       ],
       cta: '⚔️ رایگان بازی کن و 2X ببر ←',
-      x2: '🏆 جایزه 2X دوئل شما فعال است! هر پکیج روزانه (۱–۱۰ روز)، ۱۴ روزه یا ۳۰ روزه که الان بخرید خودکار ۲ برابر می‌شود (مثلاً ۳←۶، ۱۴←۲۸، ۳۰←۶۰ روز)!'
+      x2: '🏆 جایزه 2X دوئل شما فعال است! هر پکیج روزانه (۱–۱۰ روز)، ۱۴ روزه یا ۳۰ روزه که الان بخرید خودکار ۲ برابر می‌شود (مثلاً ۳←۶، ۱۴←۲۸، ۳۰←۶۰ روز)!',
+      inc_t: '⚔️ دعوت به دوئل زنده ۱ به ۱!',
+      inc_d: '{name} تو را به دوئل تئوری دعوت کرد (جایزه ۲ برابر مدت پکیج)!',
+      accept: 'قبول ⚔️',
+      decline: 'رد'
     },
     es: {
       nav: '⚔️ Duelo 1v1 · 2X',
@@ -89,15 +116,27 @@
         '2 oportunidades por cuenta: ¡1x contra jugador real + 1x contra nuestra IA!'
       ],
       cta: '⚔️ Jugar Gratis y Ganar 2X →',
-      x2: '🏆 ¡Tu premio Duelo 2X está ACTIVO! Cualquier paquete Diario (1–10d), de 14 o 30 días obtendrá automáticamente 2X duración (ej. 3→6, 14→28, 30→60 días)!'
+      x2: '🏆 ¡Tu premio Duelo 2X está ACTIVO! Cualquier paquete Diario (1–10d), de 14 o 30 días obtendrá automáticamente 2X duración (ej. 3→6, 14→28, 30→60 días)!',
+      inc_t: '⚔️ ¡Desafío de Duelo 1v1!',
+      inc_d: '¡{name} te desafía a un Duelo en vivo (gana 2X duración)!',
+      accept: 'Aceptar ⚔️',
+      decline: 'Rechazar'
     }
   };
 
+  let homeLobbyCh = null;
+  let homeUser = null;
+  let lastLangRendered = null;
+
   function getLang() {
     try {
+      const bLang = (document.body?.getAttribute('data-lang') || '').slice(0, 2).toLowerCase();
+      if (COPY[bLang]) return bLang;
+      const hLang = (document.documentElement?.lang || '').slice(0, 2).toLowerCase();
+      if (COPY[hLang]) return hLang;
       if (typeof window.currentLang === 'string' && COPY[window.currentLang]) return window.currentLang;
-      const dl = (document.body?.getAttribute('data-lang') || document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-      if (COPY[dl]) return dl;
+      const saved = (localStorage.getItem('et_lang') || '').slice(0, 2).toLowerCase();
+      if (COPY[saved]) return saved;
     } catch (_) {}
     return 'en';
   }
@@ -111,6 +150,7 @@
       'background:linear-gradient(135deg,#ffffff 0%,#eff6ff 52%,#fff7ed 100%);' +
       'border:2px solid #ff6b00;box-shadow:0 18px 46px rgba(255,107,0,0.16),0 8px 24px rgba(0,97,255,0.08);' +
       'display:grid;grid-template-columns:1.2fr 0.85fr;gap:22px;align-items:center;text-align:start;color:#0f172a;}' +
+      '.et-duel-hero-box[dir="rtl"]{direction:rtl;text-align:right;}' +
       '.et-duel-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:900;' +
       'color:#ffffff;background:linear-gradient(135deg,#ff6b00,#f59e0b);letter-spacing:0.3px;margin-bottom:10px;}' +
       '.et-duel-hero-box h2{margin:0 0 10px;font-family:"Outfit","Noto Sans Arabic",sans-serif;font-size:clamp(20px,2.3vw,26px);font-weight:900;line-height:1.25;color:#0f172a;}' +
@@ -126,14 +166,27 @@
       '.et-duel-x2-banner{display:none;margin:0 auto 14px;max-width:760px;padding:13px 18px;border-radius:14px;' +
       'background:linear-gradient(135deg,#fffbeb,#fff7ed);border:2px solid #f59e0b;color:#9a3412;' +
       'font-size:13.5px;font-weight:800;text-align:center;line-height:1.45;box-shadow:0 8px 20px rgba(245,158,11,0.2);}' +
+      '.et-duel-invite-toast{position:fixed;right:18px;bottom:18px;z-index:2147483050;max-width:370px;width:calc(100vw - 32px);' +
+      'background:#ffffff;border:2px solid #ff6b00;border-radius:20px;padding:18px;box-shadow:0 20px 55px rgba(15,23,42,0.28);' +
+      'color:#0f172a;font-family:"Poppins","Noto Sans Arabic",system-ui,sans-serif;animation:etPopIn .25s ease;}' +
+      '.et-duel-invite-toast[dir="rtl"]{right:auto;left:18px;direction:rtl;text-align:right;}' +
+      '.et-duel-invite-toast h4{margin:0 0 6px;font-size:16px;font-weight:900;color:#0f172a;}' +
+      '.et-duel-invite-toast p{margin:0 0 14px;font-size:13.5px;color:#475569;line-height:1.45;}' +
+      '.et-duel-invite-btns{display:flex;gap:8px;}' +
+      '.et-duel-invite-btns button{flex:1;padding:10px 14px;border-radius:12px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;}' +
+      '.et-duel-inv-acc{border:0;background:linear-gradient(135deg,#ff6b00,#ff8800);color:#fff;}' +
+      '.et-duel-inv-dec{border:1px solid #cbd5e1;background:#f8fafc;color:#475569;}' +
+      '@keyframes etPopIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}' +
       '@media(max-width:860px){.et-duel-hero-box{grid-template-columns:1fr;padding:18px 16px;gap:16px;margin:18px 12px 10px;}.et-duel-cta{width:100%;}}';
     document.head.appendChild(st);
   }
 
-  function renderUI() {
-    const l = getLang();
+  function renderUI(forceLang) {
+    const l = (forceLang && COPY[forceLang]) ? forceLang : getLang();
     const c = COPY[l] || COPY.en;
+    const isRtl = (l === 'ar' || l === 'fa');
     const duelUrl = '/duel/?lang=' + l;
+    lastLangRendered = l;
 
     // 1. Glowing Desktop Nav Pill
     const navLinks = document.querySelector('.nav-links');
@@ -166,7 +219,7 @@
       mobBtn.textContent = c.nav;
     }
 
-    // 3. Impossible-to-miss Hero Duel Card (placed right below hero-inner, BEFORE .et-stage-grid!)
+    // 3. Impossible-to-miss Hero Duel Card
     const heroSec = document.getElementById('hero-sec');
     const stageGrid = heroSec ? heroSec.querySelector('.et-stage-grid') : null;
     if (heroSec) {
@@ -181,6 +234,7 @@
         if (stageGrid) heroSec.insertBefore(card, stageGrid);
         else heroSec.appendChild(card);
       }
+      card.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
       card.querySelector('.et-duel-tag').textContent = c.tag;
       card.querySelector('h2').textContent = c.title;
       const ul = card.querySelector('.et-duel-rules');
@@ -206,46 +260,176 @@
     }
     const x2El = document.getElementById('pricingDuelX2Banner');
     if (x2El) x2El.textContent = c.x2;
+
+    // Update presence lang if connected
+    if (homeLobbyCh && homeUser) {
+      const meta = homeUser.user_metadata || {};
+      const nm = String(meta.full_name || meta.name || (homeUser.email ? homeUser.email.split('@')[0] : 'Player')).trim().slice(0, 22);
+      homeLobbyCh.track({ name: nm, lang: l, inMatch: false, searching: false }).catch(() => {});
+    }
   }
 
-  async function syncDuelX2Banner() {
+  function showHomeChallengeToast(payload) {
+    const existing = document.getElementById('etDuelInviteToast');
+    if (existing) existing.remove();
+    const l = getLang();
+    const c = COPY[l] || COPY.en;
+    const isRtl = (l === 'ar' || l === 'fa');
+
+    const toast = document.createElement('div');
+    toast.id = 'etDuelInviteToast';
+    toast.className = 'et-duel-invite-toast';
+    if (isRtl) toast.setAttribute('dir', 'rtl');
+
+    const h4 = document.createElement('h4');
+    h4.textContent = c.inc_t;
+    const p = document.createElement('p');
+    p.textContent = c.inc_d.replace('{name}', payload.fromName || 'Player');
+
+    const btns = document.createElement('div');
+    btns.className = 'et-duel-invite-btns';
+
+    const acc = document.createElement('button');
+    acc.type = 'button';
+    acc.className = 'et-duel-inv-acc';
+    acc.textContent = c.accept;
+    acc.onclick = async () => {
+      try {
+        const meta = (homeUser && homeUser.user_metadata) || {};
+        const nm = String(meta.full_name || meta.name || (homeUser && homeUser.email ? homeUser.email.split('@')[0] : 'Player')).trim().slice(0, 22);
+        if (homeLobbyCh) {
+          await homeLobbyCh.send({
+            type: 'broadcast',
+            event: 'challenge_reply',
+            payload: { to: payload.from, from: homeUser.id, fromName: nm, roomCode: payload.roomCode, accepted: true }
+          });
+        }
+      } catch (_) {}
+      toast.remove();
+      const q = new URLSearchParams({
+        lang: l,
+        room: payload.roomCode,
+        oppId: payload.from || '',
+        oppName: payload.fromName || 'Opponent'
+      });
+      window.location.href = '/duel/?' + q.toString();
+    };
+
+    const dec = document.createElement('button');
+    dec.type = 'button';
+    dec.className = 'et-duel-inv-dec';
+    dec.textContent = c.decline;
+    dec.onclick = () => {
+      try {
+        if (homeLobbyCh && homeUser) {
+          homeLobbyCh.send({
+            type: 'broadcast',
+            event: 'challenge_reply',
+            payload: { to: payload.from, from: homeUser.id, fromName: '', roomCode: payload.roomCode, accepted: false }
+          });
+        }
+      } catch (_) {}
+      toast.remove();
+    };
+
+    btns.appendChild(acc);
+    btns.appendChild(dec);
+    toast.appendChild(h4);
+    toast.appendChild(p);
+    toast.appendChild(btns);
+    document.body.appendChild(toast);
+
+    setTimeout(() => { if (toast.parentNode) toast.remove(); }, 28000);
+  }
+
+  function connectHomePresence(sbClient, user) {
+    if (!sbClient || !user) return;
+    if (homeLobbyCh && homeUser && homeUser.id === user.id) return;
+    if (homeLobbyCh) {
+      try { sbClient.removeChannel(homeLobbyCh); } catch (_) {}
+      homeLobbyCh = null;
+    }
+    homeUser = user;
+    const meta = user.user_metadata || {};
+    const nm = String(meta.full_name || meta.name || (user.email ? user.email.split('@')[0] : 'Player')).trim().slice(0, 22);
+
+    homeLobbyCh = sbClient.channel('duel:lobby', { config: { presence: { key: user.id } } });
+    homeLobbyCh.on('broadcast', { event: 'challenge' }, ({ payload }) => {
+      if (!payload || payload.to !== user.id) return;
+      showHomeChallengeToast(payload);
+    });
+    homeLobbyCh.subscribe(async (status) => {
+      if (status === 'SUBSCRIBED') {
+        await homeLobbyCh.track({ name: nm, lang: getLang(), inMatch: false, searching: false }).catch(() => {});
+      }
+    });
+  }
+
+  async function syncSessionAndRewards() {
     const x2El = document.getElementById('pricingDuelX2Banner');
-    if (!x2El) return;
     try {
       const sbClient = window._supabase;
       if (!sbClient) return;
       const { data: { session } } = await sbClient.auth.getSession();
-      if (!session || !session.user) { x2El.style.display = 'none'; return; }
-      const { data } = await sbClient
-        .from('duel_rewards')
-        .select('id, expires_at')
-        .eq('user_id', session.user.id)
-        .is('used_at', null)
-        .gt('expires_at', new Date().toISOString())
-        .limit(1);
-      x2El.style.display = (data && data.length > 0) ? 'block' : 'none';
+      if (!session || !session.user) {
+        if (x2El) x2El.style.display = 'none';
+        return;
+      }
+      connectHomePresence(sbClient, session.user);
+      if (x2El) {
+        const { data } = await sbClient
+          .from('duel_rewards')
+          .select('id, expires_at')
+          .eq('user_id', session.user.id)
+          .is('used_at', null)
+          .gt('expires_at', new Date().toISOString())
+          .limit(1);
+        x2El.style.display = (data && data.length > 0) ? 'block' : 'none';
+      }
     } catch (_) {}
   }
 
   function init() {
     injectStyles();
     renderUI();
-    syncDuelX2Banner();
+    syncSessionAndRewards();
 
-    const origSetLang = window.setLang;
-    if (typeof origSetLang === 'function') {
-      window.setLang = function () {
-        const res = origSetLang.apply(this, arguments);
-        setTimeout(() => { renderUI(); syncDuelX2Banner(); }, 40);
-        return res;
-      };
+    // Instant language sync via MutationObserver on <body> and <html> (catches mobile & desktop switches!)
+    if (typeof MutationObserver === 'function') {
+      const mo = new MutationObserver(() => {
+        const cur = getLang();
+        if (cur !== lastLangRendered) renderUI(cur);
+      });
+      if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['data-lang', 'class'] });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
+
+    // Also catch direct clicks on any language switcher option
+    document.addEventListener('click', (e) => {
+      const opt = e.target && e.target.closest ? e.target.closest('.lang-opt[data-lang]') : null;
+      if (opt) {
+        const dl = opt.getAttribute('data-lang');
+        if (dl && COPY[dl]) setTimeout(() => renderUI(dl), 10);
+      }
+    });
+
+    // Hook auth state changes when _supabase becomes available
+    setTimeout(() => {
+      const sbClient = window._supabase;
+      if (sbClient && sbClient.auth && sbClient.auth.onAuthStateChange) {
+        sbClient.auth.onAuthStateChange((_ev, session) => {
+          if (session && session.user) connectHomePresence(sbClient, session.user);
+          syncSessionAndRewards();
+        });
+      }
+    }, 500);
+
     const origOpenPricing = window.openPricing;
     if (typeof origOpenPricing === 'function') {
       window.openPricing = function () {
         const res = origOpenPricing.apply(this, arguments);
         renderUI();
-        syncDuelX2Banner();
+        syncSessionAndRewards();
         return res;
       };
     }
