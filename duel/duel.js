@@ -51,7 +51,9 @@
       ai_name: 'CBR AI Coach', you: 'You',
       chat_title: '💬 Live Chat', chat_ph: 'Write a message...', chat_send: 'Send',
       chat_mute: '🔕 Mute chat', chat_unmute: '🔔 Enable chat',
-      chat_muted_note: 'You muted messages for this match.'
+      chat_muted_note: 'You muted messages for this match.',
+      q_gl: '👋 Good luck!', q_nice: '👏 Nice one!', q_hard: '😅 Tough question!',
+      q_fast: '🔥 So fast!', q_again: '🔄 Rematch?', q_gg: '🤝 Good game!'
     },
     tr: {
       pill: '⚔️ CANLI 1v1 · KAZAN, PAKETİNİ x2 YAP',
@@ -92,7 +94,9 @@
       ai_name: 'CBR Akıllı Rakip', you: 'Sen',
       chat_title: '💬 Canlı Sohbet', chat_ph: 'Mesaj yaz...', chat_send: 'Gönder',
       chat_mute: '🔕 Mesaj almak istemiyorum', chat_unmute: '🔔 Mesajları aç',
-      chat_muted_note: 'Bu maçta mesaj almayı kapattın.'
+      chat_muted_note: 'Bu maçta mesaj almayı kapattın.',
+      q_gl: '👋 İyi şanslar!', q_nice: '👏 Harika!', q_hard: '😅 Zor soruydu!',
+      q_fast: '🔥 Çok hızlısın!', q_again: '🔄 Bir el daha?', q_gg: '🤝 Tebrikler!'
     },
     nl: {
       pill: '⚔️ LIVE 1v1 · WIN 2X PAKKETDUUR',
@@ -133,7 +137,9 @@
       ai_name: 'CBR AI Coach', you: 'Jij',
       chat_title: '💬 Live Chat', chat_ph: 'Typ een bericht...', chat_send: 'Stuur',
       chat_mute: '🔕 Geen berichten ontvangen', chat_unmute: '🔔 Chat aanzetten',
-      chat_muted_note: 'Je hebt berichten voor deze match uitgezet.'
+      chat_muted_note: 'Je hebt berichten voor deze match uitgezet.',
+      q_gl: '👋 Veel succes!', q_nice: '👏 Goed gedaan!', q_hard: '😅 Lastige vraag!',
+      q_fast: '🔥 Lekker snel!', q_again: '🔄 Nog een potje?', q_gg: '🤝 Goed gespeeld!'
     },
     ar: {
       pill: '⚔️ تحدي مباشر 1 ضد 1 · اربح مضاعفة باقتك 2X',
@@ -174,7 +180,9 @@
       ai_name: 'منافس CBR الذكي', you: 'أنت',
       chat_title: '💬 الدردشة المباشرة', chat_ph: 'اكتب رسالة...', chat_send: 'إرسال',
       chat_mute: '🔕 لا أريد استقبال الرسائل', chat_unmute: '🔔 تفعيل الدردشة',
-      chat_muted_note: 'تم إيقاف استقبال الرسائل لهذه المباراة.'
+      chat_muted_note: 'تم إيقاف استقبال الرسائل لهذه المباراة.',
+      q_gl: '👋 بالتوفيق!', q_nice: '👏 أحسنت!', q_hard: '😅 سؤال صعب!',
+      q_fast: '🔥 سريع جداً!', q_again: '🔄 جولة أخرى؟', q_gg: '🤝 مباراة رائعة!'
     },
     ru: {
       pill: '⚔️ LIVE 1v1 · ВЫИГРАЙ 2X ПАКЕТ',
@@ -215,7 +223,9 @@
       ai_name: 'ИИ-тренер CBR', you: 'Вы',
       chat_title: '💬 Чат матча', chat_ph: 'Напишите сообщение...', chat_send: 'Отправить',
       chat_mute: '🔕 Не получать сообщения', chat_unmute: '🔔 Включить чат',
-      chat_muted_note: 'Вы отключили сообщения в этом матче.'
+      chat_muted_note: 'Вы отключили сообщения в этом матче.',
+      q_gl: '👋 Удачи!', q_nice: '👏 Отлично!', q_hard: '😅 Сложный вопрос!',
+      q_fast: '🔥 Очень быстро!', q_again: '🔄 Ещё партию?', q_gg: '🤝 Хорошая игра!'
     },
     fa: {
       pill: '⚔️ دوئل زنده ۱ به ۱ · برنده شو، پکیجت ۲ برابر شود',
@@ -256,7 +266,9 @@
       ai_name: 'رقیب هوشمند CBR', you: 'تو',
       chat_title: '💬 گفتگوی زنده', chat_ph: 'پیام بنویس...', chat_send: 'ارسال',
       chat_mute: '🔕 پیام نمی‌خواهم', chat_unmute: '🔔 فعال‌سازی گفتگو',
-      chat_muted_note: 'دریافت پیام برای این بازی خاموش است.'
+      chat_muted_note: 'دریافت پیام برای این بازی خاموش است.',
+      q_gl: '👋 موفق باشی!', q_nice: '👏 آفرین!', q_hard: '😅 سوال سختی بود!',
+      q_fast: '🔥 خیلی سریعی!', q_again: '🔄 یک دست دیگه؟', q_gg: '🤝 بازی خوبی بود!'
     },
     es: {
       pill: '⚔️ DUELO 1v1 EN VIVO · GANA 2X DURACIÓN',
@@ -297,7 +309,9 @@
       ai_name: 'IA Entrenador CBR', you: 'Tú',
       chat_title: '💬 Chat en vivo', chat_ph: 'Escribe un mensaje...', chat_send: 'Enviar',
       chat_mute: '🔕 No recibir mensajes', chat_unmute: '🔔 Activar chat',
-      chat_muted_note: 'Has silenciado los mensajes en esta partida.'
+      chat_muted_note: 'Has silenciado los mensajes en esta partida.',
+      q_gl: '👋 ¡Buena suerte!', q_nice: '👏 ¡Bien hecho!', q_hard: '😅 ¡Pregunta difícil!',
+      q_fast: '🔥 ¡Qué rápido!', q_again: '🔄 ¿Revancha?', q_gg: '🤝 ¡Buena partida!'
     }
   };
 
@@ -351,6 +365,7 @@
     });
     loadPool(lang);
     renderRewards();
+    if (match && match.mode === 'pvp') syncChatUI();
   }
 
   async function loadPool(l) {
@@ -715,7 +730,8 @@
 
     roomCh.on('broadcast', { event: 'chat' }, ({ payload }) => {
       if (!match || !payload || payload.senderId === user.id || chatMuted) return;
-      appendChatMsg(payload.senderName || match.oppName, payload.text, false);
+      const msgText = payload.qKey ? t('q_' + payload.qKey) : payload.text;
+      if (msgText) appendChatMsg(payload.senderName || match.oppName, msgText, false);
     });
 
     roomCh.on('broadcast', { event: 'question' }, ({ payload }) => {
@@ -822,6 +838,9 @@
     const note = document.getElementById('chatMutedNote');
     note.textContent = t('chat_muted_note');
     note.classList.toggle('hidden', !chatMuted);
+    document.querySelectorAll('#chatQuick .chat-qbtn[data-qk]').forEach(btn => {
+      btn.textContent = t('q_' + btn.getAttribute('data-qk'));
+    });
   }
 
   function appendChatMsg(who, text, isMe) {
@@ -838,6 +857,16 @@
     div.appendChild(b);
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function sendQuickChat(qKey) {
+    if (!match || match.mode !== 'pvp' || !roomCh || chatMuted || !qKey) return;
+    appendChatMsg(myName || t('you'), t('q_' + qKey), true);
+    roomCh.send({
+      type: 'broadcast',
+      event: 'chat',
+      payload: { senderId: user.id, senderName: myName || t('you'), qKey }
+    });
   }
 
   function sendChatMessage(rawText) {
@@ -1223,8 +1252,8 @@
     sendChatMessage(inp.value);
     inp.value = '';
   });
-  document.querySelectorAll('#chatQuick .chat-qbtn').forEach(btn => {
-    btn.addEventListener('click', () => sendChatMessage(btn.getAttribute('data-q')));
+  document.querySelectorAll('#chatQuick .chat-qbtn[data-qk]').forEach(btn => {
+    btn.addEventListener('click', () => sendQuickChat(btn.getAttribute('data-qk')));
   });
 
   applyLang();
