@@ -1011,9 +1011,12 @@
     document.getElementById('authModal').classList.add('hidden');
   }
 
-  async function onSession(session) {
+  let lastSessionUid = null;
+
+  function onSession(session) {
     user = session ? session.user : null;
     if (!user) {
+      lastSessionUid = null;
       document.getElementById('userChip').classList.add('hidden');
       showView('viewAuth');
       return;
@@ -1022,18 +1025,26 @@
     const chip = document.getElementById('userChip');
     chip.textContent = '👤 ' + myName;
     chip.classList.remove('hidden');
-    await refreshRewards();
-    connectLobby();
 
     // Auto-join private room if ?room=CODE is in URL
     const roomParam = new URLSearchParams(location.search).get('room');
     if (roomParam && /^[A-Z0-9]{4,12}$/i.test(roomParam.trim())) {
       const cleanCode = roomParam.trim().toUpperCase();
       history.replaceState(null, '', '/duel/');
+      showView('viewLobby');
+      refreshRewards();
+      try { connectLobby(); } catch (_) {}
       joinPvpRoom(cleanCode, false, null, 'Friend', false);
       return;
     }
-    showView('viewLobby');
+
+    // Show lobby IMMEDIATELY (never block UI on network/DB calls)
+    if (!match) showView('viewLobby');
+    if (lastSessionUid !== user.id) {
+      lastSessionUid = user.id;
+      refreshRewards();
+      try { connectLobby(); } catch (_) {}
+    }
   }
 
   // ─── BOOT ───
@@ -1053,6 +1064,9 @@
   document.getElementById('btnPlayAgain').onclick = () => showView('viewLobby');
 
   applyLang();
-  sb.auth.getSession().then(({ data }) => onSession(data.session));
+  showView('viewAuth');
+  sb.auth.getSession()
+    .then(({ data }) => onSession(data && data.session ? data.session : null))
+    .catch(() => showView('viewAuth'));
   sb.auth.onAuthStateChange((_ev, session) => onSession(session));
 })();
