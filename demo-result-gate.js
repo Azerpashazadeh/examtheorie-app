@@ -14,9 +14,9 @@
     tr: {
       rtl: false,
       home: '/tr/',
-      badge: '🎉 50 Soruluk Sınavın Hesaplandı!',
-      title: 'Sonucunu ve 50 Sorunun Açıklamalarını Görmek İçin Ücretsiz Giriş Yap',
-      sub: '2 saniyede ücretsiz hesap oluştur veya giriş yap — puanın ve tüm açıklamalı cevap anahtarın hemen açılsın.',
+      badge: '🔎 Hatalarını İncele ve Öğren!',
+      title: 'Yanlış Yaptığın Soruları ve Açıklamalarını Görmek İçin Ücretsiz Giriş Yap',
+      sub: '2 saniyede ücretsiz hesap oluştur veya giriş yap — tüm 50 sorunun doğru/yanlış cevap anahtarı ve sesli açıklamaları hemen açılsın.',
       perkTitle: '⚔️ Ücretsiz Hesapla Ekstra Fırsat: 1v1 Teori Düellosu!',
       perkBody: 'Kayıt olduğunda diğer kullanıcılarla veya Akıllı Rakiple 1v1 Teori Düellosunda yarışabilir; kazanırsan Günlük (1–10 gün), 14 Günlük veya 30 Günlük paket süreni otomatik 2 katına (x2) çıkarabilirsin!',
       google: 'Google ile 1 Tıkla Devam Et',
@@ -26,8 +26,8 @@
       phName: 'Ad Soyad',
       phEmail: 'E-posta adresin',
       phPass: 'Şifre (en az 6 karakter)',
-      btnSignup: 'Ücretsiz Kayıt Ol ve Sonucumu Gör →',
-      btnSignin: 'Giriş Yap ve Sonucumu Gör →',
+      btnSignup: 'Ücretsiz Kayıt Ol ve Hatalarımı Gör →',
+      btnSignin: 'Giriş Yap ve Hatalarımı Gör →',
       note: 'Tamamen ücretsizdir • Kart bilgisi gerekmez',
       restoredTitle: '🎉 Sınav Sonucun Hazır!',
       restoredPass: 'Tebrikler, Geçtin! (Geçme barajı: 44/50)',
@@ -40,9 +40,9 @@
     ar: {
       rtl: true,
       home: '/ar/',
-      badge: '🎉 تم احتساب نتيجتك في الامتحان!',
-      title: 'سجّل مجاناً خلال ثانيتين لعرض نتيجتك وشرح الـ 50 سؤالاً',
-      sub: 'أنشئ حساباً مجانياً أو سجّل الدخول لتظهر لك نتيجتك الكاملة ومراجعة جميع الإجابات مع الشرح الصوتي فوراً.',
+      badge: '🔎 راجع أخطاءك وتعلّم منها!',
+      title: 'سجّل مجاناً خلال ثانيتين لمراجعة أخطائك وشرح جميع الـ 50 سؤالاً',
+      sub: 'أنشئ حساباً مجانياً أو سجّل الدخول لتظهر لك فوراً قائمة الأسئلة الصحيحة والخاطئة مع الشرح الصوتي المفصل لكل سؤال.',
       perkTitle: '⚔️ ميزة إضافية مجانية: تحدي التيوري 1 ضد 1!',
       perkBody: 'بحسابك المجاني يمكنك منافسة لاعبين حقيقيين أو المنافس الذكي في تحدي 1 ضد 1؛ وعند الفوز تتضاعف مدة باقتك (1–10، 14 أو 30 يوماً) تلقائياً (2X)!',
       google: 'المتابعة بنقرة واحدة عبر Google',
@@ -52,8 +52,8 @@
       phName: 'الاسم الكامل',
       phEmail: 'البريد الإلكتروني',
       phPass: 'كلمة المرور (6 أحرف على الأقل)',
-      btnSignup: 'سجّل مجاناً واعرض نتيجتي ←',
-      btnSignin: 'دخول وعرض نتيجتي ←',
+      btnSignup: 'سجّل مجاناً وراجع أخطائي ←',
+      btnSignin: 'دخول ومراجعة أخطائي ←',
       note: 'مجاني 100% • لا يتطلب بطاقة بنكية',
       restoredTitle: '🎉 نتيجتك جاهزة!',
       restoredPass: 'مبروك، لقد نجحت! (حد النجاح: 44/50)',
@@ -66,9 +66,9 @@
     nl: {
       rtl: false,
       home: '/nl/',
-      badge: '🎉 Je Proefexamen van 50 Vragen Is Berekend!',
-      title: 'Gratis Inloggen om je Score & Alle 50 Uitleggen te Zien',
-      sub: 'Maak binnen 2 seconden een gratis account aan of log in om direct je uitslag en foutanalyse te bekijken.',
+      badge: '🔎 Bekijk je Fouten & Uitleg!',
+      title: 'Gratis Inloggen om je Fouten en Alle 50 Uitleggen te Bekijken',
+      sub: 'Maak binnen 2 seconden een gratis account aan of log in om direct al je antwoorden en foutanalyse te openen.',
       perkTitle: '⚔️ Gratis Extra Voordeel: 1v1 Theorie Duel!',
       perkBody: 'Met je gratis account kun je 1-op-1 duelleren tegen andere leerlingen of onze AI-rivaal — win en verdubbel (2X) automatisch je Dagpakket (1–10d), 14-Daags of 30-Daags pakket!',
       google: 'Doorgaan met Google (1 klik)',
@@ -78,8 +78,8 @@
       phName: 'Volledige naam',
       phEmail: 'E-mailadres',
       phPass: 'Wachtwoord (min. 6 tekens)',
-      btnSignup: 'Gratis Account & Bekijk Uitslag →',
-      btnSignin: 'Inloggen & Bekijk Uitslag →',
+      btnSignup: 'Gratis Account & Bekijk Fouten →',
+      btnSignin: 'Inloggen & Bekijk Fouten →',
       note: '100% gratis • Geen betaalgegevens nodig',
       restoredTitle: '🎉 Je Examenresultaat Is Klaar!',
       restoredPass: 'Gefeliciteerd, Geslaagd! (Slaaggrens: 44/50)',
@@ -92,9 +92,9 @@
     en: {
       rtl: false,
       home: '/',
-      badge: '🎉 Your 50-Question Exam Score Is Ready!',
-      title: 'Free Sign In to View Your Score & All 50 Explanations',
-      sub: 'Create a free account or sign in within 2 seconds to unlock your pass/fail result and full error review.',
+      badge: '🔎 Review Your Mistakes & Explanations!',
+      title: 'Free Sign In to Review Your Answers & All 50 Explanations',
+      sub: 'Create a free account or sign in in 2 seconds to unlock your full 50-question answer review and detailed explanations.',
       perkTitle: '⚔️ Free Account Bonus: 1v1 Live Theory Duel!',
       perkBody: 'Your free account also unlocks our 1v1 Live Theory Duel vs. real learners or our AI rival — win to automatically double (2X) any Daily (1–10d), 14-Day or 30-Day package!',
       google: 'Continue with Google (1 Click)',
@@ -104,8 +104,8 @@
       phName: 'Full Name',
       phEmail: 'Email address',
       phPass: 'Password (min 6 characters)',
-      btnSignup: 'Free Sign Up & See My Score →',
-      btnSignin: 'Sign In & See My Score →',
+      btnSignup: 'Free Sign Up & Review Mistakes →',
+      btnSignin: 'Sign In & Review Mistakes →',
       note: '100% free • No credit card required',
       restoredTitle: '🎉 Your Exam Result Is Ready!',
       restoredPass: 'Congratulations, Passed! (Pass mark: 44/50)',
@@ -118,9 +118,9 @@
     ru: {
       rtl: false,
       home: '/ru/',
-      badge: '🎉 Результат вашего теста из 50 вопросов готов!',
-      title: 'Войдите бесплатно, чтобы увидеть результат и разбор 50 вопросов',
-      sub: 'Создайте бесплатный аккаунт за 2 секунды — ваш балл и подробный разбор каждой ошибки откроются сразу.',
+      badge: '🔎 Разберите свои ошибки!',
+      title: 'Войдите бесплатно, чтобы посмотреть ошибки и разбор 50 вопросов',
+      sub: 'Создайте бесплатный аккаунт за 2 секунды — все 50 вопросов с правильными ответами и объяснениями откроются сразу.',
       perkTitle: '⚔️ Бонус бесплатного аккаунта: Живая Дуэль 1v1!',
       perkBody: 'С бесплатным аккаунтом вы можете соревноваться 1 на 1 с другими игроками или ИИ — победите и автоматически удвойте (2X) срок пакета на 1–10, 14 или 30 дней!',
       google: 'Продолжить через Google (1 клик)',
@@ -130,8 +130,8 @@
       phName: 'Имя и фамилия',
       phEmail: 'Электронная почта',
       phPass: 'Пароль (мин. 6 символов)',
-      btnSignup: 'Зарегистрироваться и увидеть балл →',
-      btnSignin: 'Войти и увидеть балл →',
+      btnSignup: 'Зарегистрироваться и разобрать ошибки →',
+      btnSignin: 'Войти и разобрать ошибки →',
       note: '100% бесплатно • Карта не требуется',
       restoredTitle: '🎉 Ваш результат готов!',
       restoredPass: 'Поздравляем, экзамен сдан! (Порог: 44/50)',
@@ -144,9 +144,9 @@
     fa: {
       rtl: true,
       home: '/fa/',
-      badge: '🎉 نتیجه آزمون ۵۰ سوالی شما محاسبه شد!',
-      title: 'برای دیدن نمره و پاسخ‌نامه تشریحی ۵۰ سوال، رایگان وارد شوید',
-      sub: 'در ۲ ثانیه حساب رایگان بسازید یا وارد شوید تا نمره و تحلیل تمام پاسخ‌های شما فوراً نمایش داده شود.',
+      badge: '🔎 اشتباهات خود را بررسی و یاد بگیرید!',
+      title: 'برای مشاهده اشتباهات و پاسخ‌نامه تشریحی ۵۰ سوال، رایگان وارد شوید',
+      sub: 'در ۲ ثانیه حساب رایگان بسازید یا وارد شوید تا تمام پاسخ‌های درست و غلط به همراه توضیح صوتی فوراً باز شود.',
       perkTitle: '⚔️ امتیاز ویژه حساب رایگان: دوئل زنده تئوری ۱ به ۱!',
       perkBody: 'با حساب رایگان می‌توانید با بازیکنان واقعی یا رقیب هوشمند دوئل کنید؛ با بردن، مدت پکیج روزانه (۱–۱۰ روز)، ۱۴ یا ۳۰ روزه شما خودکار ۲ برابر (2X) می‌شود!',
       google: 'ادامه با یک کلیک با Google',
@@ -156,8 +156,8 @@
       phName: 'نام و نام خانوادگی',
       phEmail: 'ایمیل شما',
       phPass: 'رمز عبور (حداقل ۶ کاراکتر)',
-      btnSignup: 'ثبت‌نام رایگان و مشاهده نتیجه ←',
-      btnSignin: 'ورود و مشاهده نتیجه ←',
+      btnSignup: 'ثبت‌نام رایگان و بررسی اشتباهات ←',
+      btnSignin: 'ورود و بررسی اشتباهات ←',
       note: 'کاملاً رایگان • بدون نیاز به کارت بانکی',
       restoredTitle: '🎉 نتیجه آزمون شما آماده است!',
       restoredPass: 'تبریک، قبول شدید! (حد نصاب: ۴۴ از ۵۰)',
@@ -170,9 +170,9 @@
     es: {
       rtl: false,
       home: '/es/',
-      badge: '🎉 ¡Tu resultado de 50 preguntas está listo!',
-      title: 'Inicia sesión gratis para ver tu nota y las 50 explicaciones',
-      sub: 'Crea una cuenta gratis en 2 segundos o inicia sesión para desbloquear tu puntuación y el análisis de errores.',
+      badge: '🔎 ¡Revisa tus errores y aprende!',
+      title: 'Inicia sesión gratis para revisar tus fallos y las 50 explicaciones',
+      sub: 'Crea una cuenta gratis en 2 segundos o inicia sesión para abrir todas tus respuestas y explicaciones detalladas.',
       perkTitle: '⚔️ Ventaja extra gratis: ¡Duelo Teórico 1v1 en vivo!',
       perkBody: 'Con tu cuenta gratuita puedes competir 1 contra 1 contra otros alumnos o nuestra IA — ¡gana para duplicar (2X) automáticamente tu paquete de 1–10, 14 o 30 días!',
       google: 'Continuar con Google (1 clic)',
@@ -182,8 +182,8 @@
       phName: 'Nombre completo',
       phEmail: 'Correo electrónico',
       phPass: 'Contraseña (mín. 6 caracteres)',
-      btnSignup: 'Registrarse Gratis y Ver Nota →',
-      btnSignin: 'Entrar y Ver Nota →',
+      btnSignup: 'Registrarse Gratis y Ver Errores →',
+      btnSignin: 'Entrar y Ver Errores →',
       note: '100% gratis • Sin tarjeta de crédito',
       restoredTitle: '🎉 ¡Tu resultado está listo!',
       restoredPass: '¡Enhorabuena, Aprobado! (Mínimo: 44/50)',
@@ -210,9 +210,10 @@
   var PENDING_KEY = 'et_demo_pending_result_' + lang;
   var sb = null;
   var currentUser = null;
-  var origProceed = null;
+  var origFinalResultShow = null;
   var gateUnlocked = false;
   var authMode = 'signup';
+  var popupPoll = null;
 
   function getSb() {
     if (sb) return sb;
@@ -292,13 +293,14 @@
     } catch (_) {}
   }
 
-  function unlockAndProceed() {
+  function unlockAndReview() {
     gateUnlocked = true;
+    if (popupPoll) { clearInterval(popupPoll); popupPoll = null; }
     var modal = document.getElementById('etDemoGateModal');
     if (modal) modal.remove();
     try { sessionStorage.removeItem(PENDING_KEY); } catch (_) {}
-    if (typeof origProceed === 'function') {
-      origProceed();
+    if (typeof origFinalResultShow === 'function') {
+      origFinalResultShow();
     }
   }
 
@@ -373,10 +375,41 @@
     tabUp.onclick = function () { setMode('signup'); };
     tabIn.onclick = function () { setMode('signin'); };
 
-    box.querySelector('#etGateGoogleBtn').onclick = function () {
+    box.querySelector('#etGateGoogleBtn').onclick = async function () {
       var client = getSb();
-      if (!client) { unlockAndProceed(); return; }
+      if (!client) { unlockAndReview(); return; }
       snapshotScoreBeforeOAuth();
+      var popupUrl = window.location.origin + '/duel/?auth_popup=1';
+      try {
+        var oauthRes = await client.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: popupUrl, skipBrowserRedirect: true }
+        });
+        if (oauthRes && oauthRes.data && oauthRes.data.url) {
+          var w = 500, h = 640;
+          var left = Math.max(0, Math.round((window.screen.width - w) / 2));
+          var top = Math.max(0, Math.round((window.screen.height - h) / 2));
+          var pop = window.open(oauthRes.data.url, 'et_google_auth', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+          if (pop) {
+            if (popupPoll) clearInterval(popupPoll);
+            popupPoll = setInterval(function () {
+              client.auth.getSession().then(function (r) {
+                var u = (r && r.data && r.data.session && r.data.session.user) || null;
+                if (u) {
+                  currentUser = u;
+                  try { if (!pop.closed) pop.close(); } catch (_) {}
+                  unlockAndReview();
+                } else if (pop.closed) {
+                  clearInterval(popupPoll);
+                  popupPoll = null;
+                }
+              }).catch(function () {});
+            }, 700);
+            return;
+          }
+        }
+      } catch (_) {}
+      // Fallback if popup is blocked on strict mobile browser
       var retUrl = window.location.origin + window.location.pathname + '?unlock=1';
       client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: retUrl } });
     };
@@ -385,7 +418,7 @@
       e.preventDefault();
       errEl.textContent = '';
       var client = getSb();
-      if (!client) { unlockAndProceed(); return; }
+      if (!client) { unlockAndReview(); return; }
 
       var email = box.querySelector('#etGateEmail').value.trim();
       var password = box.querySelector('#etGatePass').value;
@@ -409,7 +442,7 @@
           return;
         }
         currentUser = (res.data && res.data.user) || true;
-        unlockAndProceed();
+        unlockAndReview();
       } catch (err) {
         errEl.textContent = (err && err.message) || 'Error';
         submitBtn.disabled = false;
@@ -470,32 +503,33 @@
       client.auth.onAuthStateChange(function (_ev, session) {
         currentUser = (session && session.user) || null;
         if (currentUser && document.getElementById('etDemoGateModal')) {
-          unlockAndProceed();
+          unlockAndReview();
         } else if (currentUser) {
           maybeRestoreAfterOAuth();
         }
       });
     }
 
-    // Wrap proceedToResultDiv so guests see the 2-second free signup gate right before viewing results
-    if (typeof window.proceedToResultDiv === 'function' && !window.__etDemoGateWrapped) {
+    // Score (X/50) is shown freely first! Gate only triggers when clicking "View My Result" (finalResultShow)
+    // so after 2-second free login (including Google Popup without reloading!), all 50 mistakes open immediately!
+    if (typeof window.finalResultShow === 'function' && !window.__etDemoGateWrapped) {
       window.__etDemoGateWrapped = true;
-      origProceed = window.proceedToResultDiv;
-      window.proceedToResultDiv = function () {
+      origFinalResultShow = window.finalResultShow;
+      window.finalResultShow = function () {
         if (gateUnlocked || currentUser) {
-          return origProceed.apply(this, arguments);
+          return origFinalResultShow.apply(this, arguments);
         }
         var c = getSb();
-        if (!c) return origProceed.apply(this, arguments);
+        if (!c) return origFinalResultShow.apply(this, arguments);
         c.auth.getSession().then(function (r) {
           currentUser = (r && r.data && r.data.session && r.data.session.user) || null;
           if (currentUser) {
-            origProceed();
+            origFinalResultShow();
           } else {
             openGateModal();
           }
         }).catch(function () {
-          origProceed();
+          origFinalResultShow();
         });
       };
     }

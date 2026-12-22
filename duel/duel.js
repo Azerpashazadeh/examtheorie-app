@@ -1195,6 +1195,10 @@
 
   function onSession(session) {
     user = session ? session.user : null;
+    if (user && new URLSearchParams(location.search).get('auth_popup') === '1') {
+      try { window.close(); } catch (_) {}
+      return;
+    }
     if (!user) {
       lastSessionUid = null;
       document.getElementById('userChip').classList.add('hidden');
