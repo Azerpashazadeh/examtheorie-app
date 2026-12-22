@@ -289,6 +289,7 @@
   let roomCh = null;
   let authMode = 'signup';
   let quickTimer = null;
+  let onlineOthers = [];
 
   // Active Match State
   let match = null;
@@ -405,9 +406,10 @@
           if (!p.inMatch) others.push({ id: uid, name: p.name || 'Player', lang: p.lang || 'en', searching: !!p.searching });
         }
       });
+      onlineOthers = others;
       renderOnlineList(others);
 
-      // Auto-pair if I am searching in Quick Match and another player is searching
+      // Auto-pair if I am searching in Quick Match and another player is also searching
       if (quickTimer && !match) {
         const partner = others.find(o => o.searching && user.id < o.id);
         if (partner) {
@@ -542,6 +544,48 @@
 
   // ─── QUICK MATCH, FRIEND ROOM, BOT MATCH ───
   function startQuickMatch() {
+    // 1. If another player is already actively searching, pair immediately!
+    const searchingPartner = onlineOthers.find(o => o.searching);
+    if (searchingPartner && lobbyCh) {
+      const code = makeRoomCode();
+      lobbyCh.send({
+        type: 'broadcast',
+        event: 'quick_pair',
+        payload: { to: searchingPartner.id, from: user.id, fromName: myName, roomCode: code }
+      });
+      hideRoomModal();
+      joinPvpRoom(code, true, searchingPartner.id, searchingPartner.name);
+      return;
+    }
+
+    // 2. If any real player is online & available (in /duel/ or on homepage), invite them automatically!
+    if (onlineOthers.length > 0 && lobbyCh) {
+      const target = onlineOthers[Math.floor(Math.random() * onlineOthers.length)];
+      const code = makeRoomCode();
+      lobbyCh.send({
+        type: 'broadcast',
+        event: 'challenge',
+        payload: { to: target.id, from: user.id, fromName: myName, roomCode: code }
+      });
+      showRoomModal(
+        t('waiting_acc_t'),
+        t('waiting_acc_d', { name: target.name }),
+        [
+          { label: t('start_ai_now'), cls: 'btn-primary', fn: () => { cancelQuickMatch(); startBotMatch(); } },
+          { label: t('cancel'), cls: 'btn-ghost', fn: cancelQuickMatch }
+        ]
+      );
+      quickTimer = setTimeout(() => {
+        quickTimer = null;
+        if (!match) {
+          hideRoomModal();
+          startBotMatch();
+        }
+      }, 15000);
+      return;
+    }
+
+    // 3. Otherwise search for 5.5s, then fall back to AI Rival
     updateLobbyPresence(false, true);
     showRoomModal(
       t('searching_t'),
