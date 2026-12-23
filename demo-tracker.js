@@ -63,6 +63,18 @@
   var completedSent = false;
   var startedAtMs = null;
 
+  function getLoggedInUserId() {
+    try {
+      var raw = localStorage.getItem('sb-rvbcsakzfadhtlfeigus-auth-token');
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      var uid = (parsed && parsed.user && parsed.user.id) || (parsed && parsed.currentSession && parsed.currentSession.user && parsed.currentSession.user.id) || null;
+      return typeof uid === 'string' && uid.length >= 32 ? uid : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   function postEvent(payload) {
     try {
       fetch(ENDPOINT, {
@@ -82,7 +94,8 @@
       sessionId: sessionId,
       event: 'started',
       language: lang,
-      deviceType: deviceType
+      deviceType: deviceType,
+      userId: getLoggedInUserId()
     });
   }
 
@@ -125,6 +138,7 @@
       event: 'completed',
       language: lang,
       deviceType: deviceType,
+      userId: getLoggedInUserId(),
       answeredCount: answeredCount,
       correctCount: correctCount,
       totalQuestions: totalQuestions,

@@ -210,7 +210,9 @@
   var PENDING_KEY = 'et_demo_pending_result_' + lang;
   var sb = null;
   var currentUser = null;
+  var origProceedToResultDiv = null;
   var origFinalResultShow = null;
+  var pendingAction = null;
   var gateUnlocked = false;
   var authMode = 'signup';
   var popupPoll = null;
@@ -299,8 +301,10 @@
     var modal = document.getElementById('etDemoGateModal');
     if (modal) modal.remove();
     try { sessionStorage.removeItem(PENDING_KEY); } catch (_) {}
-    if (typeof origFinalResultShow === 'function') {
-      origFinalResultShow();
+    var fn = pendingAction || origProceedToResultDiv || origFinalResultShow;
+    pendingAction = null;
+    if (typeof fn === 'function') {
+      fn();
     }
   }
 
@@ -510,27 +514,46 @@
       });
     }
 
-    // Score (X/50) is shown freely first! Gate only triggers when clicking "View My Result" (finalResultShow)
-    // so after 2-second free login (including Google Popup without reloading!), all 50 mistakes open immediately!
+    // Gate BOTH the score screen (proceedToResultDiv) AND mistake review (finalResultShow)
+    // so visitors cannot see their score or mistakes without a 2-second free account!
+    function requireAuthFor(fn) {
+      if (gateUnlocked || currentUser) {
+        return fn();
+      }
+      var c = getSb();
+      if (!c) return fn();
+      c.auth.getSession().then(function (r) {
+        currentUser = (r && r.data && r.data.session && r.data.session.user) || null;
+        if (currentUser) {
+          gateUnlocked = true;
+          fn();
+        } else {
+          pendingAction = fn;
+          openGateModal();
+        }
+      }).catch(function () {
+        pendingAction = fn;
+        openGateModal();
+      });
+    }
+
+    if (typeof window.proceedToResultDiv === 'function' && !window.__etDemoProceedWrapped) {
+      window.__etDemoProceedWrapped = true;
+      origProceedToResultDiv = window.proceedToResultDiv;
+      window.proceedToResultDiv = function () {
+        var args = arguments;
+        var ctx = this;
+        requireAuthFor(function () { origProceedToResultDiv.apply(ctx, args); });
+      };
+    }
+
     if (typeof window.finalResultShow === 'function' && !window.__etDemoGateWrapped) {
       window.__etDemoGateWrapped = true;
       origFinalResultShow = window.finalResultShow;
       window.finalResultShow = function () {
-        if (gateUnlocked || currentUser) {
-          return origFinalResultShow.apply(this, arguments);
-        }
-        var c = getSb();
-        if (!c) return origFinalResultShow.apply(this, arguments);
-        c.auth.getSession().then(function (r) {
-          currentUser = (r && r.data && r.data.session && r.data.session.user) || null;
-          if (currentUser) {
-            origFinalResultShow();
-          } else {
-            openGateModal();
-          }
-        }).catch(function () {
-          origFinalResultShow();
-        });
+        var args = arguments;
+        var ctx = this;
+        requireAuthFor(function () { origFinalResultShow.apply(ctx, args); });
       };
     }
   }
