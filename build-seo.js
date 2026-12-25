@@ -26,6 +26,8 @@ const vm = require('vm');
 const ROOT = process.cwd();
 const BASE_URL = 'https://examtheorie.nl';
 const OG_IMAGE = `${BASE_URL}/og-image.jpg`;
+// Ana sayfa ve ücretsiz test paylaşım resmi; functions/share/[file].js kampanya tarihine göre sunar.
+const shareImage = (lang) => `${BASE_URL}/share/${lang}.jpg`;
 const TODAY = '2026-11-29';
 const ALL_LANGS = ['en', 'nl', 'tr', 'ar', 'ru', 'fa', 'es'];
 
@@ -542,13 +544,13 @@ ${hreflangs}
     <meta property="og:site_name" content="ExamTheorie" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="${meta.ogLocale}" />
-    <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image" content="${shareImage(lang)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeAttr(meta.title)}" />
     <meta name="twitter:description" content="${escapeAttr(meta.description)}" />
-    <meta name="twitter:image" content="${OG_IMAGE}" />
+    <meta name="twitter:image" content="${shareImage(lang)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -689,11 +691,11 @@ ${hreflangs}
 <meta property="og:site_name" content="ExamTheorie" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="${meta.ogLocale}" />
-<meta property="og:image" content="${OG_IMAGE}" />
+<meta property="og:image" content="${shareImage(lang)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escapeAttr(meta.title)}" />
 <meta name="twitter:description" content="${escapeAttr(meta.description)}" />
-<meta name="twitter:image" content="${OG_IMAGE}" />
+<meta name="twitter:image" content="${shareImage(lang)}" />
 <script type="application/ld+json" id="et-jsonld">${jsonLd}</script>`;
 
     html = html.replace(

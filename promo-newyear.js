@@ -26,7 +26,7 @@
     en: { badge: '🎉 New Year offer', title: '1 year of full access for €20', was: 'instead of €58.99', until: 'Until 3 January', cta: 'View the offer', once: 'One-time payment · No subscription', units: ['days', 'hours', 'min', 'sec'] },
     nl: { badge: '🎉 Nieuwjaarsactie', title: '1 jaar volledige toegang voor €20', was: 'in plaats van €58,99', until: 'T/m 3 januari', cta: 'Bekijk de actie', once: 'Eenmalige betaling · Geen abonnement', units: ['dagen', 'uur', 'min', 'sec'] },
     tr: { badge: '🎉 Yılbaşı fırsatı', title: '1 yıl tam erişim sadece 20\u00a0€', was: '58,99\u00a0€ yerine', until: '3 Ocak\'a kadar', cta: 'Fırsatı Gör', once: 'Tek seferlik ödeme · Abonelik yok', units: ['gün', 'saat', 'dakika', 'saniye'] },
-    ar: { badge: '🎉 عرض رأس السنة', title: 'اشتراك سنة كاملة بـ 20€ فقط', was: 'بدلاً من 58.99€', until: 'حتى 3 يناير', cta: 'شاهد العرض', once: 'دفعة واحدة · بدون اشتراك متجدد', units: ['يوم', 'ساعة', 'دقيقة', 'ثانية'] },
+    ar: { badge: '🎉 عرض رأس السنة', title: 'اشتراك سنة كاملة بـ\u00a020€ فقط', was: 'بدلاً من 58.99€', until: 'حتى 3 يناير', cta: 'شاهد العرض', once: 'دفعة واحدة · بدون اشتراك متجدد', units: ['يوم', 'ساعة', 'دقيقة', 'ثانية'] },
     ru: { badge: '🎉 Новогодняя акция', title: '1 год полного доступа за 20\u00a0€', was: 'вместо 58,99\u00a0€', until: 'До 3 января', cta: 'Посмотреть', once: 'Разовый платёж · Без подписки', units: ['дн.', 'ч.', 'мин.', 'сек.'] },
     fa: { badge: '🎉 پیشنهاد سال نو', title: 'یک سال دسترسی کامل فقط ۲۰\u00a0یورو', was: 'به‌جای ۵۸٫۹۹ یورو', until: 'تا ۳ ژانویه', cta: 'مشاهده پیشنهاد', once: 'پرداخت یک‌باره · بدون اشتراک', units: ['روز', 'ساعت', 'دقیقه', 'ثانیه'] },
     es: { badge: '🎉 Oferta de Año Nuevo', title: '1 año de acceso completo por 20\u00a0€', was: 'en lugar de 58,99\u00a0€', until: 'Hasta el 3 de enero', cta: 'Ver la oferta', once: 'Pago único · Sin suscripción', units: ['días', 'horas', 'min', 'seg'] }
@@ -106,7 +106,7 @@
       'box-shadow:0 14px 34px rgba(153,27,27,.35);animation:et-promo-bg 8s ease-in-out infinite alternate;}' +
       '.et-promo-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}' +
       '.et-promo-body .et-promo-t-badge{font-size:15px;font-weight:700;color:#fef08a;}' +
-      '.et-promo-body b{font-size:24px;font-weight:800;line-height:1.25;}' +
+      '.et-promo-body b{text-wrap:balance;font-size:24px;font-weight:800;line-height:1.25;}' +
       '.et-promo-body small{font-size:14px;font-weight:600;color:#fff;}' +
       '.et-promo-go{padding:11px 24px;border-radius:12px;background:#facc15;color:#450a0a;font-size:16px;font-weight:800;animation:et-promo-pulse 1.6s ease-in-out infinite;}' +
       '.et-promo-santa{flex:none;width:120px;height:110px;animation:et-promo-bob 2.4s ease-in-out infinite;}' +
@@ -126,7 +126,7 @@
       '@keyframes et-promo-bob{50%{transform:translateY(-6px) rotate(-3deg);}}' +
       '@keyframes et-promo-give{50%{transform:rotate(-14deg) translate(2px,-3px);}}' +
       '@keyframes et-promo-snow{to{transform:translate(18px,360px) rotate(180deg);}}' +
-      '@media(max-width:600px){.et-promo-bar{gap:4px;padding:14px 10px;}.et-promo-bar .et-promo-santa{width:84px;height:84px;padding:7px;}' +
+      '@media(max-width:600px){.et-promo-bar{flex-direction:column;gap:8px;padding:14px 12px 16px;}.et-promo-bar .et-promo-santa{width:84px;height:84px;padding:7px;}' +
       '.et-promo-body b{font-size:19px;}.et-promo-cell{min-width:48px;}.et-promo-num{font-size:19px;}.et-promo-count{gap:4px;}}' +
       '@media(prefers-reduced-motion:reduce){.et-promo-bar,.et-promo-go,.et-promo-santa,.et-promo-gift{animation:none;}.et-promo-flake{display:none;}}' +
       'html.' + ACTIVE_CLASS + ' .pricing-grid{grid-template-columns:minmax(0,420px);justify-content:center;margin-bottom:28px;}' +
