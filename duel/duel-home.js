@@ -264,7 +264,7 @@
       mobBtn.textContent = c.nav;
     }
 
-    // 3. Impossible-to-miss Hero Duel Card
+    // 3. Hero Duel Card (tanıtım kartlarının altında)
     const heroSec = document.getElementById('hero-sec');
     const stageGrid = heroSec ? heroSec.querySelector('.et-stage-grid') : null;
     if (heroSec) {
@@ -275,8 +275,8 @@
         card.className = 'et-duel-hero-box';
         card.innerHTML =
           '<div><span class="et-duel-tag"></span><h2></h2><ul class="et-duel-rules"></ul><div class="et-duel-cta-row"><a class="et-duel-cta"></a><button type="button" class="et-duel-inv-toggle" id="etDuelInvToggle"></button></div></div>' +
-          '<div><a class="et-duel-img-link"><img class="et-duel-img" src="/duel/duel-banner.svg" alt="1v1 Theory Duel" width="800" height="420" loading="eager" decoding="async" /></a></div>';
-        if (stageGrid) heroSec.insertBefore(card, stageGrid);
+          '<div><a class="et-duel-img-link"><img class="et-duel-img" src="/duel/duel-banner.svg" alt="1v1 Theory Duel" width="800" height="420" loading="lazy" decoding="async" /></a></div>';
+        if (stageGrid) stageGrid.after(card);
         else heroSec.appendChild(card);
         const tBtn = card.querySelector('#etDuelInvToggle');
         if (tBtn) {
