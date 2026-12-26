@@ -116,6 +116,12 @@
       '.et-promo-bar .et-promo-santa{box-sizing:border-box;width:124px;height:124px;padding:10px;border-radius:50%;background:#fef2f2;border:3px solid #facc15;}' +
       '.et-promo-gift{transform-origin:78px 74px;animation:et-promo-give 1.8s ease-in-out infinite;}' +
       '.et-promo-flake{position:absolute;top:-24px;color:#fff;opacity:.45;pointer-events:none;animation:et-promo-snow linear infinite;}' +
+      // Üst menünün altındaki çam süsü (sayfayla birlikte kayar, tıklamayı engellemez)
+      '.et-promo-garland{position:absolute;top:76px;left:0;right:0;height:66px;z-index:5;pointer-events:none;background:url(/promo/garland.svg?v=1) center top repeat-x;}' +
+      '.et-promo-garland i{position:absolute;inset:0;background:url(/promo/garland-lights-1.svg?v=1) center top repeat-x;animation:et-promo-twinkle 3.2s ease-in-out infinite;}' +
+      '.et-promo-garland i+i{background-image:url(/promo/garland-lights-2.svg?v=1);animation-delay:-1.6s;}' +
+      '@keyframes et-promo-twinkle{50%{opacity:.25;}}' +
+      'html.' + ACTIVE_CLASS + ' #hero-sec .hero-inner{padding-top:42px;}' +
       // Geri sayım (rakam sırası RTL dillerde de gün → saniye kalır)
       '.et-promo-count{direction:ltr;gap:6px;}' +
       '.et-promo-cell{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:6px 6px 5px;border-radius:10px;background:#450a0a;color:#fff;}' +
@@ -128,7 +134,7 @@
       '@keyframes et-promo-snow{to{transform:translate(18px,360px) rotate(180deg);}}' +
       '@media(max-width:600px){.et-promo-bar{flex-direction:column;gap:8px;padding:14px 12px 16px;}.et-promo-bar .et-promo-santa{width:84px;height:84px;padding:7px;}' +
       '.et-promo-body b{font-size:19px;}.et-promo-cell{min-width:48px;}.et-promo-num{font-size:19px;}.et-promo-count{gap:4px;}}' +
-      '@media(prefers-reduced-motion:reduce){.et-promo-bar,.et-promo-go,.et-promo-santa,.et-promo-gift{animation:none;}.et-promo-flake{display:none;}}' +
+      '@media(prefers-reduced-motion:reduce){.et-promo-bar,.et-promo-go,.et-promo-santa,.et-promo-gift,.et-promo-garland i{animation:none;}.et-promo-flake{display:none;}}' +
       'html.' + ACTIVE_CLASS + ' .pricing-grid{grid-template-columns:minmax(0,420px);justify-content:center;margin-bottom:28px;}' +
       'html.' + ACTIVE_CLASS + ' .et-promo-card{position:relative;border:2px solid #dc2626;}' +
       '.et-promo-card .et-promo-santa{position:absolute;top:10px;inset-inline-end:12px;}' +
@@ -161,6 +167,13 @@
       window.openPricing();
     });
     hero.prepend(bar);
+  }
+
+  function buildGarland() {
+    var garland = el('div', 'et-promo-garland et-promo-only');
+    garland.setAttribute('aria-hidden', 'true');
+    garland.append(el('i'), el('i'));
+    document.body.prepend(garland);
   }
 
   function buildCard() {
@@ -249,6 +262,7 @@
   function init() {
     injectStyles();
     if (document.getElementById('pricing-ol')) {
+      buildGarland();
       buildBar();
       buildCard();
       hookPayment();
